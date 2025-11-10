@@ -1,0 +1,32 @@
+.date-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.date-container {
+  display: flex;
+  gap: 1rem;
+  width: fit-content;
+  margin-block: 5px;
+}
+
+.date-navigate {
+  background-color: transparent !important;
+  width: fit-content;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.date-label {
+  min-width: fit-content;
+  width: 7rem;
+  align-self: center;
+  text-align: center;
+}
+
+.date-navigate img {
+  width: 1rem;
+  height: auto;
+}

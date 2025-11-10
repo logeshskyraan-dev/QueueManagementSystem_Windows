@@ -1,0 +1,265 @@
+@import '../components/header.css';
+@import '../components/tabview.css';
+@import '../components/tabView/table.css';
+@import '../components/tabView/queue.css';
+@import '../components/tabView/history.css';
+
+body {
+  background-color: #f8f8f8 !important;
+  margin: 0;
+  padding: 0;
+}
+
+.main-container {
+  background: url('../assets/images/bg.svg') no-repeat center fixed;
+  background-size: cover;
+  width: 100%;
+  height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.col1img {
+  max-width: 100%;
+  height: auto;
+}
+
+.logo {
+  width: Fill (600px) px;
+  height: Hug (203.94px) px;
+  gap: 10px;
+  opacity: 0px;
+  padding-bottom: 56px;
+}
+
+.loginbtn {
+  margin-top: 10%;
+}
+.error-div {
+  width: 100%;
+}
+
+/* Tablet devices and smaller */
+@media (max-width: 768px) {
+  .main-container {
+    /* background-size: contain; */
+    padding: 20px;
+  }
+  .col1img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 5%;
+  }
+  .error-div {
+    width: 100%;
+    margin-left: 1px !important;
+  }
+  .scrollable-container {
+    max-height: 300px !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 576px) {
+  .col1img-div {
+    width: 100%;
+    height: auto;
+    margin-top: 75%;
+    margin-bottom: 10%;
+  }
+  .error-div {
+    width: 80%;
+  }
+}
+
+/* Mobile devices (phones) */
+@media (max-width: 480px) {
+  body {
+    background-color: lightblue;
+  }
+  .main-container {
+    padding: 15px;
+  }
+  .col1img-div {
+    width: 100%;
+    height: auto;
+    margin-top: 75%;
+  }
+  .error-div {
+    width: 80%;
+  }
+  .scrollable-container {
+    max-height: 250px !important;
+    font-size: 14px;
+  }
+  .container > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .container > div > p {
+    padding-right: 0;
+  }
+}
+
+/* Modal */
+
+.notification-text {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 200;
+  line-height: 30px;
+  text-align: center;
+}
+.ant-modal-content {
+  padding: 0 !important;
+}
+
+.custom-modal .ant-modal-content {
+  border-radius: 10px;
+  scrollbar-width: none;
+}
+
+/* User page */
+
+.disabled-link {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.members-button:focus {
+  box-shadow: none !important;
+}
+
+.priority-btn:hover :active {
+  border-color: #d9d9d9;
+}
+.client-btn {
+  color: #808080;
+  margin-right: 2%;
+  height: 40px;
+  width: 180px;
+  border-radius: 40px;
+  align-items: center;
+  outline: none;
+  background-color: transparent;
+}
+
+.client-btn:hover {
+  border-color: #d9d9d9 !important;
+}
+
+.dark .ant-modal-body {
+  background-color: #646464 !important;
+  color: black !important;
+}
+
+.dark .ant-message-notice-content {
+  background-color: #000000 !important;
+  color: white !important;
+  border: 1px solid white;
+}
+
+.dark .ant-popover-inner,
+.ant-popover-arrow::before {
+  background-color: #656565 !important;
+  /* border: 1px solid white; */
+}
+
+.dark .ant-popconfirm-title {
+  color: white !important;
+}
+
+.info-wrapper {
+  position: absolute;
+  height: 2rem;
+  padding-right: 10px;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  width: fit-content !important;
+  right: 0;
+}
+
+.info-container {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.info-row {
+  display: flex;
+  padding-inline: 10px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.box {
+  aspect-ratio: 1/1;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.info-label {
+  font-size: 14px;
+  color: #333;
+}
+
+.box-1 {
+  background-color: #ffe9c8;
+}
+.box-2 {
+  background-color: #daffe4;
+}
+.box-3 {
+  background-color: #f3e6ff;
+}
+.box-4 {
+  background-color: #befbfc;
+}
+.box-5 {
+  border: 1px solid #a9a9a9;
+  background-color: #ffffff;
+}
+.box-6 {
+  background-color: #c4d7f7;
+}
+
+.box-7 {
+  background-color: #ffe3e3;
+}
+.box-5.dark {
+  border: 1px solid #a9a9a9;
+  background-color: #2f2f2f;
+}
+.box-6.dark {
+  background-color: #5e5e5e;
+}
+
+.separator {
+  height: 1px;
+  width: 100%;
+  background-color: #ccc;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.rotate-svg {
+  animation: rotate 1s ease-in-out;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

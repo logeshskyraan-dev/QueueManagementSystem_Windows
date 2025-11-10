@@ -1,0 +1,183 @@
+.table-div {
+  width: 100%;
+}
+
+.table-container {
+  height: 55vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4285f4 #f1f1f1;
+}
+.table-container table {
+  border-collapse: separate; /* important */
+}
+
+table {
+  width: max-content;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px !important;
+  text-align: left;
+  background-color: transparent !important;
+  box-shadow: hsl(0, 0, 0);
+}
+
+thead th {
+  color: white;
+  background-color: #4285f4;
+  /* padding: 8px; */
+}
+
+.dark th {
+  color: white;
+  background-color: #a274ff;
+  padding: 8px;
+}
+
+.nature th {
+  color: white;
+  background-color: #55ad9b;
+  padding: 8px;
+}
+
+thead {
+  border-radius: 10px;
+  position: sticky;
+  height: 47px;
+  top: 0;
+  z-index: 1;
+}
+
+.table-head-row {
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  height: 4rem;
+  min-width: fit-content;
+}
+
+tbody td {
+  padding: 8px;
+  max-width: 20vw;
+  text-wrap: wrap;
+}
+
+.status-active {
+  color: green;
+}
+
+.status-inactive {
+  color: red;
+}
+
+.action-button {
+  padding: 3px 10px;
+  border: none;
+  width: 7rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.action-button.meet,
+.action-button.resume {
+  background-color: green;
+  color: white !important;
+}
+
+.action-button.resume:hover,
+.action-button.meet:hover {
+  background-color: green !important;
+}
+
+.action-button.revoke {
+  background-color: #e6b31f;
+  color: white !important;
+}
+
+.action-button.revoke:hover {
+  background-color: #e6b31f !important;
+}
+
+.action-button.join {
+  background-color: #4285f4;
+  color: white !important;
+}
+
+.action-button.join:hover {
+  background-color: #4285f4 !important;
+}
+
+.action-button.end {
+  background-color: #ea4335;
+  color: white !important;
+}
+
+.action-button.end:hover {
+  background-color: #ea4335 !important;
+}
+
+.action-button.pause {
+  background-color: #c4d7f7;
+  color: black !important;
+}
+
+.action-button.pause:hover {
+  background-color: #c4d7f7 !important;
+  color: black !important;
+}
+
+input[type='checkbox'] {
+  transform: translateY(3px);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  outline: none;
+  cursor: pointer;
+  background-color: #d9d9d9;
+}
+input[type='checkbox']:checked {
+  background-color: #34a853;
+  /* position: relative; */
+}
+
+input[type='checkbox']:checked::after {
+  transform: translate(1px, -2px);
+  content: '✓';
+  color: white;
+  font-size: 12px;
+  position: absolute;
+  top: 2px;
+  left: 4px;
+}
+
+.pagination-container {
+  margin-top: 1rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.pagination {
+  background-color: transparent !important;
+  gap: 5px;
+}
+
+.pagination button {
+  background-color: #d9d9d9;
+  border-radius: 5px;
+  border: 0;
+  color: #808080;
+  padding: 5px;
+  padding-inline: 10px;
+}
+
+.pagination button.active {
+  background-color: #4285f4;
+  color: white;
+}
+.priority-btn:focus,
+.priority-btn:active {
+  outline: none !important;
+  box-shadow: none !important;
+}

@@ -1,0 +1,66 @@
+.red-segmented .ant-segmented-item-selected.dark {
+  background-color: red !important;
+  color: white !important;
+}
+
+.blue-segmented .ant-segmented-item-selected.dark {
+  background-color: blue !important;
+  color: white !important;
+}
+
+body {
+  min-height: 10vh;
+  height: fit-content !important;
+}
+
+.custom-dark-modal .ant-modal-close-x,
+.custom-dark-modal .ant-modal-close-icon {
+  color: #f0f0f0; /* light gray or any color you want */
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.custom-tooltip .ant-tooltip-inner {
+  background: #e6f7ff !important;
+  color: #0050b3 !important;
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  max-width: 250px;
+  white-space: normal;
+}
+
+.custom-tooltip .ant-tooltip-arrow {
+  display: none; /* optional: hide the arrow if you don’t want black arrow */
+}
+
+/* styles.css */
+.toolbar {
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: sans-serif;
+  color: white;
+  padding: 0 8px;
+}
+.toolbar button {
+  border: none;
+  background: transparent;
+  color: white;
+  padding: 0 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.toolbar button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

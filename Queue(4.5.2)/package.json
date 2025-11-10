@@ -1,0 +1,105 @@
+{
+  "name": "queue_management_ex1",
+  "version": "4.5.6",
+  "description": "Queue Management for discussion and meeting's.", 
+  "main": "./out/main/index.js",
+  "author": "https://www.skyraan.com/",
+  "icon": "",
+  "homepage": "https://electron-vite.org",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint . --ext .js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
+    "start": "electron-vite preview",
+    "dev": "electron-vite dev",
+    "build": "npx dotenv -e .env -- electron-vite build && npx dotenv -e .env -- electron-builder --publish always",
+    "start:prod": "cross-env NODE_ENV=production electron ./out/main/index.js",
+    "postinstall": "electron-builder install-app-deps",
+    "build:unpack": "npm run build && electron-builder --dir",
+    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:linux": "npm run build && electron-builder --linux"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.1.0",
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^3.0.0",
+    "@gsap/react": "^2.1.2",
+    "@tailwindcss/vite": "^4.1.16",
+    "antd": "^5.22.3",
+    "apexcharts": "^4.7.0",
+    "axios": "^1.7.9",
+    "bootstrap": "^5.3.3",
+    "canvas": "^3.2.0",
+    "dayjs": "^1.11.13",
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.6.2",
+    "framer-motion": "^12.23.12",
+    "fs": "^0.0.1-security",
+    "gsap": "^3.12.7",
+    "moment": "^2.30.1",
+    "node-wifi": "^2.0.16",
+    "path": "^0.12.7",
+    "react-apexcharts": "^1.7.0",
+    "react-router-dom": "^7.0.2",
+    "tailwindcss": "^4.1.16"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config": "^1.0.2",
+    "@electron-toolkit/eslint-config-prettier": "^2.0.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "cross-env": "^10.1.0",
+    "dotenv-cli": "^11.0.0",
+    "electron": "^31.0.2",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "^2.3.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.3",
+    "prettier": "^3.3.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.3.1"
+  },
+  "build": {
+    "appId": "queue_management_ex1",
+    "productName": "queue_management_ex1",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "logeshskyraan-dev",
+        "repo": "QMS",
+        "releaseType": "release",
+        "private": true
+      }
+    ],
+    "files": [
+      "out/**"
+    ],
+    "directories": {
+      "buildResources": "resources"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": true,
+      "deleteAppDataOnUninstall": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+Queue Version 4.5.1 
+Changes :
+->Multiple Reports raising issue solved 
+->single report per day-> showing alert in user page while rising the second report
+-> Queue Resolved Issue fixed 
+-> Added Report Module to Hr Login

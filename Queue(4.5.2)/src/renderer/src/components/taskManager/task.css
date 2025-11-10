@@ -1,0 +1,522 @@
+.accordition-item-style {
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.accordion-body {
+  padding: 10px 15px;
+}
+.floating-add-button {
+  position: fixed;
+  bottom: 20px;
+  right: 15px;
+  background-color: #0cbf16;
+  color: white;
+  padding: 5px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 1000;
+  transition: background 0.3s;
+}
+
+.floating-add-button:hover {
+  background-color: #0aaa13;
+}
+
+.floating-add-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.custom-datepicker-dropdown {
+  z-index: 9999 !important; /* Ensure it appears on top */
+}
+/* body.modal-open {
+    overflow: hidden;
+  }
+  .ant-modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+  } */
+
+/* .ant-modal{
+    width: 70% !important;
+}
+.ant-modal-wrap{
+    height:100% !important;
+} */
+
+.custom-modal-wrap .ant-modal {
+  width: 70% !important;
+}
+
+.custom-modal-wrap .ant-modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.custom-modal-wrap .ant-modal-wrap {
+  height: 100% !important;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.accordion-button::after {
+  background-image: initial;
+  width: 0;
+}
+
+.accordion-button:not(.collapsed)::after {
+  background-image: initial;
+  width: 0;
+}
+
+.custom-filter-container {
+  display: flex; /* Equivalent to d-flex */
+  gap: 10px;
+  justify-content: space-between; /* Equivalent to justify-content-between */
+  margin-bottom: 1rem; /* Equivalent to mb-3 */
+  width: 100%; /* Equivalent to w-100 */
+}
+
+.filter-container {
+  display: flex;
+  gap: 10px;
+  margin-left: 1%;
+  justify-content: center;
+  align-items: center;
+}
+
+.filter-button {
+  background-color: white;
+  color: black;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s ease; /* Smooth size transition */
+}
+
+.filter-button.selected {
+  background-color: var(--button-color); /* Define buttonColors in CSS or as a variable */
+  color: white;
+}
+
+.badge-count {
+  border-radius: 12px;
+  padding: 1px 6px !important;
+  font-size: 10px !important;
+  font-weight: bold;
+  margin-left: 8px;
+  display: inline-block;
+}
+:where(.css-dev-only-do-not-override-1wwf28x).ant-select-single .ant-select-selector {
+  line-height: 2.571429 !important;
+}
+.search-input {
+  text-align: center -webkit-center !important;
+}
+.scrollable-accordion {
+  max-height: 400px; /* Default height for larger screens */
+  overflow-y: auto; /* Enable vertical scrolling */
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+  scrollbar-width: thin; /* For Firefox: makes the scrollbar thinner */
+  scrollbar-color: #1a87ae transparent; /* For Firefox: sets scrollbar colors */
+  border-radius: 5px;
+}
+
+/* Styling the scrollbar for WebKit-based browsers (Chrome, Edge, etc.) */
+.scrollable-accordion::-webkit-scrollbar {
+  width: 8px; /* Width of the scrollbar */
+}
+
+.scrollable-accordion::-webkit-scrollbar-thumb {
+  background-color: #ccc; /* Scrollbar color */
+  border-radius: 5px; /* Rounded corners */
+}
+
+.scrollable-accordion::-webkit-scrollbar-track {
+  background-color: transparent; /* Background of the track */
+}
+.dark .ant-modal-header {
+  background-color: #646464;
+  margin: 0;
+  padding-right: 1rem;
+}
+
+.nature .ant-modal-header {
+  background-color: #d8efd3;
+  margin: 0;
+  padding-right: 1rem;
+}
+
+.nature .ant-modal-body {
+  background-color: #d8efd3;
+}
+
+.dark .ant-modal-header div {
+  color: white;
+}
+
+.nature .ant-modal-header div {
+  color: black;
+}
+
+.dark.ant-picker .ant-picker-input input::placeholder,
+.dark.ant-picker .ant-picker-range-separator .ant-picker-separator span,
+.dark.ant-picker .ant-picker-suffix {
+  color: #ffffff;
+}
+
+.nature.ant-picker .ant-picker-input input::placeholder,
+.nature.ant-picker .ant-picker-range-separator .ant-picker-separator span,
+.nature.ant-picker .ant-picker-suffix {
+  color: #d8efd3;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #ffffff !important;
+}
+
+.nature input::placeholder,
+.nature textarea::placeholder {
+  color: #000000 !important;
+}
+
+.ant-select.dark .ant-select-selector {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  border-color: 1px white !important;
+}
+
+.ant-select.nature .ant-select-selector {
+  background-color: #f1f8e8 !important;
+  color: #000000 !important;
+  border-color: 1px white !important;
+}
+
+.dark.ant-select-dropdown {
+  background-color: #1f1f1f !important;
+  color: #ffffff !important;
+}
+
+.dark.ant-select-dropdown .ant-select-item {
+  color: #ffffff !important;
+}
+
+.dark.ant-select-dropdown .ant-select-item:hover {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+.ant-select.dark .ant-select-selector .ant-select-selection-wrap .ant-select-selection-placeholder {
+  background-color: #1f1f1f !important;
+  color: #ffffff !important;
+}
+
+.ant-select.dark .ant-select-item {
+  color: #ffffff !important;
+}
+
+.ant-select.dark .ant-select-item-option-selected {
+  background-color: #333 !important;
+}
+
+.ant-range-picker .ant-picker-dropdown {
+  background-color: #f0f0f0;
+}
+
+.dark .ant-picker-panel-container {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+.dark .ant-picker-cell {
+  color: #ffffff !important;
+}
+
+.dark .ant-picker-cell:hover {
+  background-color: #333333 !important;
+}
+
+.dark .ant-picker-cell-in-view.ant-picker-cell-selected {
+  background-color: #a274ff !important;
+  color: #fff !important;
+}
+
+.dark .ant-picker-header {
+  background-color: #393939 !important;
+  color: #ffffff !important;
+}
+
+.dark .ant-picker-footer {
+  background-color: #1a1a1a !important;
+}
+
+.dark.ant-popover .ant-popover-content .ant-popover-inner {
+  background-color: black !important;
+}
+
+.dark.ant-popover .ant-popover-content .ant-popover-title,
+.dark.ant-popover .ant-popover-content .ant-popover-inner-content {
+  color: white !important;
+}
+
+/*nature */
+.nature.ant-select-dropdown {
+  background-color: #f1f8e8 !important;
+  color: #000000 !important;
+}
+
+.nature.ant-select-dropdown .ant-select-item {
+  color: #000000 !important;
+}
+
+.nature.ant-select-dropdown .ant-select-item:hover {
+  background-color: #f1f8e8 !important;
+  color: #000000 !important;
+}
+
+.ant-select.nature
+  .ant-select-selector
+  .ant-select-selection-wrap
+  .ant-select-selection-placeholder {
+  background-color: #f1f8e8 !important;
+  color: #000000 !important;
+}
+
+.ant-select.nature .ant-select-item {
+  color: #000000 !important;
+}
+
+.ant-select.nature .ant-select-item-option-selected {
+  background-color: #f1f8e8 !important;
+}
+
+.ant-range-picker .ant-picker-dropdown {
+  background-color: #f1f8e8;
+}
+
+.nature .ant-picker-panel-container {
+  background-color: #f1f8e8 !important;
+  color: #000000 !important;
+}
+
+.nature .ant-picker-cell {
+  color: #000000 !important;
+}
+
+.nature .ant-picker-cell:hover {
+  background-color: #95d2b3 !important;
+}
+
+.nature .ant-picker-cell-in-view.ant-picker-cell-selected {
+  background-color: #95d2b3 !important;
+  color: #fff !important;
+}
+
+.nature .ant-picker-header {
+  background-color: #95d2b3 !important;
+  color: #000000 !important;
+}
+
+.nature .ant-picker-footer {
+  background-color: #95d2b3 !important;
+}
+
+.nature.ant-popover .ant-popover-content .ant-popover-inner {
+  background-color: #f1f8e8 !important;
+}
+
+.nature.ant-popover .ant-popover-content .ant-popover-title,
+.nature.ant-popover .ant-popover-content .ant-popover-inner-content {
+  color: white !important;
+}
+
+.form-item-dark .ant-form-item-required {
+  color: #fff !important;
+}
+
+.form-item-light .ant-form-item-required {
+  color: #000 !important;
+}
+/* Glass effect for modal content */
+.dark-modal .ant-modal-content,
+.nature-modal .ant-modal-content {
+  background: rgba(30, 30, 30, 0.45) !important; /* semi-transparent */
+  backdrop-filter: blur(12px) saturate(180%) !important; /* blur + saturation */
+  -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Light theme glass (if needed) */
+.light-modal .ant-modal-content {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(10px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(180%) !important;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+/* Dark theme labels */
+.dark-modal .ant-form-item-label > label {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* Select box (input) */
+.dark-select .ant-select-selector {
+  background: rgba(40, 40, 40, 0.6) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Placeholder */
+.dark-select .ant-select-selection-placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Dropdown menu */
+.dark-select-dropdown {
+  background: rgba(30, 30, 30, 0.85) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Dropdown items */
+.dark-select-dropdown .ant-select-item {
+  color: #fff !important;
+}
+
+/* Hovered/selected option */
+.dark-select-dropdown .ant-select-item-option-active,
+.dark-select-dropdown .ant-select-item-option-selected {
+  background: linear-gradient(90deg, rgb(162, 116, 255), rgba(162, 116, 255, 0.767)) !important;
+  color: #fff !important;
+}
+/* Selected value inside the input */
+.dark-select
+  :where(.css-dev-only-do-not-override-1wwf28x).ant-select-single.ant-select-show-arrow
+  .ant-select-selection-item {
+  color: #fff !important;
+}
+
+/* Nature theme labels */
+.nature-modal .ant-form-item-label > label {
+  color: #2d572c !important; /* earthy green */
+  font-weight: 600;
+}
+
+/* Light theme labels */
+.light-modal .ant-form-item-label > label {
+  color: #000 !important;
+  font-weight: 600;
+}
+
+/* Responsive styles */
+@media (max-width: 1200px) {
+  .scrollable-accordion {
+    max-height: 250px; /* Reduce height for medium screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .scrollable-accordion {
+    max-height: 200px; /* Further reduce height for small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .scrollable-accordion {
+    max-height: 150px; /* Minimum height for extra small screens */
+  }
+}
+
+@media (max-width: 1200px) {
+  .filter-button {
+    padding: 6px 15px !important; /* Shrink padding for smaller buttons */
+    font-size: 14px !important; /* Reduce font size */
+  }
+
+  .badge-count {
+    font-size: 10px !important; /* Adjust badge size */
+    padding: 1px 6px !important; /* Adjust badge padding */
+  }
+}
+
+@media (max-width: 900px) {
+  .filter-button {
+    padding: 6px 5px !important; /* Shrink padding for smaller buttons */
+    font-size: 14px !important; /* Reduce font size */
+  }
+  .badge-count {
+    font-size: 10px !important; /* Adjust badge size */
+    padding: 1px 6px !important; /* Adjust badge padding */
+  }
+}
+
+@media (max-width: 778px) {
+  .filter-button {
+    padding: 5px 3px !important; /* Shrink padding for smaller buttons */
+    font-size: 12px !important; /* Reduce font size */
+  }
+  .badge-count {
+    font-size: 10px !important; /* Adjust badge size */
+    padding: 2px 6px !important; /* Adjust badge padding */
+  }
+}
+
+@media (max-width: 660px) {
+  .filter-button {
+    padding: 0px 3px !important; /* Shrink padding for smaller buttons */
+    font-size: 10px !important; /* Reduce font size */
+    height: 70%;
+    margin-bottom: 2%;
+    margin-top: 2%;
+  }
+  .badge-count {
+    height: fit-content;
+    font-size: 8px !important; /* Adjust badge size */
+    padding: 3px 5px !important; /* Adjust badge padding */
+  }
+}
+
+/* task.css */
+@media (max-width: 768px) {
+  .ant-modal {
+    width: 90% !important; /* Make the modal 90% of the screen width on tablets */
+    top: 20% !important; /* Adjust the top position */
+  }
+  .custom-filter-container {
+    display: block !important ;
+  }
+}
+
+@media (max-width: 1200px) {
+  .custom-filter-container {
+    text-align: -webkit-center !important;
+  }
+  .custom-filter-container div {
+    align-items: center;
+
+    height: 100%;
+  }
+
+  .custom-search-svg {
+    top: 6px !important;
+  }
+}

@@ -1,0 +1,138 @@
+.tabview-container {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+.tabs p {
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 10px 20px;
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  transition:
+    color 0.3s ease,
+    border-bottom 0.3s ease;
+  position: relative;
+}
+
+.tabs p.tab-active {
+  font-weight: bold;
+  color: #007bff;
+}
+
+.tabs p::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 4px;
+  background-color: #34a853;
+  transition:
+    width 0.3s ease,
+    left 0.3s ease;
+}
+
+.tabs p.tab-active::after {
+  width: 100%;
+  left: 0;
+}
+
+.tabs {
+  width: 95%;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.search-container {
+  transform: translateX(10%);
+  width: 85%;
+  min-height: 2.8rem;
+  height: fit-content;
+  display: grid;
+  gap: 5px;
+  background-color: white;
+  margin-bottom: 1rem;
+  grid-template-columns: repeat(5, 1fr); /* default (admin) */
+}
+
+.search-container.no-team {
+  grid-template-columns: repeat(3, 1fr); /* shrink to fit only search */
+}
+
+.search-team-container {
+  grid-column: span 2;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  padding: 0 !important;
+}
+
+.search-team {
+  height: 100%;
+  width: 100%;
+  border-radius: 0;
+  padding-inline: 20px;
+  outline: none;
+  border: 0;
+}
+
+.search-team option {
+  padding-block: 10px;
+  margin: 10px;
+}
+
+.search-team-container::after {
+  content: '';
+  display: block;
+  height: 60%;
+  width: 2px;
+  background-color: #007bff;
+  margin-left: 10px;
+}
+
+.search-bar {
+  grid-column: span 3;
+  position: relative;
+}
+
+.search-input {
+  border: none;
+  height: 100%;
+  border-radius: 0;
+  width: 100%;
+  outline: none;
+}
+
+.search-input:focus {
+  box-shadow: none;
+}
+
+.search-button {
+  position: absolute;
+  right: 0;
+  height: 80%;
+  margin-right: 5px;
+  margin-top: 4px;
+  outline: none;
+  border: none;
+  background-color: #007bff;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 0;
+}
+
+.search-img {
+  height: 20px;
+  aspect-ratio: 1/1;
+}

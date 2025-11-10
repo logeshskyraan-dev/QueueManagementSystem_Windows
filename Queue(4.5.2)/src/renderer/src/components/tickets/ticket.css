@@ -1,0 +1,120 @@
+/* Glassy modal for dark theme */
+.dark-modal .ant-modal-content {
+  /* semi-transparent dark glass */
+  background: rgba(18, 18, 20, 0.45); /* tweak opacity as needed */
+  /* soft blur + slight saturation to get that frosted glass effect */
+  backdrop-filter: blur(8px) saturate(1.05);
+  -webkit-backdrop-filter: blur(8px) saturate(1.05);
+  /* subtle border to separate from mask */
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  color: #fff; /* default text color inside modal */
+}
+
+/* Make header / body / footer transparent so the glass effect is consistent */
+.dark-modal .ant-modal-header,
+.dark-modal .ant-modal-body,
+.dark-modal .ant-modal-footer {
+  background: transparent;
+  border: none;
+}
+
+/* Header title color */
+.dark-modal .ant-modal-title {
+  color: #fff;
+}
+
+/* Inputs / buttons inside modal — make them blend with glass */
+.dark-modal input,
+.dark-modal textarea,
+.dark-modal .ant-input,
+.dark-modal .ant-select-selector {
+  background: rgba(255, 255, 255, 0.04); /* subtle input bg */
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Placeholder text visibility */
+.dark-modal ::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Buttons inside modal — keep AntD styles but tweak primary buttons */
+/* .dark-modal .ant-btn-primary {
+  background: linear-gradient(90deg, #ff8a00, #ff5e00);
+  border: none;
+  color: #fff;
+}
+:where(.css-dev-only-do-not-override-1wwf28x).ant-btn-variant-solid:not(:disabled):not(.ant-btn-disabled):hover{
+  background: linear-gradient(90deg, #ff8800ea, #ff5e00d6) !important;
+  border: none !important;
+  color: #fff !important;
+} */
+/* Optional: improve close icon visibility */
+.dark-modal .ant-modal-close {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Remove hover effect on modal close button in dark theme */
+.dark-modal .ant-modal-close:hover {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* If you want a slightly different mask when nature or other theme is used, add classes */
+.nature-modal .ant-modal-content {
+  background: rgba(255, 255, 255, 0.9);
+  color: #083f2b;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Select box (input) */
+.dark-select .ant-select-selector {
+  background: rgba(40, 40, 40, 0.6) !important;
+  color: black !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Placeholder */
+.dark-select .ant-select-selection-placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Dropdown menu */
+.dark-select-dropdown {
+  background: rgba(30, 30, 30, 0.85) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Dropdown items */
+.dark-select-dropdown .ant-select-item {
+  color: #fff !important;
+}
+
+/* Hovered/selected option */
+.dark-select-dropdown .ant-select-item-option-active,
+.dark-select-dropdown .ant-select-item-option-selected {
+  background: linear-gradient(90deg, rgb(162, 116, 255), rgba(162, 116, 255, 0.767)) !important;
+  color: #fff !important;
+}
+/* Selected value inside the input */
+.dark-select
+  :where(.css-dev-only-do-not-override-1wwf28x).ant-select-single.ant-select-show-arrow
+  .ant-select-selection-item {
+  color: #fff !important;
+}
+
+/* Selected text */
+.ant-select-selector .ant-select-selection-item {
+  color: black !important;
+}
+
+/* Placeholder text */
+.ant-select-selector .ant-select-selection-placeholder {
+  color: #999 !important;
+}

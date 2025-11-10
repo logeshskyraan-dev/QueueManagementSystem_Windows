@@ -1,0 +1,207 @@
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add hover effects for better interactivity */
+.ant-radio-button-wrapper {
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+}
+
+.ant-radio-button-wrapper:not(.ant-radio-button-wrapper-disabled):hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Delete Modal */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.delete-confirmation-modal .ant-modal-content {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.delete-confirmation-modal.dark .ant-modal-content {
+  background-color: #1f1f1f;
+  border: 1px solid #333;
+}
+
+.delete-confirmation-modal .ant-btn-primary[disabled] {
+  opacity: 0.6;
+}
+
+.projects-name {
+  width: 150px;
+  min-width: 150px;
+  padding: 10px;
+  text-align: center;
+  color: white;
+  font-weight: 500;
+  background-color: #43766c;
+  border-right: 1px solid #d9d9d9;
+  border-bottom: 1px solid #d9d9d9;
+  border-left: 1px solid #d9d9d9;
+  border-top: 1px solid #d9d9d9;
+}
+.projects-name:hover {
+  background-color: #638889;
+}
+/* ProjectToggle.css */
+.my-segmented {
+  --bg: #8abfa3; /* background for the container */
+  --inactive: #dce8e0; /* background for non-selected segments */
+  --active: #5d9270; /* background for the selected segment */
+  --text-inactive: #333;
+  --text-active: #fff;
+  background-color: var(--bg);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.my-segmented .ant-segmented-item {
+  border: none;
+  border-radius: 6px;
+  margin: 0 2px;
+}
+
+.my-segmented .ant-segmented-item-selected {
+  background-color: var(--active);
+  color: var(--text-active);
+  font-weight: 500;
+}
+
+/* optional hover tweak */
+.searchw {
+  min-width: 10px;
+}
+.calendar-controls.month-view {
+  width: 15px;
+  transition: width 0.3s ease;
+}
+
+.calendar-controls.week-view {
+  width: 134px;
+  transition: width 0.3s ease;
+}
+
+/* Add to your CSS file */
+.view-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 500px;
+}
+
+.view-controls span {
+  min-width: 130px;
+}
+
+.view-controls button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+/* Week/Month View Toggle Buttons */
+.view-controls button:first-child,
+.view-controls button:nth-child(2) {
+  background-color: #3a86ff; /* Vibrant blue */
+  color: white;
+}
+
+.view-controls button:first-child:hover,
+.view-controls button:nth-child(2):hover {
+  background-color: #2667cc;
+  box-shadow: 0 2px 4px rgba(58, 134, 255, 0.3);
+}
+
+/* Active View Button */
+.view-controls button.color-primary {
+  background-color: #1a56db; /* Darker blue */
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation Arrows */
+.view-controls button:nth-child(3),
+.view-controls button:nth-child(5) {
+  background-color: #f3f4f6; /* Light gray */
+  color: #4b5563; /* Dark gray text */
+  border: 1px solid #d1d5db;
+}
+
+.view-controls button:nth-child(3):hover,
+.view-controls button:nth-child(5):hover {
+  background-color: #e5e7eb;
+}
+
+/* Today Button */
+.view-controls button:nth-child(4) {
+  background-color: #10b981; /* Emerald green */
+  color: white;
+}
+
+.view-controls button:nth-child(4):hover {
+  background-color: #0d9b6c;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+/* Disabled State */
+.view-controls button:disabled {
+  background-color: #f3f4f6 !important;
+  color: #9ca3af !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.search {
+  max-width: 250px;
+}
+.change-view {
+  max-width: 150px;
+  min-width: 210px;
+}
+
+@media (max-width: 1200px) {
+  .calendar-controls.month-view {
+    width: 15px;
+    transition: width 0.3s ease;
+  }
+
+  .calendar-controls.week-view {
+    width: 100px;
+    transition: width 0.3s ease;
+  }
+
+  .view-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    /* max-width: 300px; */
+    min-width: 400px;
+  }
+}

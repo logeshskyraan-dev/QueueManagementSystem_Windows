@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Skyraan(Beta)v4.5.6</title>
+
+    <!-- Updated Content-Security-Policy -->
+    <!-- <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://queue.skyraantech.com; connect-src 'self' https: ws:;"
+    /> -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+      default-src 'self';
+      script-src 'self' 'unsafe-eval';
+      style-src 'self' 'unsafe-inline';
+      img-src 'self' data: http://localhost:5007/;
+      connect-src 'self' http://localhost:5007 http://192.168.100.120:82 https: ws:;
+    "
+    />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="./js/bootstrap.bundle.min.js" type="module"></script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

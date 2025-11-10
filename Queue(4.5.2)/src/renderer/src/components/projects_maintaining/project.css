@@ -1,0 +1,14 @@
+.calendar-project-grid {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.header-project-row {
+  display: flex;
+  position: sticky;
+  top: 0;
+  background-color: inherit;
+  z-index: 10;
+  border-bottom: 1px solid #ddd;
+}
+/* Style the background and tick of checked+disabled checkboxes */

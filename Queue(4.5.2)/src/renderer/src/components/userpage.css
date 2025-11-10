@@ -1,0 +1,66 @@
+/* Glassy modal for dark theme */
+.custom-dark-modal .ant-modal-content {
+  background: rgba(18, 18, 20, 0.45); /* semi-transparent dark glass */
+  backdrop-filter: blur(10px) saturate(1.05); /* blur + slight saturation */
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.06); /* subtle border to separate from mask */
+  border-radius: 10px; /* match your modal radius */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Transparent header/body/footer so the glass is continuous */
+.custom-dark-modal .ant-modal-header,
+.custom-dark-modal .ant-modal-body,
+.custom-dark-modal .ant-modal-footer {
+  background: transparent;
+  border: none;
+}
+
+/* Title + close icon visibility */
+.custom-dark-modal .ant-modal-title {
+  color: #fff;
+}
+.custom-dark-modal .ant-modal-close {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Inputs / form controls inside dark modal */
+.custom-dark-modal input,
+.custom-dark-modal textarea,
+.custom-dark-modal .ant-input,
+.custom-dark-modal .ant-select-selector {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Placeholder text */
+.custom-dark-modal ::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Primary button style inside dark modal (optional) */
+.custom-dark-modal .ant-btn-primary {
+  background: linear-gradient(90deg, #ff8a00, #ff5e00);
+  border: none;
+  color: #fff;
+}
+
+/* Slightly different style for 'nature' theme if you want */
+.custom-nature-modal .ant-modal-content {
+  background: rgb(216, 239, 211);
+  color: #083f2b;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.send {
+  transition: transform 0.5s ease;
+}
+
+.send:hover {
+  transform: scale(1.1);
+}
