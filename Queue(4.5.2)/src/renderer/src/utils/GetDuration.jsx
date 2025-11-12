@@ -9,7 +9,7 @@ const getDuration = (intervals) => {
   const minutes = Math.floor((totalSeconds % 3600) / 60)
   const seconds = Math.floor(totalSeconds % 60)
   // console.log(totalSeconds,"totalSeconds")
-  if(totalSeconds === 0){
+  if (totalSeconds === 0) {
     return null
   }
 

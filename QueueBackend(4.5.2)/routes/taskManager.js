@@ -41,6 +41,7 @@ router.post("/addproject", async (req, res) => {
       pending_description,
       is_admin,
       notes,
+      projectId
     } = req.body;
 
     const team_id = req.body.team_id ?? 2; // default to 2 if null or undefined
@@ -69,9 +70,10 @@ router.post("/addproject", async (req, res) => {
         status,
         start_date,
         end_date,
-        notes
+        notes,
+        project_id
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
     const teamId = is_admin === 1 && projectType === "notes" ? 1 : team_id;
     const values = [
@@ -86,6 +88,7 @@ router.post("/addproject", async (req, res) => {
       parsedStartDate,
       parsedEndDate,
       notes,
+      projectId 
     ];
 
     const insertQueryresult = await executeQuery(insertQuery, values);
@@ -586,7 +589,7 @@ router.get("/getnotificationlist/:emp_id", async (req, res) => {
       ORDER BY n.id DESC
     `;
 
-    const getNotificationQuery = `
+     const getNotificationQuery = `
      SELECT
   n.*,
   u.name AS employer_name
@@ -1671,7 +1674,7 @@ router.post("/mark-read", async (req, res) => {
       WHERE emp_id = ? AND notification_type = ? AND is_read = 0
     `;
 
-    const query2 = `
+     const query2 = `
       UPDATE notification
       SET read_status = JSON_SET(
         COALESCE(read_status, JSON_OBJECT()),
@@ -1694,7 +1697,7 @@ router.post("/mark-read", async (req, res) => {
   }
 });
 
-router.post("/mark-read-all", async (req, res) => {
+ router.post("/mark-read-all", async (req, res) => {
   const { emp_id, ids } = req.body;
   console.log(ids);
   if (!emp_id || !Array.isArray(ids) || ids.length === 0) {
@@ -1720,13 +1723,9 @@ router.post("/mark-read-all", async (req, res) => {
 
       const result = await executeQuery(query, [emp_id, id]);
 
-      // For debugging
       if (result?.affectedRows > 0) totalUpdated += result.affectedRows;
     }
 
-    console.log(
-      `✅ mark-read-all (type 4): ${totalUpdated} notifications updated`,
-    );
 
     res.json({
       success: true,

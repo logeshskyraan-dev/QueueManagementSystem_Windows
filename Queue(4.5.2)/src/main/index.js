@@ -311,12 +311,12 @@ function createWindow() {
 
 function setupAutoUpdater() {
   // if (!app.isPackaged) return // Only run in production builds
-  const notif2 = new Notification({
-    title: 'Wellcome back',
-    body: `Version is downloading in the background...`,
-    silent: false
-  })
-  notif2.show()
+  // const notif2 = new Notification({
+  //   title: 'Wellcome back',
+  //   body: `Version is downloading in the background...`,
+  //   silent: false
+  // })
+  // notif2.show()
 
   autoUpdater.autoDownload = true
   autoUpdater.disableWebInstaller = true

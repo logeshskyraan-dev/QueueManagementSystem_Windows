@@ -338,3 +338,16 @@
     min-width: 130px;
   }
 }
+
+.unstyled-btn:focus,
+.unstyled-btn:active,
+.unstyled-btn:hover {
+  background: transparent !important;
+  color: #4285f4 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* .unstyled-btn{
+  padding: 0px;
+} */

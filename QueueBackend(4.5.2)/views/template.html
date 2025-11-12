@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Card</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url("http://localhost:5007/public/template/birthday/birthday_template_1.png") center center no-repeat;
+        background-size: 100% 100%;
+        background-position : center;
+        color: white;
+      }
+      .content {
+        position: relative;
+        text-align: center;
+        padding: 20px;
+        border-radius: 25px;
+        min-width: 300px;
+        min-height: 300px;
+      }
+      .logo {
+        width: 130px;
+        padding: 10px;
+      }
+      .logo-content {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        width: 150px;
+        height: auto;
+        background-color: #ffffff;
+      }
+      h1 {
+        font-size: 65px;
+        color: #FF7043;
+        text-shadow: 3px 3px 10px #000;
+        
+      }
+      .message {
+        color: #FFD54F;
+        font-size: 28px;
+      }
+      .name {
+        color: #8E24AA;
+        font-size: 26px;
+        padding-top: 15px;
+        margin-bottom: 10px;
+      }
+      .dept {
+        color: #0288D1;
+        font-size: 14px;
+        padding-bottom: 80px;
+        margin-top: 1px;
+      }
+      .companyName {
+        color: #F06292;
+      }
+    </style>
+  </head>
+  <body class="content">
+    <div class="logo-content">
+      <img src="http://localhost:5007/public/image/logo.png" class="logo">
+    </div>
+    <div>
+      <h1>Happy Birthday!</h1>
+      <p class="message">Wishing you a wonderful year ahead!</p>
+      <p class="name">Logeshwar</p>
+      <p class="dept">Web Developer</p>
+    </div>
+  </body>
+  </html>

@@ -3,7 +3,6 @@ import { contextBridge, ipcRenderer } from 'electron'
 
 if (process.contextIsolated) {
   try {
-    
     // contextBridge.exposeInMainWorld('electron', electronAPI)
     contextBridge.exposeInMainWorld('screenEvents', {
       onUnlock: (cb) => {

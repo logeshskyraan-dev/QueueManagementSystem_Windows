@@ -204,7 +204,7 @@ const Table = () => {
   }
   const handleEnd = async (id) => {
     const storedTracker = localStorage.getItem('meetingTracker')
-    console.log("storedTracker",storedTracker)
+    console.log('storedTracker', storedTracker)
     const meetingTracker = storedTracker
       ? JSON.parse(storedTracker)
       : { intervals: [], pause: false, startTime: null }
@@ -227,7 +227,7 @@ const Table = () => {
         startTime: null
       })
     )
-    console.log("newIntervals,",newIntervals)
+    console.log('newIntervals,', newIntervals)
     const duration = getDuration(newIntervals)
 
     try {
@@ -258,7 +258,7 @@ const Table = () => {
     const [data] = queue.filter((data) => data.empDetails[0].emp_id === row.emp_id)
     if (data)
       return (
-        (data.status === 'accepted'  && (
+        (data.status === 'accepted' && (
           <button
             className="action-button"
             disabled={selectAll || selectedRows.length > 0}

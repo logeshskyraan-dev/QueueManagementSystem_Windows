@@ -94,28 +94,7 @@ export const addToQueue = async (emp_ids, data) => {
     } else {
       data.employeeDetails = queryData;
     }
-    // const insertQuery = `INSERT INTO meetings (
-    //                       meeting_id,
-    //                       queuedEmpId,
-    //                       token,
-    //                       notification_count,
-    //                       employeeDetails,
-    //                       starttime,
-    //                       status,
-    //                       flag,
-    //                       description,
-    //                       requestTo,
-    //                       request_type,
-    //                       discussion_id,
-    //                       in_time,
-    //                       out_time,
-    //                       ticketType,
-    //                       entry_flag,
-    //                       all_members,
-
-    //                     ) VALUES (?, ?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )`;
-
-    const insertQuery = `INSERT INTO meetings (
+     const insertQuery = `INSERT INTO meetings (
                           meeting_id, 
                           queuedEmpId,
                           token,
@@ -132,28 +111,9 @@ export const addToQueue = async (emp_ids, data) => {
                           out_time,
                           ticketType,
                           entry_flag,
-                          all_members
-                        ) VALUES (?, ?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
-
-    // const insertData = [
-    //   data.id,
-    //   data.queuedEmpId,
-    //   data.token,
-    //   data.notification,
-    //   JSON.stringify(data.employeeDetails),
-    //   data.status, // ✅ matches "status"
-    //   data.flag, // ✅ matches "flag"
-    //   data.description, // ✅ matches "description"
-    //   data.requestTo || 'manager',
-    //   data.request_type , // ✅ matches "request_type"
-    //   data.discussion_id || null,
-    //   data.in_time,
-    //   data.out_time,
-    //   data.ticketType,
-    //   data.entry_flag,
-    //   data.all,
-    //   // data.log_time
-    // ];
+                          all_members,
+                          log_time 
+                        ) VALUES (?, ?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,?)`;
 
     const insertData = [
       data.id,
@@ -164,15 +124,17 @@ export const addToQueue = async (emp_ids, data) => {
       data.status, // ✅ matches "status"
       data.flag, // ✅ matches "flag"
       data.description, // ✅ matches "description"
-      data.requestTo || "manager",
-      data.request_type, // ✅ matches "request_type"
+      data.requestTo || 'manager',
+      data.request_type , // ✅ matches "request_type"
       data.discussion_id || null,
       data.in_time,
       data.out_time,
       data.ticketType,
       data.entry_flag,
       data.all,
+      data.log_time
     ];
+    
     console.log(insertData);
     await executeQuery(insertQuery, insertData);
 

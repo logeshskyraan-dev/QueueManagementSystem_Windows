@@ -535,7 +535,8 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
         team: data.team,
         team_name: data.team_name,
         status: meetingData.status,
-        role: auth.emp_id === 'SKY001' ? 'admin' : 'tl'
+        role: auth.emp_id === 'SKY001' ? 'admin' : 'tl',
+        req_emp_id: auth.emp_id
       }
 
       const res = await axios.post(endpoint, payload)

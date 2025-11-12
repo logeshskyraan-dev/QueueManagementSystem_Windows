@@ -82,6 +82,7 @@ const Calendar = () => {
   const [currenteditEmp, setcurrenteditEmp] = useState([])
 
   const [teamLeaders, setteamLeaders] = useState([])
+  const [projectId, setProjectId] = useState()
   const [projectType, setProjectType] = useState('assigning')
   const [projectTypeedit, setProjectTypeedit] = useState('')
 
@@ -104,9 +105,9 @@ const Calendar = () => {
 
   useEffect(() => {
     if (isModalOpen && clickedDate) {
-      // Default to 9:00 AM - 5:00 PM on clicked date
-      const defaultStart = dayjs(clickedDate).hour(9).minute(0).second(0)
-      const defaultEnd = dayjs(clickedDate).hour(17).minute(0).second(0)
+      // Default to 9:30 AM - 7:00 PM on clicked date
+      const defaultStart = dayjs(clickedDate).hour(9).minute(30).second(0)
+      const defaultEnd = dayjs(clickedDate).hour(19).minute(0).second(0)
 
       form.setFieldsValue({
         timeRange: [defaultStart, defaultEnd], // For TimePicker display
@@ -142,17 +143,20 @@ const Calendar = () => {
     setCharCount(0) // Reset character count when canceling the modal
   }
 
-  const handleModal2 = (employee, date) => {
+  const handleModal2 = (employee, date, projectTitle, projectId) => {
     form.resetFields() // Reset form first
     setcurrentEmp(employee)
     setClickedDate(date)
-    setIsModalOpen(true)
-
+    console.log(projectId, 'projectId')
+    console.log(projectTitle, 'projectTitle')
+    setProjectId(projectId)
     // Set fresh values after reset
     form.setFieldsValue({
       projectType: 'assigning',
-      teamLeader: employee?.emp_id || null
+      teamLeader: employee?.emp_id || null,
+      projectTitle: projectTitle || null
     })
+    setIsModalOpen(true)
   }
 
   const handleSubmit = async (values) => {
@@ -221,7 +225,8 @@ const Calendar = () => {
         is_admin,
         pending_description: pending_description || '',
         reason: reason || '',
-        notes: notes || ''
+        notes: notes || '',
+        projectId: projectId
       })
 
       if (response.status === 200) {
@@ -231,6 +236,7 @@ const Calendar = () => {
         })
         setIsModalOpen(false)
         form.resetFields()
+        setProjectId()
         setCharCount(0)
         setSelectedStatus('Assigned')
         setProjectType('assigning')
@@ -928,7 +934,7 @@ const Calendar = () => {
                       const isAvailable = checkAvailabilityAll(employee.emp_id, date)
                       const dayTasks = getTasksForDay(employee.emp_id, date)
                       const dayProjects = getProjectsForDay(employee.emp_id, date, project)
-                      console.log(dayProjects, 'vc')
+                      // console.log(dayProjects, 'vc')
                       const leaveTask = checkIsLeave(employee.emp_id, date)
                       const cellClass = isSunday
                         ? 'no-task-cell'
@@ -956,7 +962,6 @@ const Calendar = () => {
                       ) : (
                         <Popover
                           overlayStyle={{ minWidth: 250, maxWidth: 400 }}
-                          
                           content={
                             <div>
                               <strong>{formatDateTooltip(date)}</strong>
@@ -1073,13 +1078,37 @@ const Calendar = () => {
                                             </div>
                                           )}
 
+                                          <Button
+                                            type="link"
+                                            style={{
+                                              border: 'none',
+                                              backgroundColor: 'transparent',
+                                              color: '#4285F4',
+                                              padding: '0',
+                                              boxShadow: 'none'
+                                            }}
+                                            className="unstyled-btn"
+                                            onClick={() => {
+                                              if (
+                                                (employee.is_team_lead == '1' &&
+                                                  auth.role === 'admin') ||
+                                                auth.is_team_lead === 1
+                                              ) {
+                                                handleModal2(employee, date, p.title, p.id)
+                                                setVisiblePopoverId(null) // 👈 closes the popover
+                                              }
+                                            }}
+                                          >
+                                            Add to today task
+                                          </Button>
+
                                           {/* 👤 Project Members */}
                                           {/* <Paragraph style={{ fontSize: '12px', marginBottom: 0 }}>
                                             <strong>Members:</strong> {p.project_members || 'N/A'}
                                           </Paragraph>
                                           <Paragraph style={{ fontSize: '12px', marginBottom: 0 }}>
-                                            <strong>Employee:</strong> {p.employee_names || 'N/A'}
-                                          </Paragraph> */}
+                                            <strong>Employees:</strong> {p.employee_names || 'N/A'}
+                                          </Paragraph>  */}
                                         </Space>
                                       </div>
                                     ))}
@@ -1593,9 +1622,7 @@ const Calendar = () => {
         {/* Modal for Adding Project */}
         <Modal
           title={
-            <div style={{ padding: '5px', fontSize: '18px', fontWeight: '600' }}>
-              Assign Project
-            </div>
+            <div style={{ padding: '5px', fontSize: '18px', fontWeight: '600' }}>Assign Task</div>
           }
           visible={isModalOpen}
           onCancel={handleCancel}
@@ -1624,26 +1651,32 @@ const Calendar = () => {
           >
             {' '}
             <div className="p-3">
-              {auth.role === 'admin' ? (
-                <Form.Item name="projectType" label="Project Type">
-                  <Radio.Group onChange={(e) => setProjectType(e.target.value)} value={projectType}>
-                    {/* <Radio value="notes">Project Notes</Radio> */}
-                    <Radio value="assigning">Project Assigning</Radio>
-                    <Radio value="halfdayleave">Half-Day Leave</Radio>
-                    <Radio value="leave">Leave</Radio>
-                  </Radio.Group>
-                </Form.Item>
-              ) : (
-                <Form.Item name="projectType" label="Project Type">
-                  <Radio.Group onChange={(e) => setProjectType(e.target.value)} value={projectType}>
-                    <Radio value="assigning">Project Assigning</Radio>
-                    <Radio value="halfdayleave">Half-Day Leave</Radio>
-                    <Radio value="leave">Leave</Radio>{' '}
-                  </Radio.Group>
-                </Form.Item>
-              )}
-
-              {projectType === 'assigning' && auth.role === 'admin' && (
+              {!projectId &&
+                (auth.role === 'admin' ? (
+                  <Form.Item name="projectType" label="Task Type">
+                    <Radio.Group
+                      onChange={(e) => setProjectType(e.target.value)}
+                      value={projectType}
+                    >
+                      {/* <Radio value="notes">Project Notes</Radio> */}
+                      <Radio value="assigning">Task Assigning</Radio>
+                      <Radio value="halfdayleave">Half-Day Leave</Radio>
+                      <Radio value="leave">Leave</Radio>
+                    </Radio.Group>
+                  </Form.Item>
+                ) : (
+                  <Form.Item name="projectType" label="Task Type">
+                    <Radio.Group
+                      onChange={(e) => setProjectType(e.target.value)}
+                      value={projectType}
+                    >
+                      <Radio value="assigning">Task Assigning</Radio>
+                      <Radio value="halfdayleave">Half-Day Leave</Radio>
+                      <Radio value="leave">Leave</Radio>
+                    </Radio.Group>
+                  </Form.Item>
+                ))}
+              {!projectId && projectType === 'assigning' && auth.role === 'admin' && (
                 <Form.Item
                   name="teamLeader"
                   label="Team Leaders List"
@@ -1674,13 +1707,13 @@ const Calendar = () => {
                   {/* Project Title */}
                   <Form.Item
                     name="title"
-                    label="Project Title"
-                    rules={[{ required: true, message: 'Please enter the project title!' }]}
+                    label="Task Title"
+                    rules={[{ required: true, message: 'Please enter the Task title!' }]}
                   >
                     <input
                       type="text"
                       className={`${theme.current !== 'light' ? theme.current : ''} form-control`}
-                      placeholder="Enter Project Title"
+                      placeholder="Enter Task Title"
                       style={{
                         borderRadius: '5px',
                         padding: '10px',
@@ -1691,11 +1724,34 @@ const Calendar = () => {
                       }}
                     />
                   </Form.Item>
+                  {/* Project Title */}
+                  {projectId && (
+                    <Form.Item
+                      name="projectTitle"
+                      label="Project Title"
+                      rules={[{ required: true, message: 'Please enter the Task title!' }]}
+                    >
+                      <input
+                        type="text"
+                        className={`${theme.current !== 'light' ? theme.current : ''} form-control`}
+                        placeholder="Enter Task Title"
+                        style={{
+                          borderRadius: '5px',
+                          padding: '10px',
+                          fontSize: '16px',
+                          border: '1px solid #D9D9D9',
+                          backgroundColor: theme.backgroundColor,
+                          color: theme.color
+                        }}
+                        disabled
+                      />
+                    </Form.Item>
+                  )}
 
                   {/* Project Description */}
                   <Form.Item
                     name="description"
-                    label="Project Description"
+                    label="Task Description"
                     rules={[{ required: true, message: 'Please add a description!' }]}
                   >
                     <textarea
@@ -1734,7 +1790,7 @@ const Calendar = () => {
                   </Form.Item>
 
                   {/* Status Buttons */}
-                  <Form.Item name="status" label="Project Status">
+                  <Form.Item name="status" label="Task Status">
                     <div style={{ display: 'flex', gap: '10px' }}>
                       {['Assigned', 'Ongoing', 'Onhold', 'Pending', 'Completed'].map((status) => {
                         const buttonColors = {
@@ -1813,7 +1869,7 @@ const Calendar = () => {
                     </>
                   )}
                   {/* Project Notes */}
-                  <Form.Item name="notes" label="Project Notes">
+                  <Form.Item name="notes" label="Task Notes">
                     <textarea
                       rows={5}
                       className={`${theme.current !== 'light' ? theme.current : ''} form-control`}
@@ -1848,7 +1904,7 @@ const Calendar = () => {
                       {charCount1}/{maxChars}
                     </span>
                   </Form.Item>
-                  <Form.Item name="duration" label="Project Duration">
+                  <Form.Item name="duration" label="Task Duration">
                     <RangePicker
                       showTime={{ format: 'HH:mm' }} // Enable time picker
                       format="YYYY-MM-DD HH:mm" // Full date-time format
@@ -1863,7 +1919,8 @@ const Calendar = () => {
                         if (dates && dates.length === 2) {
                           const startDate = dates[0] ? dayjs(dates[0]).unix() : null
                           const endDate = dates[1] ? dayjs(dates[1]).unix() : null
-
+                          console.log(startDate)
+                          console.log(endDate)
                           form.setFieldsValue({
                             startDate,
                             endDate
@@ -1940,7 +1997,7 @@ const Calendar = () => {
         {/* Modal for Edit Project */}
         <Modal
           title={
-            <div style={{ padding: '5px', fontSize: '18px', fontWeight: '600' }}>Edit Project</div>
+            <div style={{ padding: '5px', fontSize: '18px', fontWeight: '600' }}>Edit Task</div>
           }
           destroyOnClose={true}
           visible={isModalOpen2}
@@ -1960,13 +2017,13 @@ const Calendar = () => {
           <Form form={form2} onFinish={handleSubmit2} layout="vertical">
             <div className="p-4">
               {auth.role === 'admin' ? (
-                <Form.Item name="projectType" label="Project Type">
+                <Form.Item name="projectType" label="Task Type">
                   <Radio.Group
                     onChange={(e) => setProjectTypeedit(e.target.value)}
                     value={projectType}
                   >
-                    <Radio value="notes">Project Notes</Radio>
-                    <Radio value="assigning">Project Assigning</Radio>
+                    <Radio value="notes">Task Notes</Radio>
+                    <Radio value="assigning">Task Assigning</Radio>
                     {auth.is_team_lead === 1 && <Radio value="request">To Manager</Radio>}
                   </Radio.Group>
                 </Form.Item>
@@ -2002,13 +2059,13 @@ const Calendar = () => {
               {/* Project Title */}
               <Form.Item
                 name="title"
-                label="Project Title"
-                rules={[{ required: true, message: 'Please enter the project title!' }]}
+                label="Task Title"
+                rules={[{ required: true, message: 'Please enter the Task title!' }]}
               >
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="Enter Project Title"
+                  placeholder="Enter Task Title"
                   style={{
                     borderRadius: '5px',
                     padding: '10px',
@@ -2020,7 +2077,7 @@ const Calendar = () => {
               {/* Project Description */}
               <Form.Item
                 name="description"
-                label="Project Description"
+                label="Task Description"
                 rules={[{ required: true, message: 'Please add a description!' }]}
               >
                 <textarea
@@ -2058,7 +2115,7 @@ const Calendar = () => {
 
               {/* Status Buttons */}
               {
-                <Form.Item name="status" label="Project Status">
+                <Form.Item name="status" label="Task Status">
                   <div style={{ display: 'flex', gap: '10px' }}>
                     {['Assigned', 'Ongoing', 'Onhold', 'Pending', 'Completed'].map((status) => {
                       const isSelected = selectedStatus?.toLowerCase() === status.toLowerCase()

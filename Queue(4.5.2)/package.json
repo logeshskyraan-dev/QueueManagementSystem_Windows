@@ -1,7 +1,7 @@
 {
   "name": "queue_management_ex1",
-  "version": "4.5.6",
-  "description": "Queue Management for discussion and meeting's.", 
+  "version": "4.5.1",
+  "description": "Queue Management for discussion and meeting's.",
   "main": "./out/main/index.js",
   "author": "https://www.skyraan.com/",
   "icon": "",

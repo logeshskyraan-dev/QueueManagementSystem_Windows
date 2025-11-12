@@ -125,7 +125,6 @@ const UserPage = ({ onTrigger }) => {
     }
   }
 
-
   useEffect(() => {
     const savedTime = localStorage.getItem('timerTime')
     const savedTimestamp = localStorage.getItem('timerTimestamp')
@@ -303,14 +302,14 @@ const UserPage = ({ onTrigger }) => {
         queue.message !== 'resolved'
       ) {
         // console.log('queue.message', queue.message)
+        setMessage(queue.message)
+        setperson(queue.person)
         if (
-          queue.message !== 'You are added to current meeting! Join now' &&
+          queue.message === 'You are added to the current meeting! Join now.' ||
           queue.message !== 'new'
         ) {
           setShowModal(true)
         }
-        setMessage(queue.message)
-        setperson(queue.person)
         setAllNotifications(queue.notifications)
         if (queue.apiType !== 'add-employee-without-metting') {
           if (window.Notification) {

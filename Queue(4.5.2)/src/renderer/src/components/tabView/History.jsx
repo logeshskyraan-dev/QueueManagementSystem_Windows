@@ -30,7 +30,7 @@ const History = () => {
   }
 
   const fetchHistory = async (val) => {
-    if(val) console.log("first")
+    if (val) console.log('first')
     if (val || val !== undefined) {
       const currentDate = new Date(date)
       console.log(currentDate)
