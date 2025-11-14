@@ -57,6 +57,21 @@ router.post("/addproject", async (req, res) => {
     const parsedStartDate = formatDate(start_date);
     const parsedEndDate = formatDate(end_date);
 
+    // In leave or halfday will update
+    if (projectType === "leave" || projectType === "halfdayleave") {
+      const existingLeave = await executeQuery(
+        "SELECT * FROM tasks WHERE emp_id = ? AND start_date = ? AND status = 'leave'",
+        [emp_id, parsedStartDate]
+      );
+      if (existingLeave.length > 0) {
+        await executeQuery(
+          "UPDATE tasks SET projectType = ?, end_date = ?, notes = ? WHERE id = ?",
+          [projectType, parsedEndDate, notes, existingLeave[0].id]
+        );
+        return res.status(200).json({ message: "Leave updated successfully!" });
+      }
+    }
+
     // Insert new project/task
     const insertQuery = `
       INSERT INTO tasks (
@@ -93,7 +108,7 @@ router.post("/addproject", async (req, res) => {
 
     const insertQueryresult = await executeQuery(insertQuery, values);
     const message_id = insertQueryresult.insertId;
-    console.log("Inserted ID:", insertQueryresult.insertId);
+    // console.log("Inserted ID:", insertQueryresult.insertId);
 
     // Get updated task list
     const getTaskQuery = `
@@ -138,7 +153,7 @@ router.post("/addproject", async (req, res) => {
     );
     const notifications = { tasks: tasks, tickets: tickets };
     // taskNotificationResult will be an array (rows)
-    console.log("notifications:", notifications);
+    // console.log("notifications:", notifications);
 
     // Broadcast updated task list to all connected users
     const queueData = await getData();
@@ -575,7 +590,7 @@ router.delete("/deletetask/:id", async (req, res) => {
 });
 
 router.get("/getnotificationlist/:emp_id", async (req, res) => {
-  console.log("sertdfgyh");
+  // console.log("sertdfgyh");
 
   const emp_id = req.params.emp_id;
   try {
@@ -629,7 +644,7 @@ ORDER BY n.id DESC
     const notification = NotificationResult.filter(
       (item) => item.notification_type === 4,
     );
-    console.log(notification, "lll");
+    // console.log(notification, "lll");
     // console.log("taskNotificationResult", taskNotificationResult);
     res.json({ notifications: { tasks, tickets, notification } });
   } catch (err) {
@@ -732,7 +747,7 @@ router.post("/tickets", async (req, res) => {
     );
     const notifications = { tasks: tasks, tickets: tickets };
     // taskNotificationResult will be an array (rows)
-    console.log("notifications:", notifications);
+    // console.log("notifications:", notifications);
 
     const flag = "employee";
     const in_time = null;
@@ -965,7 +980,7 @@ router.get("/getprojectlist", async (req, res) => {
     `;
 
     const result = await executeQuery(query, params);
-    console.log(result);
+    // console.log(result);
     res.status(200).json({ result: 1, data: result, message: "Project List" });
   } catch (err) {
     console.error(err);
@@ -1165,6 +1180,20 @@ router.post("/createmeeting", async (req, res) => {
       });
     }
 
+    const projectQuery = 'select project_members from projects where id = ?' 
+
+    const [project] = await executeQuery(projectQuery,[project_id])
+    // const projectMembers = project.map((t) => t.project_members)
+    console.log(project.projectMembers)
+
+    // const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message) VALUES (?,?,?,?)`;
+    // await executeQuery(notificationInsertQuery, [
+    //   "SKY001",
+    //   JSON.stringify(projectMembers),
+    //   4,
+    //   "Your Project Meeting Will Scheduled",
+    // ]);
+
     // Validate date format (YYYY-MM-DD)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       return res.status(400).json({
@@ -1253,6 +1282,8 @@ router.post("/createmeeting", async (req, res) => {
       completed === "scheduled" ? 0 : 1,
       description,
     ]);
+
+
 
     return res.status(201).json({
       success: true,
@@ -1699,7 +1730,7 @@ router.post("/mark-read", async (req, res) => {
 
  router.post("/mark-read-all", async (req, res) => {
   const { emp_id, ids } = req.body;
-  console.log(ids);
+  // console.log(ids);
   if (!emp_id || !Array.isArray(ids) || ids.length === 0) {
     return res.status(400).json({
       success: false,

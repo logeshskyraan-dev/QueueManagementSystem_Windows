@@ -3,11 +3,13 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import cookie from "cookie";
 import { activeUsers, executeQuery } from "../server.js";
+import rateLimit from "express-rate-limit";
 
 const router = express.Router();
 
 router.post("/login", async (req, res) => {
   try {
+    console.log(req.ip, "pppppp");
     const { emp_id, password } = req.body;
     const { ip, location } = req.query;
     const query =
@@ -34,7 +36,7 @@ router.post("/login", async (req, res) => {
         .slice(0, 19)
         .replace("T", " ");
       const checkInOffice = location === "true" ? 1 : 0;
-      console.log(location, "sdf");
+      // console.log(location, "sdf");
       const logquery = `INSERT INTO user_activity_log (emp_id, event_type,event_time,ip,location) VALUES (?, ?, ?, ?,?)`;
       const logresponse = await executeQuery(logquery, [
         emp_id,
@@ -85,7 +87,7 @@ router.post("/logout", async (req, res) => {
   try {
     const { emp_id } = req.body;
     const { ip, location } = req.query;
-    console.log(location);
+    // console.log(location);
     delete activeUsers[emp_id];
     const query = "UPDATE users SET status = 0 WHERE emp_id = ?";
     const response = await executeQuery(query, [emp_id]);

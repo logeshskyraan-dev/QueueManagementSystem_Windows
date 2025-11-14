@@ -68,17 +68,21 @@ app.use("/poster", GENERATE_IMAGE);
 //   database: "skyraantech_queuemanagement_db"
 // });
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
   host: "localhost",
   user: process.env.USER,
   password: process.env.PASSWORD,
   database: process.env.DATABASE,
   multipleStatements: true,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
 });
 
-db.connect((err) => {
+db.getConnection((err, connection) => {
   if (err) throw err;
   console.log("DB Connected");
+  connection.release(); // Always release back to the pool
 });
 
 // ---------------Dahsboar API Starting -----------------//
@@ -237,7 +241,8 @@ app.put(
 // ------------Login Dashbboard------//
 app.post("/loginform", (req, res) => {
   const sql = "SELECT * FROM admins WHERE admin_email=? ";
-
+  const ip = req.ip
+  console.log(ip,"ippppp")
   db.query(sql, [req.body.email], (err, data) => {
     if (err) {
       return res.json("Login failed");
@@ -279,7 +284,7 @@ app.post("/login", async (req, res) => {
   try {
     const sql = "SELECT * FROM employees WHERE name=?";
     const data = await executeQuery(sql, [req.body.email]);
-
+    console.log(req.ip,"ipppp")
     if (data.length > 0) {
       const passwordMatch = await bcrypt.compare(
         req.body.password,
@@ -846,7 +851,7 @@ app.put("/admin/edit/:id", uploadadminimg.single("admin_image"), (req, res) => {
               privileges,
               id,
             ];
-            console.log(hash);
+            // console.log(hash);
             db.query(sql, values, (updateErr, updateResult) => {
               if (updateErr) {
                 console.error("Error executing SQL query:", updateErr);
@@ -1001,7 +1006,7 @@ app.put(
                   console.error("Error executing SQL query:", updateErr);
                   res.status(500).json({ message: "Error occurred" });
                 } else {
-                  console.log("Update result:", updateResult);
+                  // console.log("Update result:", updateResult);
                   // Delete old image if it exists and a new one was uploaded
                   if (req.file && currentAdminImage) {
                     deleteOldImage(currentAdminImage);
@@ -1166,7 +1171,7 @@ export const updateAllUsers = async (data) => {
       };
     });
     const sortedData = reorderQueue(updatedData);
-    console.log();
+    // console.log();
     const queueData = sortedData.filter((data) => data.postpone === 0);
     const postponedData = sortedData.filter((data) => data.postpone === 1);
     Object.keys(activeUsers).forEach((id) => {
@@ -1192,7 +1197,7 @@ export const updateSpecificUsers = async (
   apitype = ""
 ) => {
   const timerData = await readJsonFile(process.env.TIMER_PATH);
-  console.log("1 flag", flag);
+  // console.log("1 flag", flag);
 
   try {
     const updatedData = data.map((record) => {
@@ -1211,7 +1216,7 @@ export const updateSpecificUsers = async (
     // 🔁 Only send to specific emp_ids if provided, otherwise fallback to all
     const targetEmpIds =
       emp_ids.length > 0 ? emp_ids : Object.keys(activeUsers);
-    console.log("targetEmpIds", targetEmpIds);
+    // console.log("targetEmpIds", targetEmpIds);
 
     targetEmpIds.forEach(async (id) => {
         const getNotificationQuery = `
@@ -1279,7 +1284,7 @@ export const updateToAdmin = async (data, apitype) => {
         time: updatedDate,
       };
     });
-    console.log("apitype", apitype);
+    // console.log("apitype", apitype);
 
     const sortedData = reorderQueue(updatedData);
     const queueData = sortedData.filter((data) => data.postpone === 0);
@@ -1303,7 +1308,7 @@ export const updateToAdmin = async (data, apitype) => {
 
 export const updateToSpecificuser = async (data, emp_id, requestTo) => {
   const timerData = await readJsonFile(process.env.TIMER_PATH);
-  console.log("emp_id", emp_id);
+  // console.log("emp_id", emp_id);
 
   try {
     const updatedData = data.map((record) => {
@@ -1344,7 +1349,7 @@ app.get("/active-users/:emp_id", async (req, res) => {
   res.setHeader("Connection", "keep-alive");
 
   activeUsers[emp_id] = res;
-  console.log("activeUser", emp_id);
+  // console.log("activeUser", emp_id);
   const queueData = await getData();
 
   const query = "UPDATE users SET status = 1 WHERE emp_id = ?";
@@ -1356,8 +1361,8 @@ app.get("/active-users/:emp_id", async (req, res) => {
 app.get("/logactive-users/:emp_id", async (req, res) => {
   const { emp_id } = req.params;
   const { ip, version, location } = req.query;
-  console.log(" /logactive-users req.query and emp_id", emp_id, req.query);
-  console.log(location, "lo");
+  // console.log(" /logactive-users req.query and emp_id", emp_id, req.query);
+  // console.log(location, "lo");
   try {
     activeUsers[emp_id] = res;
 
@@ -1407,7 +1412,7 @@ app.get("/logactive-users/:emp_id", async (req, res) => {
 app.post("/end-connection/:emp_id", async (req, res) => {
   try {
     const { emp_id } = req.params;
-    console.log("req.query", req.query);
+    // console.log("req.query", req.query);
     const event_type = "logout";
     delete activeUsers[emp_id];
 
@@ -1489,7 +1494,7 @@ app.post("/meeting-request", async (req, res) => {
       "Meet me immediately",
     ]);
 
-    console.log("flag", flag);
+    // console.log("flag", flag);
     emp_ids.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -1525,7 +1530,7 @@ ORDER BY n.id DESC
         tickets: [],
         notification: notification,
       };
-      console.log(notification, "lkjh");
+      // console.log(notification, "lkjh");
       if (activeUsers[id]) {
         activeUsers[id].write(
           `data: ${JSON.stringify({
@@ -1707,7 +1712,7 @@ app.post("/end-meeting", async (req, res) => {
 app.post("/revoke-request", async (req, res) => {
   try {
     const { id, flag } = req.body;
-    console.log("RevokePage");
+    // console.log("RevokePage");
     // 1. Either delete or reset the request based on flag
     if (flag === "admin" || flag === "priority") {
       const deleteQuery = `DELETE FROM meetings WHERE meeting_id = ?`;
@@ -1833,7 +1838,7 @@ ORDER BY n.id DESC
         tickets: [],
         notification: notification,
       };
-      console.log(notification, "lkjh");
+      // console.log(notification, "lkjh");
       if (activeUsers[id]) {
         activeUsers[id].write(
           `data: ${JSON.stringify({
@@ -1928,7 +1933,7 @@ ORDER BY n.id DESC
         tickets: [],
         notification: notification,
       };
-      console.log(notification, "lkjh");
+      // console.log(notification, "lkjh");
       if (activeUsers[id]) {
         activeUsers[id].write(
           `data: ${JSON.stringify({
@@ -1985,7 +1990,7 @@ app.post("/join-meeting", async (req, res) => {
       4,
       "You are added to the current meeting! Join now.",
     ]);
-    console.log(emp_ids, "ggg");
+    // console.log(emp_ids, "ggg");
     emp_ids.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -2022,7 +2027,7 @@ ORDER BY n.id DESC
         notification: notification,
       };
       if (activeUsers[id]) {
-        console.log("odssss", id);
+        // console.log("odssss", id);
         activeUsers[id].write(
           `data: ${JSON.stringify({
             message: "You are added to the current meeting! Join now.",
@@ -2070,7 +2075,7 @@ app.post("/user-request", async (req, res) => {
         ? log_time.split(" ")[0]
         : new Date().toISOString().split("T")[0];
       const existing = await executeQuery(checkSql, [searchPattern, logDate]);
-      console.log("logDate,existing", logDate, existing);
+      // console.log("logDate,existing", logDate, existing);
 
       if (existing.length > 0) {
         return res.status(201).json({
@@ -2080,7 +2085,7 @@ app.post("/user-request", async (req, res) => {
       }
     }
 
-    console.log("req.body", req.body);
+    // console.log("req.body", req.body);
 
     // Determine queued employee
     let queuedEmpId = "SKY001";
@@ -2327,10 +2332,10 @@ app.post("/notify-employee", async (req, res) => {
     await executeQuery(updateQuery, [id]);
     const queueData = await getData();
     const person = role === "admin" ? "admin" : "tl";
-    console.log("person", person);
+    // console.log("person", person);
 
     const [current] = queueData.filter((data) => data.id === id);
-    console.log(current);
+    // console.log(current);
     const queuedEmpId = current?.queuedEmpId;
     const emp_ids = current?.employeeDetails?.map((val) => val.emp_id);
     const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
@@ -2376,7 +2381,7 @@ ORDER BY n.id DESC
         tickets: [],
         notification: notification,
       };
-      console.log(notification, "lkjh");
+      // console.log(notification, "lkjh");
 
       if (activeUsers[id]) {
         activeUsers[id].write(
@@ -2410,6 +2415,15 @@ app.post("/resolve-queue", async (req, res) => {
     const queuedEmpId = oldData?.queuedEmpId;
     const deleteQuery = `UPDATE meetings SET status = 'ended' WHERE meeting_id = ?`;
     await executeQuery(deleteQuery, [id]);
+
+    const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
+    await executeQuery(notificationInsertQuery, [
+      queuedEmpId,
+      JSON.stringify(emp_ids),
+      4,
+      "Your Query has been resolved",
+      oldData?.o_id,
+    ]);
 
     emp_ids.forEach(async (id) => {
       const getNotificationQuery = `
@@ -2446,7 +2460,7 @@ ORDER BY n.id DESC
         tickets: [],
         notification: notification,
       };
-      console.log(notification, "lkjh");
+      // console.log(notification, "lkjh");
       if (activeUsers[id]) {
         activeUsers[id].write(
           `data: ${JSON.stringify({
@@ -2459,14 +2473,6 @@ ORDER BY n.id DESC
       }
     });
     const updatedData = await getData();
-    const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
-    await executeQuery(notificationInsertQuery, [
-      queuedEmpId,
-      JSON.stringify(emp_ids),
-      4,
-      "Your Query has been resolved",
-      oldData?.o_id,
-    ]);
     updateSpecificUsers(updatedData, emp_ids);
     updateToAdmin(updatedData);
     res.status(200).json({ message: "success" });
@@ -2488,7 +2494,7 @@ app.post("/add-employee", async (req, res) => {
       team_name,
       req_emp_id
     };
-    console.log("req body", req.body);
+    // console.log("req body", req.body);
     const oldData = await getData();
     const [current] = oldData?.filter((data) => data.id === meeting_id);
     if (current.employeeDetails) current.employeeDetails.push(newEmployee);
@@ -2543,7 +2549,7 @@ ORDER BY n.id DESC
       };
 
     const queueData = await getData();
-    console.log("status", status);
+    // console.log("status", status);
     if (status === "inmeeting") {
       // console.log(emp_id, "lllllllllll");
       if (activeUsers[emp_id])
@@ -2569,7 +2575,7 @@ ORDER BY n.id DESC
       .filter((data) => data.id === id)
       .map((val) => val.employeeDetails);
     const emp_ids = currentqueue?.map((val) => val.emp_id);
-    console.log("employees ids", emp_ids);
+    // console.log("employees ids", emp_ids);
 
     updateToAdmin(queueData);
     updateSpecificUsers(queueData, emp_ids, 0, "add-employee");
@@ -2607,7 +2613,7 @@ app.post("/remove-employee", async (req, res) => {
       .filter((data) => data.id === id)
       .map((val) => val.employeeDetails);
     const emp_ids = currentqueue?.map((val) => val.emp_id);
-    console.log("employees ids remove", emp_ids);
+    // console.log("employees ids remove", emp_ids);
 
     updateToAdmin(queueData);
     // updateSpecificUsers(queueData, [emp_id],0,'remove-employee');
@@ -2656,7 +2662,7 @@ app.post("/buffer-time", async (req, res) => {
 
     if (existing.length > 0) {
       // Update existing record
-      console.log("time", time);
+      // console.log("time", time);
       await executeQuery(`UPDATE buffer_time SET time = ? WHERE emp_id = ?`, [
         time,
         emp_id,
@@ -2686,7 +2692,7 @@ app.get("/buffer-time/:emp_id", async (req, res) => {
     );
 
     if (result.length > 0) {
-      console.log("result[0].time", result[0].time);
+      // console.log("result[0].time", result[0].time);
       res.status(200).json({ time: result[0].time });
     } else {
       res.status(404).json({ message: "No buffer time found" });

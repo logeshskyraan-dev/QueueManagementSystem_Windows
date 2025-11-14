@@ -304,13 +304,14 @@ const UserPage = ({ onTrigger }) => {
         // console.log('queue.message', queue.message)
         setMessage(queue.message)
         setperson(queue.person)
+        setAllNotifications(queue.notifications)
+        console.log(queue.notifications)
         if (
           queue.message === 'You are added to the current meeting! Join now.' ||
           queue.message !== 'new'
         ) {
           setShowModal(true)
         }
-        setAllNotifications(queue.notifications)
         if (queue.apiType !== 'add-employee-without-metting') {
           if (window.Notification) {
             const notification = new Notification('New Message', {
@@ -341,6 +342,7 @@ const UserPage = ({ onTrigger }) => {
           audio.play().catch((err) => console.error('Audio playback failed:', err))
         }
         setresolvedDescription(queue?.description)
+        setAllNotifications(queue?.notifications)
         setShowModal5(true)
         notification.onclick = (event, arg) => {
           window.electron_api.showMainWindow()

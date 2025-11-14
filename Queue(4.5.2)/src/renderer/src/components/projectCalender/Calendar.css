@@ -348,6 +348,12 @@
   outline: none !important;
 }
 
-/* .unstyled-btn{
-  padding: 0px;
-} */
+.unstyled-btn {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: auto !important;
+  line-height: normal !important;
+  display: inline; /* Prevent button from being block-level */
+}

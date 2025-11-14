@@ -246,7 +246,7 @@ function createWindow() {
       contextIsolation: true,
       preload: join(__dirname, '../preload/index.js'),
       sandbox: true,
-      devTools: true,
+      devTools: !app.isPackaged,
       frame: false, // removes OS title bar
       titleBarStyle: 'hidden' // for macOS
     }
@@ -310,13 +310,13 @@ function createWindow() {
 }
 
 function setupAutoUpdater() {
-  // if (!app.isPackaged) return // Only run in production builds
-  // const notif2 = new Notification({
-  //   title: 'Wellcome back',
-  //   body: `Version is downloading in the background...`,
-  //   silent: false
-  // })
-  // notif2.show()
+  if (!app.isPackaged) return
+
+  autoUpdater.setFeedURL({
+    provider: 'github',
+    owner: 'logeshskyraan-dev',
+    repo: 'QueueManagementSystem_Windows'
+  })
 
   autoUpdater.autoDownload = true
   autoUpdater.disableWebInstaller = true
@@ -435,7 +435,7 @@ if (!gotTheLock) {
     }
   })
   app.whenReady().then(() => {
-    electronApp.setAppUserModelId('queue_management_ex1')
+    electronApp.setAppUserModelId('queue_management_ex2')
 
     app.on('browser-window-created', (_, window) => {
       optimizer.watchWindowShortcuts(window)

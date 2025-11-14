@@ -135,7 +135,7 @@ export const addToQueue = async (emp_ids, data) => {
       data.log_time
     ];
     
-    console.log(insertData);
+    // console.log(insertData);
     await executeQuery(insertQuery, insertData);
 
     const queueData = await getData();

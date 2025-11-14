@@ -1,6 +1,6 @@
 {
-  "name": "queue_management_ex1",
-  "version": "4.5.1",
+  "name": "queue_management_ex2",
+  "version": "4.5.2",
   "description": "Queue Management for discussion and meeting's.",
   "main": "./out/main/index.js",
   "author": "https://www.skyraan.com/",
@@ -31,8 +31,10 @@
     "bootstrap": "^5.3.3",
     "canvas": "^3.2.0",
     "dayjs": "^1.11.13",
+    "dotenv": "^17.2.3",
     "electron-log": "^5.4.3",
     "electron-updater": "^6.6.2",
+    "express-rate-limit": "^8.2.1",
     "framer-motion": "^12.23.12",
     "fs": "^0.0.1-security",
     "gsap": "^3.12.7",
@@ -66,9 +68,7 @@
       {
         "provider": "github",
         "owner": "logeshskyraan-dev",
-        "repo": "QMS",
-        "releaseType": "release",
-        "private": true
+        "repo": "QueueManagementSystem_Windows"
       }
     ],
     "files": [
