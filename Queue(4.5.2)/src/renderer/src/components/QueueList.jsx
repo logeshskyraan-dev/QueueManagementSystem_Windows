@@ -25,7 +25,7 @@ const QueueList = () => {
   useEffect(() => {
     fetchQueues()
     // Ensure the URL points directly to the backend server (localhost:8011)
-    const eventSource = new EventSource('http://192.168.100.20:5007/api/events')
+    const eventSource = new EventSource('https://queue.skyraantech.com/dev/api/events')
 
     eventSource.onmessage = (event) => {
       const data = JSON.parse(event.data)

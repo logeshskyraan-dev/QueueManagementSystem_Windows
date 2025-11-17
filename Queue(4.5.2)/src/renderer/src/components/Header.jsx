@@ -678,7 +678,7 @@ const Header = ({ onPageChange, currentPage }) => {
             }}
           >
             <span>Notifications</span>
-            {auth.role === 'user' || auth.role === 'hr' && (
+            {(auth.role === 'user' || auth.role === 'hr') && (
               <Button
                 type="link"
                 size="small"

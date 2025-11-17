@@ -8,7 +8,7 @@ if (process.contextIsolated) {
       onUnlock: (cb) => {
         const listener = (_event, payload) => {
           // payload = { empId, ip, version }
-          cb(payload.empId, payload.ip, payload.version)
+          cb(payload.empId, payload.ip, payload.version,payload.location)
         }
         ipcRenderer.on('screen-unlock', listener)
         return () => ipcRenderer.removeListener('screen-unlock', listener)

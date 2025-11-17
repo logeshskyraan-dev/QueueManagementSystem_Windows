@@ -1,6 +1,6 @@
 {
-  "name": "queue_management_ex2",
-  "version": "4.5.4",
+  "name": "queue_management_dev",
+  "version": "4.5.2",
   "description": "Queue Management for discussion and meeting's.",
   "main": "./out/main/index.js",
   "author": "https://www.skyraan.com/",
@@ -62,8 +62,8 @@
     "vite": "^5.3.1"
   },
   "build": {
-    "appId": "queue_management_ex1",
-    "productName": "queue_management_ex1",
+    "appId": "queue_management_dev",
+    "productName": "queue_management_dev",
     "publish": [
       {
         "provider": "github",

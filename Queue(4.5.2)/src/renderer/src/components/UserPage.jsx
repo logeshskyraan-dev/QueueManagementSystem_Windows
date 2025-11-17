@@ -1040,10 +1040,10 @@ const UserPage = ({ onTrigger, onPageChange }) => {
             <div className="col-sm-5 col-lg-3 col-md-4 col-3 col-xl-3 text-end ">
               <Link
                 className={`btn btn-small border-white
-                  ${isDisabled ? 'disabled-link' : ''}
+                  
                   `}
                 style={{ minWidth: 'fit-content' }}
-                onClick={!isDisabled ? handleModal : undefined}
+                onClick={handleModal}
               >
                 <span
                   className="text-white "
