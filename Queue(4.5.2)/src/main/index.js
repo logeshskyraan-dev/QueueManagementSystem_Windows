@@ -422,18 +422,18 @@ function setupAutoUpdater() {
   autoUpdater.checkForUpdatesAndNotify()
 }
 
-const gotTheLock = app.requestSingleInstanceLock()
+// const gotTheLock = app.requestSingleInstanceLock()
 
-if (!gotTheLock) {
-  app.quit()
-} else {
-  app.on('second-instance', (event, commandLine, workingDirectory) => {
-    // If user tried to open another instance, focus the existing window
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      if (mainWindow.isMinimized()) mainWindow.restore()
-      mainWindow.focus()
-    }
-  })
+// if (!gotTheLock) {
+//   app.quit()
+// } else {
+//   app.on('second-instance', (event, commandLine, workingDirectory) => {
+//     // If user tried to open another instance, focus the existing window
+//     if (mainWindow && !mainWindow.isDestroyed()) {
+//       if (mainWindow.isMinimized()) mainWindow.restore()
+//       mainWindow.focus()
+//     }
+//   })
   app.whenReady().then(() => {
     electronApp.setAppUserModelId('queue_management_ex2')
 
@@ -524,7 +524,7 @@ if (!gotTheLock) {
       if (BrowserWindow.getAllWindows().length === 0) createWindow()
     })
   })
-}
+// }
 
 // Handle normal non-macOS window-all-closed: run cleanup then quit
 app.on('window-all-closed', async () => {

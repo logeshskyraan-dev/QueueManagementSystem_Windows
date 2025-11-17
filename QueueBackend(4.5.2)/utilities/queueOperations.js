@@ -81,6 +81,8 @@ export const addToQueue = async (emp_ids, data) => {
     //       }
     //     });
 
+    const senderId =  (data.requestTo === 'manager') ? 'SKY001' : data.queuedEmpId;
+
     if (data.status === "meeting_remainder") {
       data.employeeDetails = [
         {
@@ -136,7 +138,20 @@ export const addToQueue = async (emp_ids, data) => {
     ];
     
     // console.log(insertData);
-    await executeQuery(insertQuery, insertData);
+
+    if (data.status!=='accepted' && data.status !=='ticket'){
+      const insertQueryresult = await executeQuery(insertQuery, insertData);
+      const message_id = insertQueryresult.insertId;
+  
+  
+      const notificationSql =
+        "INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?, ?, ?, ?, ?)";
+      const notificationValues = [ data.employeeDetails[0].emp_id,senderId, 4, data.description, message_id];
+  
+      console.log(notificationValues, 'jjjj');
+      console.log(data);
+      await executeQuery(notificationSql, notificationValues)
+    }
 
     const queueData = await getData();
     updateSpecificUsers(queueData, emp_ids, data.flag, "add");

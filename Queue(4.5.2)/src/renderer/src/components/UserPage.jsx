@@ -221,6 +221,7 @@ const UserPage = ({ onTrigger }) => {
             audio.volume = 1.0
             audio.play().catch((err) => console.error('Audio playback failed:', err))
           }
+          setAllNotifications(queue.notifications)
 
           notification.onclick = (event, arg) => {
             window.electron_api.showMainWindow()
@@ -530,7 +531,7 @@ const UserPage = ({ onTrigger }) => {
       //---------------Ticket-----------------//
       if (queue?.message === 'ticket_raised') {
         let notification = new Notification('New Ticket', {
-          body: 'Ticket Raised'
+          body: 'Ticket RaisedUserPage'
         })
 
         const playCustomSound = true

@@ -38,7 +38,7 @@ const Individual = ({ setCurrent, onPageChange }) => {
         if (window.Notification && notificationState === 'on') {
           if (queue?.message === 'new') {
             const notification = new Notification('New Request', {
-              body: 'Peoples are on the queue now!!!'
+              body: 'Peoples are on the queue o now!!!'
             })
 
             const playCustomSound = true
@@ -50,6 +50,9 @@ const Individual = ({ setCurrent, onPageChange }) => {
                 .then(() => console.log('Audio played immediately'))
                 .catch((err) => console.error('Audio playback failed:', err))
             }
+            // console.log(queue.notifications, 'kol');
+
+            setAllNotifications(queue.notifications)
 
             notification.onclick = (event, arg) => {
               onPageChange('Queue')

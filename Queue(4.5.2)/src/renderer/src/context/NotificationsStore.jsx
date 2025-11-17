@@ -38,6 +38,7 @@ export const NotificationsProvider = ({ children }) => {
   // ✅ NEW: mark all of a type as read via API
   const markTypeAsRead = async (notificationType, id = null) => {
     const emp_id = auth.emp_id
+    console.log(id, 'apko');
     try {
       await axiosInstance.post('/taskmanager/mark-read', {
         emp_id,
@@ -52,7 +53,7 @@ export const NotificationsProvider = ({ children }) => {
 
         return {
           ...prev,
-          [key]: id ? prev[key]?.filter((item) => item.id !== id) : []
+          [key]: id ? prev[key]?.filter((item) => item.message_id !== id) : []
         }
       })
     } catch (err) {

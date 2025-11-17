@@ -71,7 +71,8 @@ app.use("/poster", GENERATE_IMAGE);
 const db = mysql.createPool({
   host: "localhost",
   user: process.env.USER,
-  password: process.env.PASSWORD,
+  port:3306,
+  password: 'root',
   database: process.env.DATABASE,
   multipleStatements: true,
   waitForConnections: true,
@@ -1286,6 +1287,50 @@ export const updateToAdmin = async (data, apitype) => {
     });
     // console.log("apitype", apitype);
 
+    let notifications;
+    if (apitype =='add'){
+      const ticketlistquery = `
+          SELECT 
+            t.*, 
+            u1.name AS employer_name,
+            u2.name AS assigned_employee_name
+          FROM tickets t
+          LEFT JOIN users u1 ON u1.emp_id = t.emp_id
+          LEFT JOIN users u2 ON u2.emp_id = t.assigned_emp_id
+          ORDER BY t.id DESC
+        `;
+    
+      const notify_emp_id = "SKY001";
+
+      const result = await executeQuery(ticketlistquery);
+      const getNotificationTaskQuery = `
+        SELECT
+          n.*,
+          u.name AS employer_name
+        FROM notification n
+        LEFT JOIN users u ON u.emp_id = n.emp_id
+        WHERE n.req_emp_id = ? AND n.is_read = 0
+        ORDER BY n.id DESC
+      `;
+
+      const taskNotificationResult = await executeQuery(
+        getNotificationTaskQuery,
+        [notify_emp_id],
+      );
+      const tasks = taskNotificationResult.filter(
+        (item) => item.notification_type === 2,
+      );
+      const tickets = taskNotificationResult.filter(
+        (item) => item.notification_type === 3,
+      );
+
+      const queues = taskNotificationResult.filter(
+        (item)=> item.notification_type===4
+      )
+      notifications = { tasks: tasks, tickets: tickets, notification: queues };
+
+    }
+
     const sortedData = reorderQueue(updatedData);
     const queueData = sortedData.filter((data) => data.postpone === 0);
     const postponedData = sortedData.filter((data) => data.postpone === 1);
@@ -1298,6 +1343,7 @@ export const updateToAdmin = async (data, apitype) => {
           timer: timerData.timer,
           started: timerData.started,
           message: apitype === "add" ? "new" : "",
+          ...(apitype ==='add' && {notifications: notifications})
         })}\n\n`
       );
     }
@@ -1485,6 +1531,7 @@ app.post("/meeting-request", async (req, res) => {
       team,
       meeting_time,
     } = req.body;
+    console.log(emp_ids,'welldone');
 
     const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message) VALUES (?,?,?,?)`;
     await executeQuery(notificationInsertQuery, [
@@ -2061,6 +2108,9 @@ app.post("/user-request", async (req, res) => {
       team,
       log_time = null,
     } = req.body;
+    console.log(req.body, 'hhoooo');
+
+
     if (request_type === "report") {
       const checkSql = `
       SELECT * 
@@ -2096,6 +2146,9 @@ app.post("/user-request", async (req, res) => {
       queuedEmpId = getTlSqlResult[0].emp_id;
     }
 
+
+  
+  
     // Prepare data to add to queue
     const data = {
       id: uuidv4(),

@@ -636,7 +636,7 @@ const Meeting = () => {
                 {dates.map((date, index) => {
                   const isSunday = date.getDay() === 0
                   const isToday = date.toDateString() === new Date().toDateString()
-                  console.log(date)
+                  // console.log(date)
                   return (
                     <div
                       key={index}

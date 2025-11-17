@@ -126,6 +126,8 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
             audio.volume = 1.0
             audio.play().catch((err) => console.error('Audio playback failed:', err))
           }
+          
+          setAllNotifications(queue.notifications)
 
           notification.onclick = (event, arg) => {
             onPageChange('Queue')

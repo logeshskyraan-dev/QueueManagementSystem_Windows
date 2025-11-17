@@ -346,7 +346,7 @@ const Biometric = () => {
     const ranges = []
     let currentStatus = 'offline'
     let currentStart = startHour
-    console.log('sortedEvents', sortedEvents)
+    // console.log('sortedEvents', sortedEvents)
 
     sortedEvents.forEach((event) => {
       const eventTime = dayjs(event.event_time)

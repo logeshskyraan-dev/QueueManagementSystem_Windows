@@ -66,7 +66,7 @@ const Header = ({ onPageChange, currentPage }) => {
   const profileRef = useRef(null)
   // const { notificationCount } = useNotification()
   window.electronApi.sendNotificationCount(
-    auth.role !== 'admin' ? notificationCount : taskCount + ticketCount
+    auth.role !== 'admin' ? notificationCount : taskCount + ticketCount+notificationCount
   )
   // console.log(notificationCount)
   const navigate = useNavigate()
@@ -253,13 +253,17 @@ const Header = ({ onPageChange, currentPage }) => {
 
     if (id && target === 'Tickets') flashClickedId(id) // ✅ flash highlight
 
+    if(id && target === 'Queue')flashClickedId(id)
+
     setTimeout(() => {
-      if (target === 'Tickets' || target === 'Task Manager') onAccordationChange(target, sub)
+      if (target === 'Tickets' || target === 'Task Manager' || target === 'Queue') onAccordationChange(target, sub)
 
       if (target === 'Task Manager') {
         markTypeAsRead(2)
       } else if (target === 'Tickets') {
-        markTypeAsRead(3)
+        markTypeAsRead(3, id)
+      }else if (target === 'Queue') {
+        markTypeAsRead(4, id)
       }
     }, 0)
   }
@@ -340,6 +344,107 @@ const Header = ({ onPageChange, currentPage }) => {
                           style={{ padding: '6px 0', cursor: 'pointer' }}
                           onClick={() =>
                             handleItemClickNavigate('Task Manager', 'tasks', item.message_id)
+                          }
+                        >
+                          <List.Item.Meta
+                            avatar={<BellOutlined style={{ color: '#1890ff' }} />}
+                            title={
+                              <span
+                                className={
+                                  theme.current === 'dark'
+                                    ? 'dropdown-dark-text'
+                                    : 'dropdown-light-text'
+                                }
+                              >
+                                {item.employer_name || item.name}
+                              </span>
+                            }
+                            description={
+                              <div
+                                style={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  gap: '8px',
+                                  width: '100%'
+                                }}
+                                aria-label={`Notification: ${item.message}. Time: ${
+                                  item.time || item.created_at
+                                }`}
+                              >
+                                <span
+                                  className={
+                                    theme.current === 'dark'
+                                      ? 'dropdown-dark-text'
+                                      : 'dropdown-light-text'
+                                  }
+                                  style={{
+                                    flex: 1,
+                                    minWidth: 0,
+                                    whiteSpace: 'nowrap',
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis',
+                                    fontSize: 14,
+                                    color: theme.current === 'dark' ? '#ddd' : '#333'
+                                  }}
+                                  title={item.message}
+                                >
+                                  {item.message}
+                                </span>
+
+                                <span
+                                  style={{
+                                    flexShrink: 0,
+                                    marginLeft: 8,
+                                    fontSize: 12,
+                                    color: theme.current === 'dark' ? '#aaa' : '#888',
+                                    whiteSpace: 'nowrap'
+                                  }}
+                                >
+                                  {formatTime(item.created_at)}
+                                </span>
+                              </div>
+                            }
+                          />
+                        </List.Item>
+                      )}
+                    />
+                  </div>
+                </Panel>
+
+                {/* {QUEUE} */}
+                <Panel
+                  key="queue"
+                  header={
+                    <div
+                      style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}
+                    >
+                      <span
+                        className={
+                          theme.current === 'dark' ? 'dropdown-dark-text' : 'dropdown-light-text'
+                        }
+                        style={{ fontWeight: 600 }}
+                      >
+                        Queue
+                      </span>
+                      <Badge
+                        count={notificationCount}
+                        style={{
+                          background: 'linear-gradient(180deg, #fdb0b0 0%, #f3131e 100%)'
+                        }}
+                      />
+                    </div>
+                  }
+                >
+                  <div style={{ maxHeight: 150, overflowY: 'auto', paddingRight: 4 }}>
+                    <List
+                      itemLayout="horizontal"
+                      dataSource={notifications.notification}
+                      renderItem={(item) => (
+                        <List.Item
+                          style={{ padding: '6px 0', cursor: 'pointer' }}
+                          onClick={() =>
+                            handleItemClickNavigate('Queue', 'queue', item.message_id)
                           }
                         >
                           <List.Item.Meta
@@ -981,7 +1086,7 @@ const Header = ({ onPageChange, currentPage }) => {
           >
             <div style={{ position: 'relative', cursor: 'pointer' }}>
               <Badge
-                count={auth.role !== 'admin' ? notificationCount : taskCount + ticketCount}
+                count={auth.role !== 'admin' ? notificationCount : taskCount + ticketCount+notificationCount}
                 size="small"
                 style={{
                   background: 'linear-gradient(360deg, #fa7a7a 0%, #ff0512 100%)',

@@ -590,17 +590,17 @@ router.delete("/deletetask/:id", async (req, res) => {
 });
 
 router.get("/getnotificationlist/:emp_id", async (req, res) => {
-  // console.log("sertdfgyh");
-
+  
   const emp_id = req.params.emp_id;
+  console.log("sertdfgyh", emp_id);
   try {
     const getNotificationTaskQuery = `
       SELECT
         n.*,
         u.name AS employer_name
       FROM notification n
-      LEFT JOIN users u ON u.emp_id = n.req_emp_id
-      WHERE n.emp_id = ? AND n.is_read = 0
+      LEFT JOIN users u ON u.emp_id = n.emp_id
+      WHERE n.req_emp_id = ? AND n.is_read = 0
       ORDER BY n.id DESC
     `;
 
@@ -633,7 +633,7 @@ ORDER BY n.id DESC
       emp_id,
       emp_id,
     ]);
-    // console.log(NotificationResult, "gggg");
+    console.log(NotificationResult, "gggg");
     const tasks = taskNotificationResult.filter(
       (item) => item.notification_type === 2,
     );
@@ -644,7 +644,7 @@ ORDER BY n.id DESC
     const notification = NotificationResult.filter(
       (item) => item.notification_type === 4,
     );
-    // console.log(notification, "lll");
+    console.log(notification.length, tasks.length, tickets.length, "lll");
     // console.log("taskNotificationResult", taskNotificationResult);
     res.json({ notifications: { tasks, tickets, notification } });
   } catch (err) {
@@ -716,9 +716,10 @@ router.post("/tickets", async (req, res) => {
     const notify_emp_id = "SKY001";
 
     const notificationSql =
-      "INSERT INTO notification (emp_id,notification_type,message,message_id) VALUES ( ?, ?, ? ,?)";
+      "INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES ( ?, ?, ? ,?,?)";
     const notificationValues = [
-      notify_emp_id,
+      emp_id,
+      notify_emp_id, 
       3,
       ticket_description,
       message_id,
@@ -731,7 +732,7 @@ router.post("/tickets", async (req, res) => {
       u.name AS employer_name
     FROM notification n
     LEFT JOIN users u ON u.emp_id = n.emp_id
-    WHERE n.emp_id = ? AND n.is_read = 0
+    WHERE n.req_emp_id = ? AND n.is_read = 0
     ORDER BY n.id DESC
   `;
 
@@ -745,7 +746,11 @@ router.post("/tickets", async (req, res) => {
     const tickets = taskNotificationResult.filter(
       (item) => item.notification_type === 3,
     );
-    const notifications = { tasks: tasks, tickets: tickets };
+
+    const queues = taskNotificationResult.filter(
+      (item)=> item.notification_type===4
+    )
+    const notifications = { tasks: tasks, tickets: tickets, notification: queues };
     // taskNotificationResult will be an array (rows)
     // console.log("notifications:", notifications);
 
@@ -1697,7 +1702,7 @@ router.post("/update-project-team", async (req, res) => {
 //---------------Notification--------------//
 router.post("/mark-read", async (req, res) => {
   const { emp_id, notification_type, id } = req.body;
-
+  console.log(req.body, "HHHH");
   try {
     const query = `
       UPDATE notification 
@@ -1712,7 +1717,7 @@ router.post("/mark-read", async (req, res) => {
         CONCAT('$.', ?),
         true
       )
-      WHERE id = ?
+      WHERE message_id = ?
     `;
 
     await executeQuery(
