@@ -18,8 +18,8 @@ import icon from '../../resources/icon.png'
 import axios from '../renderer/src/config/Axiosconfig'
 import wifi from 'node-wifi'
 import { createCanvas } from 'canvas'
-import log from 'electron-log'
-Object.assign(console, log.functions)
+// import log from 'electron-log'
+// Object.assign(console, log.functions)
 
 let emp_id = null // Variable to store emp_id (set by renderer via IPC)
 let mainWindow = null // Store the mainWindow reference
@@ -62,7 +62,7 @@ function createBadgeIcon(count) {
   ctx.fill()
 
   // ---- Text styling ----
-  const displayText = count > 99 ? '99+' : count.toString()
+  const displayText = count >= 10 ? '9+' : count.toString()
   const fontSize = displayText.length === 1 ? 34 : displayText.length === 2 ? 30 : 26
 
   ctx.font = `bold ${fontSize}px "SF Pro Display", "Helvetica Neue", Arial, sans-serif`
@@ -81,22 +81,30 @@ function createBadgeIcon(count) {
 }
 
 function updateNotificationBadge(count) {
-  console.log(count, 'NTCount')
-  if (!mainWindow || mainWindow.isDestroyed()) return
+  console.log(count, "NTCount");
+  if (!mainWindow || mainWindow.isDestroyed()) return;
 
-  if (process.platform === 'win32') {
-    if (count > 0) {
-      const overlayIcon = createBadgeIcon(count)
-      mainWindow.setOverlayIcon(overlayIcon, `${count} new notifications`)
+  const isMinimized = mainWindow.isMinimized();
+
+  if (isMinimized) {
+    // When minimized → show badge
+    if (process.platform === "win32") {
+      if (count > 0) {
+        const overlayIcon = createBadgeIcon(count);
+        mainWindow.setOverlayIcon(overlayIcon, `${count} new notifications`);
+      } else {
+        mainWindow.setOverlayIcon(null, "");
+      }
     } else {
-      // Remove the overlay when count = 0
-      mainWindow.setOverlayIcon(null, '')
+      app.setBadgeCount(count <= 10 ? "9+" : String(count));
     }
   } else {
-    // macOS or Linux (show dock badge)
-    app.setBadgeCount(count)
+    // When window is open → always remove
+    mainWindow.setOverlayIcon(null, "");
+    app.setBadgeCount(0);
   }
 }
+
 
 async function getWifiConnection() {
   try {
@@ -151,7 +159,7 @@ function endConnection() {
   const ip = getLocalIPv4()
   const location = checkInOffice() ? 1 : 0
   console.log(location, 'kkk')
-  const url = `http://localhost:5007/logend-connection/${emp_id}?ip=${encodeURIComponent(ip)}&location=${location}`
+  const url = `http://192.168.100.20:5007/logend-connection/${emp_id}?ip=${encodeURIComponent(ip)}&location=${location}`
 
   return axios
     .post(url)
@@ -169,7 +177,7 @@ function notifyServerEnd() {
     return Promise.resolve()
   }
 
-  const url = `http://localhost:5007/end-connection/${emp_id}`
+  const url = `http://192.168.100.20:5007/end-connection/${emp_id}`
 
   return axios
     .post(url)
@@ -204,7 +212,7 @@ function notifyActiveFromMain(location) {
 
   const ip = getLocalIPv4()
   console.log(emp_id)
-  const url = `http://localhost:5007/logactive-users/${emp_id}?ip=${encodeURIComponent(ip)}&location=${location}`
+  const url = `http://192.168.100.20:5007/logactive-users/${emp_id}?ip=${encodeURIComponent(ip)}&location=${location}`
 
   return axios
     .get(url)
@@ -435,7 +443,7 @@ if (!gotTheLock) {
     }
   })
   app.whenReady().then(() => {
-    electronApp.setAppUserModelId('queue_management_ex2')
+    electronApp.setAppUserModelId('queue_management_ex1')
 
     app.on('browser-window-created', (_, window) => {
       optimizer.watchWindowShortcuts(window)
@@ -509,7 +517,7 @@ if (!gotTheLock) {
       // immediately mark active once emp_id is known
       const ip = getLocalIPv4()
       const location = checkInOffice() ? 1 : 0
-      const activeUrl = `http://localhost:5007/logactive-users/${emp_id}?ip=${encodeURIComponent(ip)}&location=${location}`
+      const activeUrl = `http://192.168.100.20:5007/logactive-users/${emp_id}?ip=${encodeURIComponent(ip)}&location=${location}`
 
       axios
         .get(activeUrl)

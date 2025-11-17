@@ -49,7 +49,7 @@ dayjs.extend(duration)
 const { Title } = Typography
 const { Paragraph } = Typography
 
-const UserPage = ({ onTrigger }) => {
+const UserPage = ({ onTrigger, onPageChange }) => {
   const { fetchLoginTime } = useLoginTimer()
 
   const { theme } = useContext(ThemeContext)
@@ -59,8 +59,9 @@ const UserPage = ({ onTrigger }) => {
   const { setTeamQueueList } = useTeamQueueList()
 
   const { updateNotificationCount } = useNotification()
-  const { setAllNotifications } = useNotifications()
+  const { setAllNotifications,markTypeAsRead } = useNotifications()
   const [description, setDescription] = useState('')
+  const [notificationId,setNotificationId] = useState()
 
   const [message, setMessage] = useState('%connected%')
   const [person, setperson] = useState('tl')
@@ -299,17 +300,19 @@ const UserPage = ({ onTrigger }) => {
         queue.message !== 'ticket_changed' &&
         queue.message !== 'returnpostpone' &&
         queue.message !== 'postpone' &&
-        queue.message !== 'resolved'
+        queue.message !== 'resolved' &&
+        queue.message !== 'project_meeting'
       ) {
         // console.log('queue.message', queue.message)
         setMessage(queue.message)
         setperson(queue.person)
         setAllNotifications(queue.notifications)
-        console.log(queue.notifications)
+        console.log(queue.notification_id)
         if (
           queue.message === 'You are added to the current meeting! Join now.' ||
           queue.message !== 'new'
         ) {
+          setNotificationId(queue.notification_id)
           setShowModal(true)
         }
         if (queue.apiType !== 'add-employee-without-metting') {
@@ -332,8 +335,8 @@ const UserPage = ({ onTrigger }) => {
       }
       //------------Queue Resolved------------//
       if (queue?.message === 'resolved') {
-        let notification = new Notification('Your Query has been resolved', {
-          body: queue.title
+        let notification = new Notification('Queue Update', {
+          body: 'Your Query has been resolved'
         })
         const playCustomSound = true
         if (playCustomSound) {
@@ -341,10 +344,28 @@ const UserPage = ({ onTrigger }) => {
           audio.volume = 1.0
           audio.play().catch((err) => console.error('Audio playback failed:', err))
         }
+        notification.onclick = (event, arg) => {
+          window.electron_api.showMainWindow()
+        }
         setresolvedDescription(queue?.description)
         setAllNotifications(queue?.notifications)
+        setNotificationId(queue.notification_id)
         setShowModal5(true)
+      }
+      //------------Project Meeting------------//
+      if (queue?.message === 'project_meeting') {
+        let notification = new Notification(queue.title, {
+          body: 'Your Project Meeting Will Scheduled'
+        })
+        const playCustomSound = true
+        if (playCustomSound) {
+          const audio = new Audio(NotifyMessageAudio2)
+          audio.volume = 1.0
+          audio.play().catch((err) => console.error('Audio playback failed:', err))
+        }
+        setAllNotifications(queue?.notifications)
         notification.onclick = (event, arg) => {
+          onPageChange('User Calender')
           window.electron_api.showMainWindow()
         }
       }
@@ -353,6 +374,7 @@ const UserPage = ({ onTrigger }) => {
         setShowModal4(true)
         setMessage(queue.message)
         setAllNotifications(queue.notifications)
+        setNotificationId(queue.notification_id)
         if (window.Notification) {
           const notification = new Notification('Meeting Update', {
             body:
@@ -656,18 +678,22 @@ const UserPage = ({ onTrigger }) => {
     }
   }, [auth?.emp_id, updateNotificationCount])
 
-  const closeModal = () => {
+   const closeModal = () => {
+    console.log(notificationId)
+    markTypeAsRead(4,notificationId)
     setShowModal(false)
   }
-  const closeModal5 = () => {
+   const closeModal5 = () => {
+    markTypeAsRead(4,notificationId)
     setShowModal5(false)
     setresolvedDescription('')
   }
-  const closeModal4 = () => {
+   const closeModal4 = () => {
+    markTypeAsRead(4,notificationId)
     setShowModal4(false)
   }
 
-  const closeModal2 = () => {
+   const closeModal2 = () => {
     setShowModal2(false)
     setInTime(null)
     setOutTime(null)
@@ -2088,6 +2114,7 @@ const UserPage = ({ onTrigger }) => {
         className="custom-modal"
         footer={null} // Hide Ok and Cancel buttons
         closable={false} // Hide the X button
+        maskClosable={false}
         okText="Close"
         style={{
           top: '30%', // Adjust the positioning if needed
@@ -2150,6 +2177,7 @@ const UserPage = ({ onTrigger }) => {
         className="custom-modal"
         footer={null}
         closable={false}
+        maskClosable={false}
         style={{
           top: '30%',
           borderRadius: '12px',
@@ -2814,6 +2842,7 @@ const UserPage = ({ onTrigger }) => {
         className="custom-modal"
         footer={null} // Hide Ok and Cancel buttons
         closable={false} // Hide the X button
+        maskClosable={false}
         okText="Close"
         style={{
           top: '30%', // Adjust the positioning if needed

@@ -507,7 +507,9 @@ const UserCalendar = () => {
                                     <Text strong>{meeting.title}</Text>
                                     <Paragraph type="secondary">
                                       Time:{' '}
-                                      {`${meeting.start_time?.slice(0, 5)} - ${meeting.end_time?.slice(0, 5)}`}
+                                      {meeting.start_time && meeting.end_time
+                                        ? `${meeting.start_time?.slice(0, 5)} - ${meeting.end_time?.slice(0, 5)}`
+                                        : `${meeting.start_time?.slice(0, 5)}`}
                                     </Paragraph>
                                   </div>
                                 )

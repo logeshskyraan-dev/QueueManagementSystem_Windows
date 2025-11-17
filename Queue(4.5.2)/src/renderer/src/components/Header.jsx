@@ -255,7 +255,7 @@ const Header = ({ onPageChange, currentPage }) => {
 
     setTimeout(() => {
       if (target === 'Tickets' || target === 'Task Manager') onAccordationChange(target, sub)
-
+        console.log(target)
       if (target === 'Task Manager') {
         markTypeAsRead(2)
       } else if (target === 'Tickets') {
@@ -678,7 +678,7 @@ const Header = ({ onPageChange, currentPage }) => {
             }}
           >
             <span>Notifications</span>
-            {auth.role === 'user' && (
+            {auth.role === 'user' || auth.role === 'hr' && (
               <Button
                 type="link"
                 size="small"
