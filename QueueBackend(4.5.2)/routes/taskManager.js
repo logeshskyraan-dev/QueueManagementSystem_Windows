@@ -41,7 +41,7 @@ router.post("/addproject", async (req, res) => {
       pending_description,
       is_admin,
       notes,
-      projectId
+      projectId,
     } = req.body;
 
     const team_id = req.body.team_id ?? 2; // default to 2 if null or undefined
@@ -103,7 +103,7 @@ router.post("/addproject", async (req, res) => {
       parsedStartDate,
       parsedEndDate,
       notes,
-      projectId 
+      projectId,
     ];
 
     const insertQueryresult = await executeQuery(insertQuery, values);
@@ -143,13 +143,13 @@ router.post("/addproject", async (req, res) => {
 
     const taskNotificationResult = await executeQuery(
       getNotificationTaskQuery,
-      [notify_emp_id],
+      [notify_emp_id]
     );
     const tasks = taskNotificationResult.filter(
-      (item) => item.notification_type === 2,
+      (item) => item.notification_type === 2
     );
     const tickets = taskNotificationResult.filter(
-      (item) => item.notification_type === 3,
+      (item) => item.notification_type === 3
     );
     const notifications = { tasks: tasks, tickets: tickets };
     // taskNotificationResult will be an array (rows)
@@ -214,7 +214,7 @@ router.post("/addproject", async (req, res) => {
           taskStatus,
           title,
           notifications,
-        })}\n\n`,
+        })}\n\n`
       );
     }
 
@@ -227,7 +227,7 @@ router.post("/addproject", async (req, res) => {
           tasklist: result,
           taskStatus,
           title,
-        })}\n\n`,
+        })}\n\n`
       );
     }
 
@@ -277,7 +277,7 @@ router.post("/updateproject", async (req, res) => {
     // Step 1: Get the previous emp_id
     const [previousTask] = await executeQuery(
       `SELECT emp_id FROM tasks WHERE id = ?`,
-      [id],
+      [id]
     );
     const previousEmpId = previousTask?.emp_id;
 
@@ -366,7 +366,7 @@ router.post("/updateproject", async (req, res) => {
             end_date,
             notes,
           },
-        })}\n\n`,
+        })}\n\n`
       );
     }
 
@@ -389,7 +389,7 @@ router.post("/updateproject", async (req, res) => {
             end_date,
             notes,
           },
-        })}\n\n`,
+        })}\n\n`
       );
     }
 
@@ -402,7 +402,7 @@ router.post("/updateproject", async (req, res) => {
             message: userMessage,
             tasklist: result,
             title,
-          })}\n\n`,
+          })}\n\n`
         );
       }
     }
@@ -513,7 +513,7 @@ router.delete("/deletetask/:id", async (req, res) => {
     if (result.affectedRows > 0) {
       // Updated list without the deleted task
       const updatedTaskList = taskList.filter(
-        (task) => task.id !== parseInt(id),
+        (task) => task.id !== parseInt(id)
       );
 
       const deletedPayload = {
@@ -556,7 +556,7 @@ router.delete("/deletetask/:id", async (req, res) => {
             message: adminMessage,
             tasklist: updatedTaskList,
             task: deletedPayload,
-          })}\n\n`,
+          })}\n\n`
         );
       }
 
@@ -567,7 +567,7 @@ router.delete("/deletetask/:id", async (req, res) => {
             message: userMessage,
             tasklist: updatedTaskList,
             task: deletedPayload,
-          })}\n\n`,
+          })}\n\n`
         );
       }
 
@@ -604,7 +604,7 @@ router.get("/getnotificationlist/:emp_id", async (req, res) => {
       ORDER BY n.id DESC
     `;
 
-     const getNotificationQuery = `
+    const getNotificationQuery = `
      SELECT
   n.*,
   u.name AS employer_name
@@ -625,7 +625,7 @@ ORDER BY n.id DESC
 
     const taskNotificationResult = await executeQuery(
       getNotificationTaskQuery,
-      [emp_id],
+      [emp_id]
     );
     const NotificationResult = await executeQuery(getNotificationQuery, [
       emp_id,
@@ -635,14 +635,14 @@ ORDER BY n.id DESC
     ]);
     console.log(NotificationResult, "gggg");
     const tasks = taskNotificationResult.filter(
-      (item) => item.notification_type === 2,
+      (item) => item.notification_type === 2
     );
     const tickets = taskNotificationResult.filter(
-      (item) => item.notification_type === 3,
+      (item) => item.notification_type === 3
     );
 
     const notification = NotificationResult.filter(
-      (item) => item.notification_type === 4,
+      (item) => item.notification_type === 4
     );
     console.log(notification.length, tasks.length, tickets.length, "lll");
     // console.log("taskNotificationResult", taskNotificationResult);
@@ -738,13 +738,13 @@ router.post("/tickets", async (req, res) => {
 
     const taskNotificationResult = await executeQuery(
       getNotificationTaskQuery,
-      [notify_emp_id],
+      [notify_emp_id]
     );
     const tasks = taskNotificationResult.filter(
-      (item) => item.notification_type === 2,
+      (item) => item.notification_type === 2
     );
     const tickets = taskNotificationResult.filter(
-      (item) => item.notification_type === 3,
+      (item) => item.notification_type === 3
     );
 
     const queues = taskNotificationResult.filter(
@@ -784,7 +784,7 @@ router.post("/tickets", async (req, res) => {
           message: "ticket_raised",
           ticketlist: result,
           notifications: notifications,
-        })}\n\n`,
+        })}\n\n`
       );
     }
     const userSocket = activeUsers[emp_id];
@@ -793,7 +793,7 @@ router.post("/tickets", async (req, res) => {
         `data: ${JSON.stringify({
           message: "ticket_raised",
           ticketlist: result,
-        })}\n\n`,
+        })}\n\n`
       );
     }
     res.status(200).json({
@@ -848,7 +848,7 @@ router.put("/ticket_moving", async (req, res) => {
         `data: ${JSON.stringify({
           message: "ticket_moved",
           ticketlist: ticketresult,
-        })}\n\n`,
+        })}\n\n`
       );
     }
 
@@ -859,7 +859,7 @@ router.put("/ticket_moving", async (req, res) => {
           `data: ${JSON.stringify({
             message: "ticket_changed",
             ticketlist: ticketresult,
-          })}\n\n`,
+          })}\n\n`
         );
       }
     }
@@ -909,7 +909,7 @@ router.put("/ticket_status", async (req, res) => {
           queueData: queueData,
           message: "user_ticket_solved",
           ticketlist: ticketresult,
-        })}\n\n`,
+        })}\n\n`
       );
     }
     const userSocket1 = activeUsers[emp_id];
@@ -919,7 +919,7 @@ router.put("/ticket_status", async (req, res) => {
           queueData: queueData,
           message: "user_ticket_solved",
           ticketlist: ticketresult,
-        })}\n\n`,
+        })}\n\n`
       );
     }
     res.status(200).json({
@@ -1185,19 +1185,65 @@ router.post("/createmeeting", async (req, res) => {
       });
     }
 
-    const projectQuery = 'select project_members from projects where id = ?' 
+    const projectQuery = "select project_members,title from projects where id = ?";
 
-    const [project] = await executeQuery(projectQuery,[project_id])
-    // const projectMembers = project.map((t) => t.project_members)
-    console.log(project.projectMembers)
+    const [project] = await executeQuery(projectQuery, [project_id]);
+    const projectMembers = project.project_members.split(",");
 
-    // const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message) VALUES (?,?,?,?)`;
-    // await executeQuery(notificationInsertQuery, [
-    //   "SKY001",
-    //   JSON.stringify(projectMembers),
-    //   4,
-    //   "Your Project Meeting Will Scheduled",
-    // ]);
+    const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
+    await executeQuery(notificationInsertQuery, [
+      "SKY001",
+      JSON.stringify(projectMembers),
+      4,
+      "Your Project Meeting Will Scheduled",
+      project_id,
+    ]);
+
+    projectMembers.forEach(async (id) => {
+      const getNotificationQuery = `
+        SELECT
+  n.*,
+  u.name AS employer_name
+FROM notification n
+LEFT JOIN users u
+  ON n.emp_id = u.emp_id
+WHERE
+  (
+    (JSON_VALID(n.req_emp_id) AND JSON_CONTAINS(n.req_emp_id, JSON_QUOTE(?)))
+    OR n.req_emp_id = ?
+  )
+  AND (
+    JSON_EXTRACT(n.read_status, CONCAT('$.', ?)) IS NULL
+    OR JSON_EXTRACT(n.read_status, CONCAT('$.', ?)) = false
+  )
+ORDER BY n.id DESC
+    `;
+
+      const NotificationResult = await executeQuery(getNotificationQuery, [
+        id,
+        id,
+        id,
+        id,
+      ]);
+
+      const notification = NotificationResult.filter(
+        (item) => item.notification_type === 4
+      );
+      const notifications = {
+        tasks: [],
+        tickets: [],
+        notification: notification,
+      };
+      if (activeUsers[id]) {
+        activeUsers[id].write(
+          `data: ${JSON.stringify({
+            message: "project_meeting",
+            notifications: notifications,
+            title : project.title
+          })}\n\n`
+        );
+      }
+    });
 
     // Validate date format (YYYY-MM-DD)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
@@ -1247,7 +1293,7 @@ router.post("/createmeeting", async (req, res) => {
 
     const conflictingMeetings = await executeQuery(
       conflictCheckQuery,
-      conflictParams,
+      conflictParams
     );
     if (conflictingMeetings.length > 0) {
       const conflictDetails = conflictingMeetings.map((m) => ({
@@ -1287,8 +1333,6 @@ router.post("/createmeeting", async (req, res) => {
       completed === "scheduled" ? 0 : 1,
       description,
     ]);
-
-
 
     return res.status(201).json({
       success: true,
@@ -1376,7 +1420,7 @@ router.post("/updatemeeting", async (req, res) => {
 
     const conflictingMeetings = await executeQuery(
       conflictCheckQuery,
-      conflictParams,
+      conflictParams
     );
 
     if (conflictingMeetings.length > 0) {
@@ -1669,7 +1713,7 @@ router.post("/update-project-team", async (req, res) => {
   try {
     const rows = await executeQuery(
       `SELECT id FROM project_teams WHERE project_id = ? AND team_id = ?`,
-      [project_id, team_id],
+      [project_id, team_id]
     );
 
     const completedAt = assigned ? new Date() : null;
@@ -1678,14 +1722,14 @@ router.post("/update-project-team", async (req, res) => {
       // Update existing record
       await executeQuery(
         `UPDATE project_teams SET is_checked = ?, completed_at = ? WHERE id = ?`,
-        [assigned, completedAt, rows[0].id],
+        [assigned, completedAt, rows[0].id]
       );
     } else {
       // Insert new record
       await executeQuery(
         `INSERT INTO project_teams (project_id, team_id, is_checked, completed_at)
          VALUES (?, ?, ?, ?)`,
-        [project_id, team_id, assigned, completedAt],
+        [project_id, team_id, assigned, completedAt]
       );
     }
 
@@ -1703,6 +1747,12 @@ router.post("/update-project-team", async (req, res) => {
 router.post("/mark-read", async (req, res) => {
   const { emp_id, notification_type, id } = req.body;
   console.log(req.body, "HHHH");
+  if (!emp_id || !notification_type) {
+    return res.status(400).json({
+      success: false,
+      message: "emp_id and a list of notification IDs are required",
+    });
+  }
   try {
     const query = `
       UPDATE notification 
@@ -1710,7 +1760,7 @@ router.post("/mark-read", async (req, res) => {
       WHERE emp_id = ? AND notification_type = ? AND is_read = 0
     `;
 
-     const query2 = `
+    const query2 = `
       UPDATE notification
       SET read_status = JSON_SET(
         COALESCE(read_status, JSON_OBJECT()),
@@ -1722,7 +1772,7 @@ router.post("/mark-read", async (req, res) => {
 
     await executeQuery(
       notification_type === 4 ? query2 : query,
-      notification_type === 4 ? [emp_id, id] : [emp_id, notification_type],
+      notification_type === 4 ? [emp_id, id] : [emp_id, notification_type]
     );
     console.log("mark-read");
 
@@ -1733,7 +1783,7 @@ router.post("/mark-read", async (req, res) => {
   }
 });
 
- router.post("/mark-read-all", async (req, res) => {
+router.post("/mark-read-all", async (req, res) => {
   const { emp_id, ids } = req.body;
   // console.log(ids);
   if (!emp_id || !Array.isArray(ids) || ids.length === 0) {
@@ -1761,7 +1811,6 @@ router.post("/mark-read", async (req, res) => {
 
       if (result?.affectedRows > 0) totalUpdated += result.affectedRows;
     }
-
 
     res.json({
       success: true,

@@ -49,7 +49,6 @@ const LoginForm = () => {
     setLoading(true)
     let ip = null
     let location = null
-    debugger
     try {
       ip = await window.electronApi.getIpAddress()
       location = await window.electronApi.getLocation()

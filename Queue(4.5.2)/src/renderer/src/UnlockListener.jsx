@@ -17,7 +17,7 @@ export default function UnlockListener() {
         try {
           // 1️⃣ Ping active-users API
           await axios.get(
-            `http://localhost:5007/logactive-users/${empId}?ip=${encodeURIComponent(ip)}&location=${location}`
+            `http://192.168.100.20:5007/logactive-users/${empId}?ip=${encodeURIComponent(ip)}&location=${location}`
           )
 
           // 2️⃣ Fetch updated login seconds from backend

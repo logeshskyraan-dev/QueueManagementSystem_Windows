@@ -56,7 +56,7 @@ const User = () => {
         </div>
 
         <div className="w-100" style={{ display: currentPage === 'Queue' ? 'block' : 'none' }}>
-          <UserPage onTrigger={onTrigger} />
+          <UserPage onTrigger={onTrigger} onPageChange={onPageChange} />
         </div>
 
         <div

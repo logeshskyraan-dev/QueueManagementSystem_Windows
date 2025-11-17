@@ -509,17 +509,19 @@ const Calendar = () => {
     currentDate.setHours(0, 0, 0, 0)
 
     // --- Check Tasks ---
-    const hasTask = tasks.filter((t) => !t.project_id).some((task) => {
-      if (!task.emp_id) return false
-      if (task.emp_id.toString() !== employeeId.toString()) return false
+    const hasTask = tasks
+      .filter((t) => !t.project_id)
+      .some((task) => {
+        if (!task.emp_id) return false
+        if (task.emp_id.toString() !== employeeId.toString()) return false
 
-      const startDate = new Date(task.start_date)
-      const endDate = new Date(task.end_date)
-      startDate.setHours(0, 0, 0, 0)
-      endDate.setHours(0, 0, 0, 0)
+        const startDate = new Date(task.start_date)
+        const endDate = new Date(task.end_date)
+        startDate.setHours(0, 0, 0, 0)
+        endDate.setHours(0, 0, 0, 0)
 
-      return currentDate >= startDate && currentDate <= endDate
-    })
+        return currentDate >= startDate && currentDate <= endDate
+      })
 
     // --- Check Projects ---
     const hasProject = project.some((project) => {
@@ -1097,11 +1099,28 @@ const Calendar = () => {
 
                                           {dayTasks.length > 0 && (
                                             <div>
-                                              {dayTasks.filter((t) => t.project_id === p.id).length > 0 && (<p style={{margin : '0px',padding : '2px',fontSize: '14px',fontWeight : '600'}}>Today Task{dayTasks.filter((t) => t.project_id === p.id).length > 1 ? 's' : ""}:</p>)}
+                                              {dayTasks.filter((t) => t.project_id === p.id)
+                                                .length > 0 && (
+                                                <p
+                                                  style={{
+                                                    margin: '0px',
+                                                    padding: '2px',
+                                                    fontSize: '14px',
+                                                    fontWeight: '600'
+                                                  }}
+                                                >
+                                                  Today Task
+                                                  {dayTasks.filter((t) => t.project_id === p.id)
+                                                    .length > 1
+                                                    ? 's'
+                                                    : ''}
+                                                  :
+                                                </p>
+                                              )}
                                               {dayTasks
                                                 .filter((t) => t.project_id === p.id)
                                                 .map((t, i) => (
-                                                  <div  
+                                                  <div
                                                     key={t.id}
                                                     style={{
                                                       marginBottom: 5,
@@ -1251,10 +1270,10 @@ const Calendar = () => {
                                                               padding: '10px 15px',
                                                               backgroundColor:
                                                                 theme.current === 'light'
-                                                                  ? '#f5f5f5' 
+                                                                  ? '#f5f5f5'
                                                                   : theme.current === 'dark'
-                                                                    ? '#333333' 
-                                                                    : '#e6f4ea', 
+                                                                    ? '#333333'
+                                                                    : '#e6f4ea',
                                                               borderLeft:
                                                                 theme.current === 'light'
                                                                   ? '4px solid #000000'
@@ -1316,7 +1335,7 @@ const Calendar = () => {
                                                 auth.is_team_lead === 1
                                               ) {
                                                 handleModal2(employee, date, p.title, p.id)
-                                                setVisiblePopoverId(null) 
+                                                setVisiblePopoverId(null)
                                               }
                                             }}
                                           >
@@ -1338,7 +1357,14 @@ const Calendar = () => {
                               </div>
 
                               {/* Tasks */}
-                              <div className="" style={{ overflow: 'auto', maxHeight: '15rem',paddingRight : '5px' }}>
+                              <div
+                                className=""
+                                style={{
+                                  overflow: 'auto',
+                                  maxHeight: '15rem',
+                                  paddingRight: '5px'
+                                }}
+                              >
                                 {dayTasks.filter((t) => !t.project_id).length > 0 && (
                                   <div style={{ marginTop: 8 }}>
                                     <div
@@ -1353,182 +1379,189 @@ const Calendar = () => {
                                     >
                                       <strong style={{ fontSize: '13px' }}>Tasks:</strong>
                                     </div>
-                                    {dayTasks.filter((t) => !t.project_id).map((t, i) => (
-                                      <div
-                                        key={t.id}
-                                        style={{
-                                          marginBottom: 16,
-                                          padding: 12,
-                                          border: '1px solid #f0f0f0',
-                                          borderRadius: 8
-                                        }}
-                                      >
-                                        <Space direction="vertical" style={{ width: '100%' }}>
-                                          <Space
-                                            direction="horizontal"
-                                            style={{
-                                              justifyContent: 'space-between',
-                                              width: '100%'
-                                            }}
-                                          >
-                                            <Text strong>
-                                              {i + 1}. {t.title}
-                                            </Text>
-                                            |
-                                            <Text style={{ fontSize: '11px' }}>
-                                              {t.start_date
-                                                ? new Date(t.start_date).toLocaleTimeString(
-                                                    'en-US',
-                                                    {
-                                                      hour: '2-digit',
-                                                      minute: '2-digit'
-                                                    }
-                                                  )
-                                                : ''}
-                                              {t.end_date
-                                                ? ' - ' +
-                                                  new Date(t.end_date).toLocaleTimeString('en-US', {
-                                                    hour: '2-digit',
-                                                    minute: '2-digit'
-                                                  })
-                                                : ''}
-                                            </Text>
-                                            |
-                                            <Badge
-                                              count={t.status}
-                                              style={{ backgroundColor: getBadgeColor(t.status) }}
-                                            />
-                                            |
-                                            <Space>
-                                              {' '}
-                                              {employee.is_team_lead == '1' &&
-                                              auth.role === 'admin' &&
-                                              t.is_admin === 'admin' ? (
-                                                <>
-                                                  <Tooltip title="Edit">
-                                                    <EditOutlined
-                                                      style={{
-                                                        color: '#1890ff',
-                                                        cursor: 'pointer'
-                                                      }}
-                                                      onClick={() => {
-                                                        handleEditTask(t)
-                                                        setVisiblePopoverId(null)
-                                                      }}
-                                                    />
-                                                  </Tooltip>
-                                                  <Tooltip title="Delete">
-                                                    <DeleteOutlined
-                                                      style={{
-                                                        color: '#ff4d4f',
-                                                        cursor: 'pointer'
-                                                      }}
-                                                      onClick={() => handleSubmit3(t.id)}
-                                                    />
-                                                  </Tooltip>
-                                                </>
-                                              ) : auth.is_team_lead === 1 &&
-                                                t.is_admin === 'user' ? (
-                                                <>
-                                                  <Tooltip title="Edit">
-                                                    <EditOutlined
-                                                      style={{
-                                                        color: '#1890ff',
-                                                        cursor: 'pointer'
-                                                      }}
-                                                      onClick={() => {
-                                                        handleEditTask(t)
-                                                        setVisiblePopoverId(null)
-                                                      }}
-                                                    />
-                                                  </Tooltip>
-                                                  <Tooltip title="Delete">
-                                                    <DeleteOutlined
-                                                      style={{
-                                                        color: '#ff4d4f',
-                                                        cursor: 'pointer'
-                                                      }}
-                                                      onClick={() => handleSubmit3(t.id)}
-                                                    />
-                                                  </Tooltip>
-                                                </>
-                                              ) : (
-                                                ''
-                                              )}
+                                    {dayTasks
+                                      .filter((t) => !t.project_id)
+                                      .map((t, i) => (
+                                        <div
+                                          key={t.id}
+                                          style={{
+                                            marginBottom: 16,
+                                            padding: 12,
+                                            border: '1px solid #f0f0f0',
+                                            borderRadius: 8
+                                          }}
+                                        >
+                                          <Space direction="vertical" style={{ width: '100%' }}>
+                                            <Space
+                                              direction="horizontal"
+                                              style={{
+                                                justifyContent: 'space-between',
+                                                width: '100%'
+                                              }}
+                                            >
+                                              <Text strong>
+                                                {i + 1}. {t.title}
+                                              </Text>
+                                              |
+                                              <Text style={{ fontSize: '11px' }}>
+                                                {t.start_date
+                                                  ? new Date(t.start_date).toLocaleTimeString(
+                                                      'en-US',
+                                                      {
+                                                        hour: '2-digit',
+                                                        minute: '2-digit'
+                                                      }
+                                                    )
+                                                  : ''}
+                                                {t.end_date
+                                                  ? ' - ' +
+                                                    new Date(t.end_date).toLocaleTimeString(
+                                                      'en-US',
+                                                      {
+                                                        hour: '2-digit',
+                                                        minute: '2-digit'
+                                                      }
+                                                    )
+                                                  : ''}
+                                              </Text>
+                                              |
+                                              <Badge
+                                                count={t.status}
+                                                style={{ backgroundColor: getBadgeColor(t.status) }}
+                                              />
+                                              |
+                                              <Space>
+                                                {' '}
+                                                {employee.is_team_lead == '1' &&
+                                                auth.role === 'admin' &&
+                                                t.is_admin === 'admin' ? (
+                                                  <>
+                                                    <Tooltip title="Edit">
+                                                      <EditOutlined
+                                                        style={{
+                                                          color: '#1890ff',
+                                                          cursor: 'pointer'
+                                                        }}
+                                                        onClick={() => {
+                                                          handleEditTask(t)
+                                                          setVisiblePopoverId(null)
+                                                        }}
+                                                      />
+                                                    </Tooltip>
+                                                    <Tooltip title="Delete">
+                                                      <DeleteOutlined
+                                                        style={{
+                                                          color: '#ff4d4f',
+                                                          cursor: 'pointer'
+                                                        }}
+                                                        onClick={() => handleSubmit3(t.id)}
+                                                      />
+                                                    </Tooltip>
+                                                  </>
+                                                ) : auth.is_team_lead === 1 &&
+                                                  t.is_admin === 'user' ? (
+                                                  <>
+                                                    <Tooltip title="Edit">
+                                                      <EditOutlined
+                                                        style={{
+                                                          color: '#1890ff',
+                                                          cursor: 'pointer'
+                                                        }}
+                                                        onClick={() => {
+                                                          handleEditTask(t)
+                                                          setVisiblePopoverId(null)
+                                                        }}
+                                                      />
+                                                    </Tooltip>
+                                                    <Tooltip title="Delete">
+                                                      <DeleteOutlined
+                                                        style={{
+                                                          color: '#ff4d4f',
+                                                          cursor: 'pointer'
+                                                        }}
+                                                        onClick={() => handleSubmit3(t.id)}
+                                                      />
+                                                    </Tooltip>
+                                                  </>
+                                                ) : (
+                                                  ''
+                                                )}
+                                              </Space>
                                             </Space>
-                                          </Space>
 
-                                          <Paragraph type="secondary" style={{ marginBottom: 0 }}>
-                                            {t.description}
-                                          </Paragraph>
-                                          <Paragraph type="secondary" style={{ marginBottom: 0 }}>
-                                            {t.status === 'pending' && t.pending_description && (
-                                              <div
-                                                style={{
-                                                  padding: '10px 15px',
-                                                  backgroundColor: '#fff5f5',
-                                                  borderLeft: '4px solid #ff4d4f',
-                                                  borderRadius: '4px',
-                                                  marginBottom: '1rem'
-                                                }}
-                                              >
-                                                <strong style={{ color: '#ff4d4f' }}>
-                                                  Pending Reason:
-                                                </strong>
-                                                <p style={{ margin: 0 }}>{t.pending_description}</p>
-                                              </div>
-                                            )}
-                                            {t.status === 'onhold' && t.notes && (
-                                              <div
-                                                style={{
-                                                  padding: '10px 15px',
-                                                  backgroundColor:
-                                                    theme.current === 'light'
-                                                      ? '#f5f5f5' 
-                                                      : theme.current === 'dark'
-                                                        ? '#333333' 
-                                                        : '#e6f4ea', 
-                                                  borderLeft:
-                                                    theme.current === 'light'
-                                                      ? '4px solid #000000'
-                                                      : theme.current === 'dark'
-                                                        ? '4px solid #ffffff'
-                                                        : '4px solid #0f5132',
-                                                  borderRadius: '4px',
-                                                  marginBottom: '1rem'
-                                                }}
-                                              >
-                                                <strong
+                                            <Paragraph type="secondary" style={{ marginBottom: 0 }}>
+                                              {t.description}
+                                            </Paragraph>
+                                            <Paragraph type="secondary" style={{ marginBottom: 0 }}>
+                                              {t.status === 'pending' && t.pending_description && (
+                                                <div
                                                   style={{
-                                                    color:
-                                                      theme.current === 'light'
-                                                        ? '#000000'
-                                                        : theme.current === 'dark'
-                                                          ? '#ffffff'
-                                                          : '#0f5132'
+                                                    padding: '10px 15px',
+                                                    backgroundColor: '#fff5f5',
+                                                    borderLeft: '4px solid #ff4d4f',
+                                                    borderRadius: '4px',
+                                                    marginBottom: '1rem'
                                                   }}
                                                 >
-                                                  Notes:
-                                                </strong>
-                                                <p
+                                                  <strong style={{ color: '#ff4d4f' }}>
+                                                    Pending Reason:
+                                                  </strong>
+                                                  <p style={{ margin: 0 }}>
+                                                    {t.pending_description}
+                                                  </p>
+                                                </div>
+                                              )}
+                                              {t.status === 'onhold' && t.notes && (
+                                                <div
                                                   style={{
-                                                    margin: 0,
-                                                    color:
+                                                    padding: '10px 15px',
+                                                    backgroundColor:
                                                       theme.current === 'light'
-                                                        ? '#000000'
+                                                        ? '#f5f5f5'
                                                         : theme.current === 'dark'
-                                                          ? '#ffffff'
-                                                          : '#0f5132'
+                                                          ? '#333333'
+                                                          : '#e6f4ea',
+                                                    borderLeft:
+                                                      theme.current === 'light'
+                                                        ? '4px solid #000000'
+                                                        : theme.current === 'dark'
+                                                          ? '4px solid #ffffff'
+                                                          : '4px solid #0f5132',
+                                                    borderRadius: '4px',
+                                                    marginBottom: '1rem'
                                                   }}
                                                 >
-                                                  {t.notes}
-                                                </p>
-                                              </div>
-                                            )}
-                                          </Paragraph>
-                                        </Space>
-                                      </div>
-                                    ))}
+                                                  <strong
+                                                    style={{
+                                                      color:
+                                                        theme.current === 'light'
+                                                          ? '#000000'
+                                                          : theme.current === 'dark'
+                                                            ? '#ffffff'
+                                                            : '#0f5132'
+                                                    }}
+                                                  >
+                                                    Notes:
+                                                  </strong>
+                                                  <p
+                                                    style={{
+                                                      margin: 0,
+                                                      color:
+                                                        theme.current === 'light'
+                                                          ? '#000000'
+                                                          : theme.current === 'dark'
+                                                            ? '#ffffff'
+                                                            : '#0f5132'
+                                                    }}
+                                                  >
+                                                    {t.notes}
+                                                  </p>
+                                                </div>
+                                              )}
+                                            </Paragraph>
+                                          </Space>
+                                        </div>
+                                      ))}
                                   </div>
                                 )}
                               </div>
@@ -1854,7 +1887,16 @@ const Calendar = () => {
         {/* Modal for Adding Project */}
         <Modal
           title={
-            <div style={{ paddingTop : '15px',paddingLeft : '10px', fontSize: '18px', fontWeight: '600' }}>Assign Task</div>
+            <div
+              style={{
+                paddingTop: '15px',
+                paddingLeft: '10px',
+                fontSize: '18px',
+                fontWeight: '600'
+              }}
+            >
+              Assign Task
+            </div>
           }
           visible={isModalOpen}
           onCancel={handleCancel}
@@ -1884,7 +1926,7 @@ const Calendar = () => {
             layout="vertical"
           >
             {' '}
-            <div style={{padding : "1px 16px 16px 16px"}}>
+            <div style={{ padding: '1px 16px 16px 16px' }}>
               {!projectId &&
                 (auth.role === 'admin' ? (
                   <Form.Item name="projectType" label="Task Type">
@@ -1939,9 +1981,7 @@ const Calendar = () => {
               {projectType !== 'leave' && projectType !== 'halfdayleave' && (
                 <>
                   {/* Project Title */}
-                  {projectId && (
-                    <h6>Project Title : {form.getFieldValue('projectTitle')}</h6>
-                  )}
+                  {projectId && <h6>Project Title : {form.getFieldValue('projectTitle')}</h6>}
 
                   {/* Task Title */}
                   <Form.Item
@@ -2213,7 +2253,16 @@ const Calendar = () => {
         {/* Modal for Edit Project */}
         <Modal
           title={
-            <div style={{ paddingTop : '15px',paddingLeft : '10px', fontSize: '18px', fontWeight: '600' }}>Edit Task</div>
+            <div
+              style={{
+                paddingTop: '15px',
+                paddingLeft: '10px',
+                fontSize: '18px',
+                fontWeight: '600'
+              }}
+            >
+              Edit Task
+            </div>
           }
           destroyOnClose={true}
           visible={isModalOpen2}
@@ -2231,7 +2280,7 @@ const Calendar = () => {
           wrapClassName="custom-modal-wrap"
         >
           <Form form={form2} onFinish={handleSubmit2} layout="vertical">
-            <div style={{padding : "1px 18px 18px 18px"}}>
+            <div style={{ padding: '1px 18px 18px 18px' }}>
               {auth.role === 'admin' ? (
                 <Form.Item name="projectType" label="Task Type">
                   <Radio.Group
@@ -2376,7 +2425,7 @@ const Calendar = () => {
                       rows={5}
                       className="form-control"
                       placeholder="Add Description"
-                      value={data.pending_description} 
+                      value={data.pending_description}
                       maxLength={maxChars}
                       onChange={(e) => {
                         const newValue = e.target.value

@@ -53,7 +53,7 @@ const TabView = ({ onPageChange }) => {
 
           if (queue?.message === 'ticket_raised') {
             let notification = new Notification('New Ticket', {
-              body: 'Ticket RaisedTabview'
+              body: 'Ticket Raised'
             })
 
             const playCustomSound = true

@@ -526,7 +526,7 @@ const Teamsqueue = ({ handleTimerStart, handleTimer }) => {
       return ids
     }, [])
 
-    let filteredEmployees = filtereddata.filter((emp) => !meetingEmpIds.includes(emp.emp_id))
+    let filteredEmployees = filtereddata.filter((emp) => !meetingEmpIds.includes(emp.emp_id) && emp.emp_id !== auth.emp_id)
 
     if (auth.role === 'admin') {
       filteredEmployees = filteredEmployees

@@ -24,11 +24,18 @@ import { writeJsonFile, readJsonFile } from "./utilities/jsonOperations.js";
 configDotenv();
 
 const app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin: "*",
+    methods: "GET,POST,PUT,DELETE",
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(bodyParser.json({ limit: "50mb" }));
 app.use(bodyParser.urlencoded({ limit: "50mb", extended: true }));
 app.use("/public", express.static("public"));
+
 export const executeQuery = (sql, params) => {
   return new Promise((resolve, reject) => {
     db.query(sql, params, (error, results) => {
@@ -242,8 +249,8 @@ app.put(
 // ------------Login Dashbboard------//
 app.post("/loginform", (req, res) => {
   const sql = "SELECT * FROM admins WHERE admin_email=? ";
-  const ip = req.ip
-  console.log(ip,"ippppp")
+  const ip = req.ip;
+  console.log(ip, "ippppp");
   db.query(sql, [req.body.email], (err, data) => {
     if (err) {
       return res.json("Login failed");
@@ -285,7 +292,7 @@ app.post("/login", async (req, res) => {
   try {
     const sql = "SELECT * FROM employees WHERE name=?";
     const data = await executeQuery(sql, [req.body.email]);
-    console.log(req.ip,"ipppp")
+    console.log(req.ip, "ipppp");
     if (data.length > 0) {
       const passwordMatch = await bcrypt.compare(
         req.body.password,
@@ -1220,7 +1227,7 @@ export const updateSpecificUsers = async (
     // console.log("targetEmpIds", targetEmpIds);
 
     targetEmpIds.forEach(async (id) => {
-        const getNotificationQuery = `
+      const getNotificationQuery = `
         SELECT
   n.*,
   u.name AS employer_name
@@ -1255,7 +1262,6 @@ ORDER BY n.id DESC
         notification: notification,
       };
       if (activeUsers[id]) {
-
         activeUsers[id].write(
           `data: ${JSON.stringify({
             queueData: [...queueData, ...postponedData],
@@ -1264,7 +1270,7 @@ ORDER BY n.id DESC
             timer: timerData.timer,
             started: timerData.started,
             person: flag !== "employee" ? "admin" : "employee",
-            notifications : notifications
+            notifications: notifications,
           })}\n\n`
         );
       }
@@ -1393,9 +1399,10 @@ app.get("/active-users/:emp_id", async (req, res) => {
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
   res.setHeader("Connection", "keep-alive");
+  res.flushHeaders(); 
 
   activeUsers[emp_id] = res;
-  // console.log("activeUser", emp_id);
+  console.log("activeUser", emp_id);
   const queueData = await getData();
 
   const query = "UPDATE users SET status = 1 WHERE emp_id = ?";
@@ -1408,9 +1415,9 @@ app.get("/logactive-users/:emp_id", async (req, res) => {
   const { emp_id } = req.params;
   const { ip, version, location } = req.query;
   // console.log(" /logactive-users req.query and emp_id", emp_id, req.query);
-  // console.log(location, "lo");
+  console.log(location, "lo");
   try {
-    activeUsers[emp_id] = res;
+    activeUsers[emp_id] = { online: true, lastSeen: Date.now() };
 
     // 1) Get last event
     const getEventSql = `
@@ -1436,7 +1443,7 @@ app.get("/logactive-users/:emp_id", async (req, res) => {
       await executeQuery(
         `INSERT INTO user_activity_log (emp_id, event_type, event_time, ip,location)
          VALUES (?, ?, ?, ?,?)`,
-        [emp_id, "login", istTime, ip, location]
+        [emp_id, "login", istTime, ip, location?location : 0]
       );
     }
 
@@ -1534,14 +1541,15 @@ app.post("/meeting-request", async (req, res) => {
     console.log(emp_ids,'welldone');
 
     const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message) VALUES (?,?,?,?)`;
-    await executeQuery(notificationInsertQuery, [
+    const result = await executeQuery(notificationInsertQuery, [
       "SKY001",
       JSON.stringify(emp_ids),
       4,
       "Meet me immediately",
     ]);
+    const insertId = result.insertId
 
-    // console.log("flag", flag);
+    console.log("flag", insertId);
     emp_ids.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -1584,6 +1592,7 @@ ORDER BY n.id DESC
             message: "Meet me immediately",
             person: flag !== "employee" ? "admin" : "tl",
             notifications: notifications,
+            notification_id : insertId
           })}\n\n`
         );
       }
@@ -1843,13 +1852,14 @@ app.put("/postpone-meeting", async (req, res) => {
     const queuedEmpId = current?.queuedEmpId;
     const emp_ids = current?.employeeDetails.map((val) => val.emp_id);
     const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
-    await executeQuery(notificationInsertQuery, [
+    const result =await executeQuery(notificationInsertQuery, [
       queuedEmpId,
       JSON.stringify(emp_ids),
       4,
       "Your meeting has been postponed.",
       current?.o_id,
     ]);
+    const insertId = result.insertId
     emp_ids?.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -1892,6 +1902,7 @@ ORDER BY n.id DESC
             message: "postpone",
             queueData: queueData,
             notifications: notifications,
+            notification_id : insertId
           })}\n\n`
         );
       }
@@ -1938,13 +1949,14 @@ app.put("/returnpostpone-meeting", async (req, res) => {
     const emp_ids = current?.employeeDetails.map((val) => val.emp_id);
     const queuedEmpId = current?.queuedEmpId;
     const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
-    await executeQuery(notificationInsertQuery, [
+    const result = await executeQuery(notificationInsertQuery, [
       queuedEmpId,
       JSON.stringify(emp_ids),
       4,
       "Your meeting is back in the queue. Please be ready.",
       current?.o_id,
     ]);
+    const insertId = result.insertId
     emp_ids?.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -1987,6 +1999,7 @@ ORDER BY n.id DESC
             message: "returnpostpone",
             queueData: queueData,
             notifications: notifications,
+            notification_id : insertId
           })}\n\n`
         );
       }
@@ -2078,8 +2091,8 @@ ORDER BY n.id DESC
         activeUsers[id].write(
           `data: ${JSON.stringify({
             message: "You are added to the current meeting! Join now.",
-            person : 'admin',
-            notifications : notifications
+            person: "admin",
+            notifications: notifications,
           })}\n\n`
         );
       }
@@ -2392,13 +2405,14 @@ app.post("/notify-employee", async (req, res) => {
     const queuedEmpId = current?.queuedEmpId;
     const emp_ids = current?.employeeDetails?.map((val) => val.emp_id);
     const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
-    await executeQuery(notificationInsertQuery, [
+    const result = await executeQuery(notificationInsertQuery, [
       queuedEmpId,
       JSON.stringify(emp_ids),
       4,
       "Meet me immediately",
       current?.o_id,
     ]);
+    const insertId = result.insertId
     emp_ids.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -2443,6 +2457,7 @@ ORDER BY n.id DESC
             person: person,
             notifications: notifications,
             queueData: queueData,
+            notification_id : insertId
           })}\n\n`
         );
       }
@@ -2470,14 +2485,15 @@ app.post("/resolve-queue", async (req, res) => {
     await executeQuery(deleteQuery, [id]);
 
     const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
-    await executeQuery(notificationInsertQuery, [
+    const result = await executeQuery(notificationInsertQuery, [
       queuedEmpId,
       JSON.stringify(emp_ids),
       4,
       "Your Query has been resolved",
       oldData?.o_id,
     ]);
-
+    const insertId = result.insertId
+    console.log('insertId from resolve',insertId)
     emp_ids.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -2521,6 +2537,7 @@ ORDER BY n.id DESC
             message: "resolved",
             description: resolvedDescription,
             notifications: notifications,
+            notification_id : insertId
           })}\n\n`
         );
       }
@@ -2537,15 +2554,24 @@ ORDER BY n.id DESC
 
 app.post("/add-employee", async (req, res) => {
   try {
-    const { id, meeting_id, emp_id, name, team, team_name, status, role, req_emp_id } =
-      req.body;
+    const {
+      id,
+      meeting_id,
+      emp_id,
+      name,
+      team,
+      team_name,
+      status,
+      role,
+      req_emp_id,
+    } = req.body;
     const newEmployee = {
       id,
       emp_id,
       name,
       team,
       team_name,
-      req_emp_id
+      req_emp_id,
     };
     // console.log("req body", req.body);
     const oldData = await getData();
@@ -2559,13 +2585,13 @@ app.post("/add-employee", async (req, res) => {
     ]);
 
     const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message) VALUES (?,?,?,?)`;
-    await executeQuery(notificationInsertQuery, [
+    const result = await executeQuery(notificationInsertQuery, [
       req_emp_id,
       JSON.stringify(emp_id),
       4,
       "You are added to the current meeting! Join now.",
     ]);
-
+    const insertId = result.insertId
     const getNotificationQuery = `
         SELECT
   n.*,
@@ -2585,21 +2611,21 @@ WHERE
 ORDER BY n.id DESC
     `;
 
-      const NotificationResult = await executeQuery(getNotificationQuery, [
-        emp_id,
-        emp_id,
-        emp_id,
-        emp_id,
-      ]);
+    const NotificationResult = await executeQuery(getNotificationQuery, [
+      emp_id,
+      emp_id,
+      emp_id,
+      emp_id,
+    ]);
 
-      const notification = NotificationResult.filter(
-        (item) => item.notification_type === 4
-      );
-      const notifications = {
-        tasks: [],
-        tickets: [],
-        notification: notification,
-      };
+    const notification = NotificationResult.filter(
+      (item) => item.notification_type === 4
+    );
+    const notifications = {
+      tasks: [],
+      tickets: [],
+      notification: notification,
+    };
 
     const queueData = await getData();
     // console.log("status", status);
@@ -2609,8 +2635,9 @@ ORDER BY n.id DESC
         activeUsers[emp_id].write(
           `data: ${JSON.stringify({
             message: "You are added to the current meeting! Join now.",
-            person : 'admin',
-            notifications : notifications
+            person: "admin",
+            notifications: notifications,
+            notification_id : insertId
           })}\n\n`
         );
     }
@@ -2619,8 +2646,9 @@ ORDER BY n.id DESC
         activeUsers[emp_id].write(
           `data: ${JSON.stringify({
             message: "You are added to current meeting! Join now",
-            person : 'tl',
-            notifications :notifications
+            person: "tl",
+            notifications: notifications,
+            notification_id : insertId
           })}\n\n`
         );
     }

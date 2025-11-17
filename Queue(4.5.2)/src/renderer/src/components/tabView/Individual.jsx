@@ -88,7 +88,7 @@ const Individual = ({ setCurrent, onPageChange }) => {
           }
           if (queue?.message === 'ticket_raised') {
             let notification = new Notification('New Ticket', {
-              body: 'Ticket RaisedIndividual'
+              body: 'Ticket Raised'
             })
 
             const playCustomSound = true

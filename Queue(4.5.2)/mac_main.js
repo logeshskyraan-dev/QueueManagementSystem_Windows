@@ -8,7 +8,7 @@ import Axios from 'axios'
 
 // IMPORTANT: use a main-process axios instance (do NOT import renderer axios config)
 const axiosMain = Axios.create({
-  baseURL: 'http://localhost:5007',
+  baseURL: 'http://192.168.100.20:5007',
   timeout: 5000 // reasonable default timeout for network calls during shutdown
 })
 

@@ -35,7 +35,7 @@ if (window.screenEvents?.onUnlock) {
         // optional: ping active-users again from renderer (safe; main already attempted)
         try {
           await axios.get(
-            `http://localhost:5007/logactive-users/${empId}?ip=${encodeURIComponent(ipFromMain || '')}&version=${version}`
+            `http://192.168.100.20:5007/logactive-users/${empId}?ip=${encodeURIComponent(ipFromMain || '')}&version=${version}`
           )
           console.log('✅ active-users pinged from renderer (optional)')
         } catch (err) {

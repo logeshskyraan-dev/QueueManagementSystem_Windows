@@ -221,7 +221,7 @@ const History = () => {
                           color: theme.current == 'dark' ? 'white' : theme.color
                         }}
                       >
-                        {users[JSON.parse(item.employeeDetails)[0].emp_id]}
+                        {users[JSON.parse(item.employeeDetails)[0].emp_id] || 'Meeting'}
                       </span>
                     </div>
                   )}

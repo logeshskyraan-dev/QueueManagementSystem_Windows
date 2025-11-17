@@ -174,7 +174,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
         }
         if (queue?.message === 'ticket_raised') {
           let notification = new Notification('New Ticket', {
-            body: 'Ticket RaisedQueue'
+            body: 'Ticket Raised'
           })
 
           const playCustomSound = true
