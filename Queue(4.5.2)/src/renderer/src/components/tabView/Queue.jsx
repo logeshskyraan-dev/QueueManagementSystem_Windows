@@ -38,6 +38,7 @@ import BellIcon from '../../assets/images/bell.webp'
 import NotifyMessageAudio from '../../assets/audio/NotifyMessage.mp3'
 import PauseIcon from '../../assets/images/pause_icon.svg'
 import TimerImage from '../../assets/images/pause-img.svg'
+import NoResult from '../../assets/images/no-result.svg'
 import DeleteImage from '../../assets/images/delete.svg'
 import { useAuth } from '../../context/AuthContext'
 import { formatTime } from '../../utils/FormatTime'
@@ -45,6 +46,7 @@ import getDuration from '../../utils/GetDuration'
 import { ThemeContext } from '../../App'
 import { ServerURL } from '../../utils/MainUrl'
 import { useTask } from '../../context/TaskContext'
+import { useTotalMeeting } from '../../context/MeetingContext'
 import { useTicket } from '../../context/TicketContext'
 import { formatDuration } from '../../utils/formatDuration'
 import { Link } from 'react-router-dom'
@@ -58,6 +60,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
   const { Text, Title } = Typography
   const { theme } = useContext(ThemeContext)
   const { setTasks } = useTask()
+  const { setTotalMeeting,meeting } = useTotalMeeting()
   const { setTickets } = useTicket()
   const {
     setAllNotifications,
@@ -193,8 +196,13 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
           setTickets(queue.ticketlist)
         }
       }
+      // if(queue?.total_meeting?.length > 0){
+      //   console.log(queue?.total_meeting)
+      //   setTotalMeeting(queue?.total_meeting)
+      // }
 
       if (queue?.queueData?.length > 0) {
+        console.log("first")
         const current = queue.queueData
           .filter((data) => data.status === 'inmeeting')
           .map((val) => val.id)
@@ -205,7 +213,6 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
         const index = queue.queueData.filter(
           (data) =>
             data.status === 'inmeeting' ||
-            data.status === 'paused' ||
             data.status === 'meeting_remainder'
           // data.postpone === 1
         ).length
@@ -263,6 +270,10 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
       clearInterval(interval)
     }
   }, [])
+
+  useEffect(() => {
+    fetchData()
+  },[data])
 
   useEffect(() => {
     if (timer) {
@@ -352,7 +363,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
 
     const filtered = newData.filter((item) => item.queuedEmpId == auth.emp_id)
     setFilteredData(filtered)
-  }, [search, currentTeam, data])
+  }, [search, currentTeam, data,])
 
   const handleAccept = async (id) => {
     setLoading({ ...loading, accept: id })
@@ -648,19 +659,16 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
   const [filteredEmployees] = filteredData
   // .filter((data) => data.status === 'inmeeting' )
   const emp_ids = filteredEmployees?.employeeDetails.map((val) => val.emp_id)
+  console.log(emp_ids)
+  let newData =
+    emp_ids?.length > 0 ? employees?.filter((data) => !emp_ids.includes(data.emp_id)) : employees
+  console.log(newData)
+  // Step 2: Apply search filter
+  const filtereddata = newData.filter((item) =>
+    item.name.toLowerCase().includes(searchText.toLowerCase())
+  )
 
-  let newData
-  emp_ids?.length > 0
-    ? (newData = employees?.filter((data) => !emp_ids?.includes(data.emp_id)))
-    : employees
-  // Filter data based on search text
-  const filtereddata =
-    searchText === ''
-      ? newData
-      : newData.filter(
-          (item) => item.name && item.name.toLowerCase().startsWith(searchText.toLowerCase())
-        )
-
+  console.log(filtereddata)
   const highlightText = (text, searchText) => {
     if (!searchText) return text
     const index = text.toLowerCase().indexOf(searchText.toLowerCase())
@@ -823,6 +831,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
   const handleCompleted = async (id, discussion_id) => {
     try {
       const response = await axios.put('/taskmanager/staus_update', { discussion_id })
+      setTotalMeeting(response.data.totalmeetings)
       await handleDelete(id)
       // Optionally trigger a refresh, toast, or UI update here
     } catch (error) {
@@ -1319,7 +1328,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
                                 ? 'Meeting will resume'
                                 : 'Meeting will resume after'}
                             </span>
-                            <span style={{ fontWeight: 'bold' }}>{timer && countDown()}</span>
+                            <span style={{ fontWeight: 'bold' }}>{countDown()}</span>
                           </div>
                         </td>
                         <td
@@ -1747,7 +1756,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
                         )}
 
                         {/* Show info icon only if text is long */}
-                        {item.description.length > 30 && (
+                        {item.description.length > 25 && (
                           <Tooltip title={item.description}>
                             <InfoCircleOutlined
                               style={{
@@ -1798,6 +1807,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
                         Accept
                       </Button>
                     )}
+                    {/* Resolve */}
                     {(item.request_type === 'work' || item.request_type === 'report') && (
                       <Button
                         disabled={pauseAllMeetings}
@@ -1812,7 +1822,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
                         }}
                       ></Button>
                     )}
-
+                    {/* Revoke */}
                     {item.status === 'accepted' && (
                       <>
                         <Button
@@ -1827,7 +1837,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
                         </Button>
                       </>
                     )}
-
+                    {/* Start or Join */}
                     {item.status === 'accepted' &&
                     auth.role === 'admin' &&
                     (currentMeeting === '' ||
@@ -1911,6 +1921,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
                           </svg>
                         </div>
                       )}
+                    {/* Notify */}
                     {item.status === 'accepted' && (
                       <Button
                         style={{ position: 'relative' }}
@@ -2097,9 +2108,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
                         </>
                       )}
 
-                    {item.status !== 'inmeeting' &&
-                      item.status !== 'paused' &&
-                      item.status !== 'meeting_remainder' && (
+                    {((item.status !== 'inmeeting' && item.status !== 'paused' ) ||  (item.status == 'meeting_remainder')) && (
                         <Popconfirm
                           title="Are you sure you want to remove this meeting?"
                           onConfirm={() => handleDelete(item.id)}
@@ -2174,7 +2183,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
                           <td colSpan="6">
                             <div className="resume-container">
                               <span>Meeting will resume after</span>
-                              <span style={{ fontWeight: 'bold' }}>{timer && countDown()}</span>
+                              <span style={{ fontWeight: 'bold' }}>{countDown()}</span>
                             </div>
                           </td>
                           <td
@@ -2220,7 +2229,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
                     <td colSpan="6">
                       <div className="resume-container">
                         <span>Meeting will resume after</span>
-                        <span style={{ fontWeight: 'bold' }}>{timer && countDown()}</span>
+                        <span style={{ fontWeight: 'bold' }}>{countDown()}</span>
                       </div>
                     </td>
                     <td
@@ -2255,6 +2264,20 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
             )}
           </tbody>
         </table>
+        {displayedData.length === 0 && (
+          <div
+            style={{
+              width: '100%',
+              height: '30vh',
+              position: 'absolute',
+              marginTop: '4vh',
+              display: 'flex',
+              justifyContent: 'center'
+            }}
+          >
+            <img style={{ aspectRatio: '1/1' }} src={NoResult} />
+          </div>
+        )}
       </div>
       <>
         {/* Your table and other components */}
@@ -2638,6 +2661,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
           </div>
         </div>
       </Modal>
+      {/* Pause */}
       <Modal
         title=""
         open={showModal}
@@ -2761,6 +2785,7 @@ const Queue = ({ handleTimerStart, handleTimer, onPageChange }) => {
           </Button>
         </div>
       </Modal>
+      {/* Add */}
       <Modal
         title=""
         visible={showModal3}

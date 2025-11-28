@@ -13,75 +13,74 @@ function generateBirthdayCardHTML(data) {
   const palettes = {
     birthday_template_1: [
       {
-        title: "#FF4081", 
-        message: "#40C4FF", 
+        title: "#FF4081",
+        message: "#40C4FF",
         name: "#FFC107",
-        department: "#00E676", 
-        company: "#FF6E40", 
+        department: "#00E676",
+        company: "#FF6E40",
       },
 
       {
         title: "#FF7043",
-        message: "#FFD54F", 
-        name: "#8E24AA", 
-        department: "#0288D1", 
-        company: "#F06292", 
+        message: "#FFD54F",
+        name: "#8E24AA",
+        department: "#0288D1",
+        company: "#F06292",
       },
 
       {
-        title: "#76FF03", 
-        message: "#00B0FF", 
-        name: "#FF4081", 
-        department: "#D500F9", 
-        company: "#FFEA00", 
+        title: "#76FF03",
+        message: "#00B0FF",
+        name: "#FF4081",
+        department: "#D500F9",
+        company: "#FFEA00",
       },
 
       {
-        title: "#F48FB1", 
-        message: "#81D4FA", 
-        name: "#AED581", 
+        title: "#F48FB1",
+        message: "#81D4FA",
+        name: "#AED581",
         department: "#CE93D8",
-        company: "#FFF59D", 
+        company: "#FFF59D",
       },
 
-
       {
-        title: "#1976D2", 
-        message: "#F57C00", 
-        name: "#43A047", 
-        department: "#D32F2F", 
-        company: "#FBC02D", 
+        title: "#1976D2",
+        message: "#F57C00",
+        name: "#43A047",
+        department: "#D32F2F",
+        company: "#FBC02D",
       },
     ],
 
     birthday_template_2: [
       {
-        title: "#FFFFFF", 
-        message: "#E3F2FD", 
+        title: "#FFFFFF",
+        message: "#E3F2FD",
         name: "#FFFF8D",
-        department: "#B2FF59", 
-        company: "#FFD54F", 
+        department: "#B2FF59",
+        company: "#FFD54F",
       },
       {
         title: "#F5F5F5",
-        message: "#E1F5FE", 
-        name: "#FFF176", 
-        department: "#A5D6A7", 
-        company: "#FFECB3", 
+        message: "#E1F5FE",
+        name: "#FFF176",
+        department: "#A5D6A7",
+        company: "#FFECB3",
       },
       {
-        title: "#FAFAFA", 
-        message: "#BBDEFB", 
-        name: "#FFF59D", 
+        title: "#FAFAFA",
+        message: "#BBDEFB",
+        name: "#FFF59D",
         department: "#C8E6C9",
-        company: "#FFE082", 
+        company: "#FFE082",
       },
       {
-        title: "#FFFFFF", 
-        message: "#E0F7FA", 
-        name: "#FFF9C4", 
-        department: "#DCEDC8", 
-        company: "#FFE57F", 
+        title: "#FFFFFF",
+        message: "#E0F7FA",
+        name: "#FFF9C4",
+        department: "#DCEDC8",
+        company: "#FFE57F",
       },
       {
         title: "#F0F4C3",
@@ -297,86 +296,236 @@ function generateBirthdayCardHTML(data) {
 function generateAnniversaryCardHTML(data) {
   const palettes = {
     anniversary_template_1: [
-      { title: "#FFD740", message: "#FFF59D", name: "#FFFFFF", department: "#BDBDBD" },
-      { title: "#FFC107", message: "#FFEB3B", name: "#FAFAFA", department: "#A0A0A0" },
-      { title: "#FDD835", message: "#FFF176", name: "#E0E0E0", department: "#9E9E9E" },
-      { title: "#FFCA28", message: "#FFECB3", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#E6B800", message: "#FFD740", name: "#F5F5F5", department: "#D0D0D0" }
+      {
+        title: "#FFD740",
+        message: "#FFF59D",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
+      {
+        title: "#FFC107",
+        message: "#FFEB3B",
+        name: "#FAFAFA",
+        department: "#A0A0A0",
+      },
+      {
+        title: "#FDD835",
+        message: "#FFF176",
+        name: "#E0E0E0",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FFCA28",
+        message: "#FFECB3",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#E6B800",
+        message: "#FFD740",
+        name: "#F5F5F5",
+        department: "#D0D0D0",
+      },
     ],
 
     anniversary_template_2: [
-       { title: "#FFD740", message: "#FFF59D", name: "#FFFFFF", department: "#BDBDBD" },
-      { title: "#FFC107", message: "#FFEB3B", name: "#FAFAFA", department: "#A0A0A0" },
-      { title: "#FDD835", message: "#FFF176", name: "#E0E0E0", department: "#9E9E9E" },
-      { title: "#FFCA28", message: "#FFECB3", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#E6B800", message: "#FFD740", name: "#F5F5F5", department: "#D0D0D0" }
+      {
+        title: "#FFD740",
+        message: "#FFF59D",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
+      {
+        title: "#FFC107",
+        message: "#FFEB3B",
+        name: "#FAFAFA",
+        department: "#A0A0A0",
+      },
+      {
+        title: "#FDD835",
+        message: "#FFF176",
+        name: "#E0E0E0",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FFCA28",
+        message: "#FFECB3",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#E6B800",
+        message: "#FFD740",
+        name: "#F5F5F5",
+        department: "#D0D0D0",
+      },
     ],
 
     anniversary_template_3: [
-       { title: "#FFD740", message: "#FFF59D", name: "#FFFFFF", department: "#BDBDBD" },
-      { title: "#FFC107", message: "#FFEB3B", name: "#FAFAFA", department: "#A0A0A0" },
-      { title: "#FDD835", message: "#FFF176", name: "#E0E0E0", department: "#9E9E9E" },
-      { title: "#FFCA28", message: "#FFECB3", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#E6B800", message: "#FFD740", name: "#F5F5F5", department: "#D0D0D0" }
+      {
+        title: "#FFD740",
+        message: "#FFF59D",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
+      {
+        title: "#FFC107",
+        message: "#FFEB3B",
+        name: "#FAFAFA",
+        department: "#A0A0A0",
+      },
+      {
+        title: "#FDD835",
+        message: "#FFF176",
+        name: "#E0E0E0",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FFCA28",
+        message: "#FFECB3",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#E6B800",
+        message: "#FFD740",
+        name: "#F5F5F5",
+        department: "#D0D0D0",
+      },
     ],
 
     anniversary_template_4: [
-       { title: "#FFD740", message: "#FFF59D", name: "#FFFFFF", department: "#BDBDBD" },
-      { title: "#FFC107", message: "#FFEB3B", name: "#FAFAFA", department: "#A0A0A0" },
-      { title: "#FDD835", message: "#FFF176", name: "#E0E0E0", department: "#9E9E9E" },
-      { title: "#FFCA28", message: "#FFECB3", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#E6B800", message: "#FFD740", name: "#F5F5F5", department: "#D0D0D0" }
+      {
+        title: "#FFD740",
+        message: "#FFF59D",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
+      {
+        title: "#FFC107",
+        message: "#FFEB3B",
+        name: "#FAFAFA",
+        department: "#A0A0A0",
+      },
+      {
+        title: "#FDD835",
+        message: "#FFF176",
+        name: "#E0E0E0",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FFCA28",
+        message: "#FFECB3",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#E6B800",
+        message: "#FFD740",
+        name: "#F5F5F5",
+        department: "#D0D0D0",
+      },
     ],
     anniversary_template_5: [
-       { title: "#FFD740", message: "#FFF59D", name: "#FFFFFF", department: "#BDBDBD" },
-      { title: "#FFC107", message: "#FFEB3B", name: "#FAFAFA", department: "#A0A0A0" },
-      { title: "#FDD835", message: "#FFF176", name: "#E0E0E0", department: "#9E9E9E" },
-      { title: "#FFCA28", message: "#FFECB3", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#E6B800", message: "#FFD740", name: "#F5F5F5", department: "#D0D0D0" }
+      {
+        title: "#FFD740",
+        message: "#FFF59D",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
+      {
+        title: "#FFC107",
+        message: "#FFEB3B",
+        name: "#FAFAFA",
+        department: "#A0A0A0",
+      },
+      {
+        title: "#FDD835",
+        message: "#FFF176",
+        name: "#E0E0E0",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FFCA28",
+        message: "#FFECB3",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#E6B800",
+        message: "#FFD740",
+        name: "#F5F5F5",
+        department: "#D0D0D0",
+      },
     ],
     anniversary_template_6: [
-       {
-    title: "#FFD700",      
-    message: "#FFF8E1",    
-    name: "#FFFFFF",       
-    department: "#FFE082",
-    company: "#FFF59D"  
-  },
-  {
-    title: "#FFC107",
-    message: "#FFF9C4",
-    name: "#FAFAFA",
-    department: "#FFECB3",
-    company: "#FFEB3B"
-  },
-  {
-    title: "#FFEB3B",
-    message: "#FFFDE7",
-    name: "#FFFFFF",
-    department: "#FFE082",
-    company: "#FFF176"
-  },
-  {
-    title: "#FFD54F",
-    message: "#FFFDE7",
-    name: "#FFFFFF",
-    department: "#FFECB3",
-    company: "#FFE57F"
-  },
-  {
-    title: "#FBC02D",
-    message: "#FFF9C4",
-    name: "#FFFFFF",
-    department: "#FFE082",
-    company: "#FFF59D"
-  }
+      {
+        title: "#FFD700",
+        message: "#FFF8E1",
+        name: "#FFFFFF",
+        department: "#FFE082",
+        company: "#FFF59D",
+      },
+      {
+        title: "#FFC107",
+        message: "#FFF9C4",
+        name: "#FAFAFA",
+        department: "#FFECB3",
+        company: "#FFEB3B",
+      },
+      {
+        title: "#FFEB3B",
+        message: "#FFFDE7",
+        name: "#FFFFFF",
+        department: "#FFE082",
+        company: "#FFF176",
+      },
+      {
+        title: "#FFD54F",
+        message: "#FFFDE7",
+        name: "#FFFFFF",
+        department: "#FFECB3",
+        company: "#FFE57F",
+      },
+      {
+        title: "#FBC02D",
+        message: "#FFF9C4",
+        name: "#FFFFFF",
+        department: "#FFE082",
+        company: "#FFF59D",
+      },
     ],
     anniversary_template_7: [
-       { title: "#FFD740", message: "#FFF59D", name: "#FFFFFF", department: "#BDBDBD" },
-      { title: "#FFC107", message: "#FFEB3B", name: "#FAFAFA", department: "#A0A0A0" },
-      { title: "#FDD835", message: "#FFF176", name: "#E0E0E0", department: "#9E9E9E" },
-      { title: "#FFCA28", message: "#FFECB3", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#E6B800", message: "#FFD740", name: "#F5F5F5", department: "#D0D0D0" }
+      {
+        title: "#FFD740",
+        message: "#FFF59D",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
+      {
+        title: "#FFC107",
+        message: "#FFEB3B",
+        name: "#FAFAFA",
+        department: "#A0A0A0",
+      },
+      {
+        title: "#FDD835",
+        message: "#FFF176",
+        name: "#E0E0E0",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FFCA28",
+        message: "#FFECB3",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#E6B800",
+        message: "#FFD740",
+        name: "#F5F5F5",
+        department: "#D0D0D0",
+      },
     ],
   };
 
@@ -471,101 +620,427 @@ function generateAnniversaryCardHTML(data) {
 function generateFestivalCardHTML(data) {
   const palettes = {
     deepavali_template_1: [
-       { title: "#FFB300", message: "#FF6F61", name: "#FFF8E1", department: "#B0BEC5" },
-      { title: "#FFD700", message: "#FFAB91", name: "#FAFAFA", department: "#9E9E9E" },
-      { title: "#FF6D00", message: "#FFE082", name: "#F3E5F5", department: "#757575" },
-      { title: "#FBC02D", message: "#FF7043", name: "#FFFFFF", department: "#90A4AE" },
-      { title: "#FFA000", message: "#FFF59D", name: "#F5F5F5", department: "#C0C0C0" }
+      {
+        title: "#FFB300",
+        message: "#FF6F61",
+        name: "#FFF8E1",
+        department: "#B0BEC5",
+      },
+      {
+        title: "#FFD700",
+        message: "#FFAB91",
+        name: "#FAFAFA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FF6D00",
+        message: "#FFE082",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#FBC02D",
+        message: "#FF7043",
+        name: "#FFFFFF",
+        department: "#90A4AE",
+      },
+      {
+        title: "#FFA000",
+        message: "#FFF59D",
+        name: "#F5F5F5",
+        department: "#C0C0C0",
+      },
     ],
     deepavali_template_2: [
-       { title: "#FFB300", message: "#FF6F61", name: "#FFF8E1", department: "#B0BEC5" },
-      { title: "#FFD700", message: "#FFAB91", name: "#FAFAFA", department: "#9E9E9E" },
-      { title: "#FF6D00", message: "#FFE082", name: "#F3E5F5", department: "#757575" },
-      { title: "#FBC02D", message: "#FF7043", name: "#FFFFFF", department: "#90A4AE" },
-      { title: "#FFA000", message: "#FFF59D", name: "#F5F5F5", department: "#C0C0C0" }
+      {
+        title: "#FFB300",
+        message: "#FF6F61",
+        name: "#FFF8E1",
+        department: "#B0BEC5",
+      },
+      {
+        title: "#FFD700",
+        message: "#FFAB91",
+        name: "#FAFAFA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FF6D00",
+        message: "#FFE082",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#FBC02D",
+        message: "#FF7043",
+        name: "#FFFFFF",
+        department: "#90A4AE",
+      },
+      {
+        title: "#FFA000",
+        message: "#FFF59D",
+        name: "#F5F5F5",
+        department: "#C0C0C0",
+      },
     ],
     deepavali_template_3: [
-      { title: "#FFB300", message: "#FF6F61", name: "#FFF8E1", department: "#B0BEC5" },
-      { title: "#FFD700", message: "#FFAB91", name: "#FAFAFA", department: "#9E9E9E" },
-      { title: "#FF6D00", message: "#FFE082", name: "#F3E5F5", department: "#757575" },
-      { title: "#FBC02D", message: "#FF7043", name: "#FFFFFF", department: "#90A4AE" },
-      { title: "#FFA000", message: "#FFF59D", name: "#F5F5F5", department: "#C0C0C0" }
+      {
+        title: "#FFB300",
+        message: "#FF6F61",
+        name: "#FFF8E1",
+        department: "#B0BEC5",
+      },
+      {
+        title: "#FFD700",
+        message: "#FFAB91",
+        name: "#FAFAFA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FF6D00",
+        message: "#FFE082",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#FBC02D",
+        message: "#FF7043",
+        name: "#FFFFFF",
+        department: "#90A4AE",
+      },
+      {
+        title: "#FFA000",
+        message: "#FFF59D",
+        name: "#F5F5F5",
+        department: "#C0C0C0",
+      },
     ],
     deepavali_template_4: [
-      { title: "#FFB300", message: "#FF6F61", name: "#FFF8E1", department: "#B0BEC5" },
-      { title: "#FFD700", message: "#FFAB91", name: "#FAFAFA", department: "#9E9E9E" },
-      { title: "#FF6D00", message: "#FFE082", name: "#F3E5F5", department: "#757575" },
-      { title: "#FBC02D", message: "#FF7043", name: "#FFFFFF", department: "#90A4AE" },
-      { title: "#FFA000", message: "#FFF59D", name: "#F5F5F5", department: "#C0C0C0" }
+      {
+        title: "#FFB300",
+        message: "#FF6F61",
+        name: "#FFF8E1",
+        department: "#B0BEC5",
+      },
+      {
+        title: "#FFD700",
+        message: "#FFAB91",
+        name: "#FAFAFA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FF6D00",
+        message: "#FFE082",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#FBC02D",
+        message: "#FF7043",
+        name: "#FFFFFF",
+        department: "#90A4AE",
+      },
+      {
+        title: "#FFA000",
+        message: "#FFF59D",
+        name: "#F5F5F5",
+        department: "#C0C0C0",
+      },
     ],
     pongal_template_1: [
-      { title: "#FFB300", message: "#FF6F61", name: "#FFF8E1", department: "#B0BEC5" },
-  { title: "#FFD700", message: "#FFAB91", name: "#FAFAFA", department: "#9E9E9E" },
-  { title: "#FF6D00", message: "#FFE082", name: "#F3E5F5", department: "#757575" },
-  { title: "#FBC02D", message: "#FF7043", name: "#FFFFFF", department: "#90A4AE" },
-  { title: "#FFA000", message: "#FFF59D", name: "#F5F5F5", department: "#C0C0C0" },
+      {
+        title: "#FFB300",
+        message: "#FF6F61",
+        name: "#FFF8E1",
+        department: "#B0BEC5",
+      },
+      {
+        title: "#FFD700",
+        message: "#FFAB91",
+        name: "#FAFAFA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FF6D00",
+        message: "#FFE082",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#FBC02D",
+        message: "#FF7043",
+        name: "#FFFFFF",
+        department: "#90A4AE",
+      },
+      {
+        title: "#FFA000",
+        message: "#FFF59D",
+        name: "#F5F5F5",
+        department: "#C0C0C0",
+      },
     ],
     pongal_template_2: [
-      { title: "#FFB300", message: "#FF6F61", name: "#FFF8E1", department: "#B0BEC5" },
-  { title: "#FFD700", message: "#FFAB91", name: "#FAFAFA", department: "#9E9E9E" },
-  { title: "#FF6D00", message: "#FFE082", name: "#F3E5F5", department: "#757575" },
-  { title: "#FBC02D", message: "#FF7043", name: "#FFFFFF", department: "#90A4AE" },
-  { title: "#FFA000", message: "#FFF59D", name: "#F5F5F5", department: "#C0C0C0" },
+      {
+        title: "#FFB300",
+        message: "#FF6F61",
+        name: "#FFF8E1",
+        department: "#B0BEC5",
+      },
+      {
+        title: "#FFD700",
+        message: "#FFAB91",
+        name: "#FAFAFA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FF6D00",
+        message: "#FFE082",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#FBC02D",
+        message: "#FF7043",
+        name: "#FFFFFF",
+        department: "#90A4AE",
+      },
+      {
+        title: "#FFA000",
+        message: "#FFF59D",
+        name: "#F5F5F5",
+        department: "#C0C0C0",
+      },
     ],
     pongal_template_3: [
-      { title: "#FFB300", message: "#FF6F61", name: "#FFF8E1", department: "#B0BEC5" },
-  { title: "#FFD700", message: "#FFAB91", name: "#FAFAFA", department: "#9E9E9E" },
-  { title: "#FF6D00", message: "#FFE082", name: "#F3E5F5", department: "#757575" },
-  { title: "#FBC02D", message: "#FF7043", name: "#FFFFFF", department: "#90A4AE" },
-  { title: "#FFA000", message: "#FFF59D", name: "#F5F5F5", department: "#C0C0C0" },
+      {
+        title: "#FFB300",
+        message: "#FF6F61",
+        name: "#FFF8E1",
+        department: "#B0BEC5",
+      },
+      {
+        title: "#FFD700",
+        message: "#FFAB91",
+        name: "#FAFAFA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#FF6D00",
+        message: "#FFE082",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#FBC02D",
+        message: "#FF7043",
+        name: "#FFFFFF",
+        department: "#90A4AE",
+      },
+      {
+        title: "#FFA000",
+        message: "#FFF59D",
+        name: "#F5F5F5",
+        department: "#C0C0C0",
+      },
     ],
     eid_template_1: [
-     { title: "#1B5E20", message: "#FFEB3B", name: "#E0F7FA", department: "#9E9E9E" },
-      { title: "#388E3C", message: "#FFE082", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#43A047", message: "#FFF59D", name: "#F3E5F5", department: "#757575" },
-      { title: "#2E7D32", message: "#FFD740", name: "#FFFFFF", department: "#BDBDBD" },
-      { title: "#66BB6A", message: "#FFECB3", name: "#F5F5F5", department: "#A0A0A0" }
+      {
+        title: "#1B5E20",
+        message: "#FFEB3B",
+        name: "#E0F7FA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#388E3C",
+        message: "#FFE082",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#43A047",
+        message: "#FFF59D",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#2E7D32",
+        message: "#FFD740",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
+      {
+        title: "#66BB6A",
+        message: "#FFECB3",
+        name: "#F5F5F5",
+        department: "#A0A0A0",
+      },
     ],
     eid_template_2: [
-     { title: "#1B5E20", message: "#FFEB3B", name: "#E0F7FA", department: "#9E9E9E" },
-      { title: "#388E3C", message: "#FFE082", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#43A047", message: "#FFF59D", name: "#F3E5F5", department: "#757575" },
-      { title: "#2E7D32", message: "#FFD740", name: "#FFFFFF", department: "#BDBDBD" },
-      { title: "#66BB6A", message: "#FFECB3", name: "#F5F5F5", department: "#A0A0A0" }
+      {
+        title: "#1B5E20",
+        message: "#FFEB3B",
+        name: "#E0F7FA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#388E3C",
+        message: "#FFE082",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#43A047",
+        message: "#FFF59D",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#2E7D32",
+        message: "#FFD740",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
+      {
+        title: "#66BB6A",
+        message: "#FFECB3",
+        name: "#F5F5F5",
+        department: "#A0A0A0",
+      },
     ],
     eid_template_3: [
-     { title: "#1B5E20", message: "#FFEB3B", name: "#E0F7FA", department: "#9E9E9E" },
-      { title: "#388E3C", message: "#FFE082", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#43A047", message: "#FFF59D", name: "#F3E5F5", department: "#757575" },
-      { title: "#2E7D32", message: "#FFD740", name: "#FFFFFF", department: "#BDBDBD" },
-      { title: "#66BB6A", message: "#FFECB3", name: "#F5F5F5", department: "#A0A0A0" }
+      {
+        title: "#1B5E20",
+        message: "#FFEB3B",
+        name: "#E0F7FA",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#388E3C",
+        message: "#FFE082",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#43A047",
+        message: "#FFF59D",
+        name: "#F3E5F5",
+        department: "#757575",
+      },
+      {
+        title: "#2E7D32",
+        message: "#FFD740",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
+      {
+        title: "#66BB6A",
+        message: "#FFECB3",
+        name: "#F5F5F5",
+        department: "#A0A0A0",
+      },
     ],
     christmas_template_1: [
-     { title: "#D32F2F", message: "#81C784", name: "#FFFFFF", department: "#757575" },
-      { title: "#388E3C", message: "#FFCDD2", name: "#FAFAFA", department: "#A0A0A0" },
-      { title: "#FBC02D", message: "#BBDEFB", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#C2185B", message: "#FFF9C4", name: "#FFFFFF", department: "#9E9E9E" },
-      { title: "#1976D2", message: "#FFE0B2", name: "#FFFFFF", department: "#BDBDBD" }
+      {
+        title: "#D32F2F",
+        message: "#81C784",
+        name: "#FFFFFF",
+        department: "#757575",
+      },
+      {
+        title: "#388E3C",
+        message: "#FFCDD2",
+        name: "#FAFAFA",
+        department: "#A0A0A0",
+      },
+      {
+        title: "#FBC02D",
+        message: "#BBDEFB",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#C2185B",
+        message: "#FFF9C4",
+        name: "#FFFFFF",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#1976D2",
+        message: "#FFE0B2",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
     ],
     christmas_template_2: [
-     { title: "#D32F2F", message: "#81C784", name: "#FFFFFF", department: "#757575" },
-      { title: "#388E3C", message: "#FFCDD2", name: "#FAFAFA", department: "#A0A0A0" },
-      { title: "#FBC02D", message: "#BBDEFB", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#C2185B", message: "#FFF9C4", name: "#FFFFFF", department: "#9E9E9E" },
-      { title: "#1976D2", message: "#FFE0B2", name: "#FFFFFF", department: "#BDBDBD" }
+      {
+        title: "#D32F2F",
+        message: "#81C784",
+        name: "#FFFFFF",
+        department: "#757575",
+      },
+      {
+        title: "#388E3C",
+        message: "#FFCDD2",
+        name: "#FAFAFA",
+        department: "#A0A0A0",
+      },
+      {
+        title: "#FBC02D",
+        message: "#BBDEFB",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#C2185B",
+        message: "#FFF9C4",
+        name: "#FFFFFF",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#1976D2",
+        message: "#FFE0B2",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
     ],
     christmas_template_3: [
-    { title: "#D32F2F", message: "#81C784", name: "#FFFFFF", department: "#757575" },
-      { title: "#388E3C", message: "#FFCDD2", name: "#FAFAFA", department: "#A0A0A0" },
-      { title: "#FBC02D", message: "#BBDEFB", name: "#FFFFFF", department: "#C0C0C0" },
-      { title: "#C2185B", message: "#FFF9C4", name: "#FFFFFF", department: "#9E9E9E" },
-      { title: "#1976D2", message: "#FFE0B2", name: "#FFFFFF", department: "#BDBDBD" }
+      {
+        title: "#D32F2F",
+        message: "#81C784",
+        name: "#FFFFFF",
+        department: "#757575",
+      },
+      {
+        title: "#388E3C",
+        message: "#FFCDD2",
+        name: "#FAFAFA",
+        department: "#A0A0A0",
+      },
+      {
+        title: "#FBC02D",
+        message: "#BBDEFB",
+        name: "#FFFFFF",
+        department: "#C0C0C0",
+      },
+      {
+        title: "#C2185B",
+        message: "#FFF9C4",
+        name: "#FFFFFF",
+        department: "#9E9E9E",
+      },
+      {
+        title: "#1976D2",
+        message: "#FFE0B2",
+        name: "#FFFFFF",
+        department: "#BDBDBD",
+      },
     ],
   };
 
   const bgName = data.bg ? data.bg.split("/").pop().split(".")[0] : "";
   const themePalettes = palettes[bgName] || Object.values(palettes)[0];
-  const palette = themePalettes[Math.floor(Math.random() * themePalettes.length)];
+  const palette =
+    themePalettes[Math.floor(Math.random() * themePalettes.length)];
 
   return `
   <!DOCTYPE html>
@@ -582,7 +1057,7 @@ function generateFestivalCardHTML(data) {
         display: flex;
         justify-content: center;
         align-items: center;
-        background: url("${data.bg || ''}") center center no-repeat;
+        background: url("${data.bg || ""}") center center no-repeat;
         background-size: cover;
         color: white;
       }
@@ -633,7 +1108,7 @@ function generateFestivalCardHTML(data) {
       ${data.logo ? `<img src="${data.logo}" class="logo">` : ""}
     </div>
     <div>
-      <h1>${data.festivalName === 'Christmas' ? 'Merry' : 'Happy'} ${data.festivalName || data.event || "Festival"}</h1>
+      <h1>${data.festivalName === "Christmas" ? "Merry" : "Happy"} ${data.festivalName || data.event || "Festival"}</h1>
       ${data.message ? `<p>${data.message}</p>` : ""}
       ${data.companyName ? `<p class="companyName">From ${data.companyName}</p>` : ""}
     </div>
@@ -641,7 +1116,6 @@ function generateFestivalCardHTML(data) {
   </html>
   `;
 }
-
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -683,12 +1157,12 @@ const posterTemplate = (data) => {
       break;
 
     case "anniversary":
-      html = generateAnniversaryCardHTML(data)
+      html = generateAnniversaryCardHTML(data);
       break;
 
     case "festival":
     case "event":
-      html = generateFestivalCardHTML(data)
+      html = generateFestivalCardHTML(data);
       break;
 
     default:
@@ -728,7 +1202,7 @@ async function generateImage(prompt) {
         "x-freepik-api-key": api_key,
         "Content-Type": "application/json",
       },
-    }
+    },
   );
   console.log(data);
   const taskId = data?.data?.task_id;

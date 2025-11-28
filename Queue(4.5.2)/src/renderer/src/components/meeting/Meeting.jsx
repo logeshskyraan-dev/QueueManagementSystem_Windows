@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react'
 import { ThemeContext } from '../../App'
+import { useTotalMeeting } from '../../context/MeetingContext'
 import { Link } from 'react-router-dom'
 import axiosInstance from '../../config/Axiosconfig'
 import {
@@ -41,6 +42,7 @@ dayjs.extend(utc)
 
 const Meeting = () => {
   const { theme } = useContext(ThemeContext)
+  const { totalMeeting } = useTotalMeeting()
   const [calendarView, setCalendarView] = useState('week')
   const [loading, setLoading] = useState(false)
   const [projects, setProjects] = useState([])
@@ -405,7 +407,7 @@ const Meeting = () => {
     }
 
     init()
-  }, [])
+  }, [totalMeeting])
 
   const checkAvailability = (projectId, date) => {
     try {

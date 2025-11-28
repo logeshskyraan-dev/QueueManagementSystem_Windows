@@ -27,7 +27,7 @@ let isLocked = false // Track screen lock state
 let isQuitting = false // Guard to avoid duplicate cleanup
 wifi.init({ iface: null })
 let ssid = null
-const OFFICE_SSIDS = ['Sky_5G', 'Skyraan_unifi', 'Skyraan 2nd _floor']
+const OFFICE_SSIDS = ['Sky_5G', 'Skyraan_unifi', 'Skyraan 2nd _floor', 'IT support']
 const preloadPath = path.join(__dirname, '../preload/index.js')
 console.log('Resolved preload path:', preloadPath)
 console.log('preload exists?', fs.existsSync(preloadPath))
@@ -81,7 +81,7 @@ function createBadgeIcon(count) {
 }
 
 function updateNotificationBadge(count) {
-  console.log(count, 'NTCount')
+  // console.log(count, 'NTCount')
   if (!mainWindow || mainWindow.isDestroyed()) return
 
   const isMinimized = mainWindow.isMinimized()
@@ -444,7 +444,7 @@ if (!gotTheLock) {
     }
   })
   app.whenReady().then(() => {
-    electronApp.setAppUserModelId('queue_management_dev')
+    electronApp.setAppUserModelId('Skyraan-Beta')
 
     app.on('browser-window-created', (_, window) => {
       optimizer.watchWindowShortcuts(window)
@@ -536,7 +536,98 @@ if (!gotTheLock) {
   })
 }
 
-// Handle normal non-macOS window-all-closed: run cleanup then quit
+// app.whenReady().then(() => {
+//   electronApp.setAppUserModelId('queue_management_dev')
+
+//   app.on('browser-window-created', (_, window) => {
+//     optimizer.watchWindowShortcuts(window)
+//   })
+
+//   ipcMain.handle('get-app-version', () => app.getVersion())
+//   ipcMain.handle('get-ip-address', () => getLocalIPv4())
+//   ipcMain.handle('check-in-office', () => checkInOffice())
+//   ipcMain.on('notification-count', (_e, count) => {
+//     updateNotificationBadge(parseInt(count, 10) || 0)
+//   })
+//   // IPC test
+//   ipcMain.on('ping', () => console.log('pong'))
+
+//   // Power monitor events ---------------------------------------------------
+//   powerMonitor.on('lock-screen', () => {
+//     console.log('powerMonitor: lock-screen fired')
+//     isLocked = true
+//     // mark inactive (fire-and-forget)
+//     endConnection()
+
+//     // notify renderer that screen locked
+//     if (mainWindow) {
+//       const ip = getLocalIPv4()
+//       mainWindow.webContents.send('screen-lock', { empId: emp_id, ip })
+//     }
+//   })
+
+//   powerMonitor.on('suspend', () => {
+//     console.log('powerMonitor: suspend fired')
+//     isLocked = true
+//     endConnection()
+
+//     if (mainWindow) {
+//       const ip = getLocalIPv4()
+//       mainWindow.webContents.send('screen-lock', { empId: emp_id, ip })
+//     }
+//   })
+
+//   powerMonitor.on('unlock-screen', async () => {
+//     console.log('powerMonitor: unlock-screen fired')
+//     // ensure server receives active ping from main and notify renderer
+//     try {
+//       const location = checkInOffice() ? 1 : 0
+//       await notifyActiveFromMain(location)
+//     } catch (err) {
+//       console.error('notifyActiveFromMain threw:', err)
+//     }
+//     notifyWake(location)
+//     isLocked = false
+//   })
+
+//   powerMonitor.on('resume', async () => {
+//     console.log('powerMonitor: resume fired')
+//     try {
+//       const location = checkInOffice() ? 1 : 0
+//       await notifyActiveFromMain(location)
+//     } catch (err) {
+//       console.error('notifyActiveFromMain threw on resume:', err)
+//     }
+//     notifyWake(location)
+//     isLocked = false
+//   })
+//   // ------------------------------------------------------------------------
+
+//   // receive emp_id from renderer so main can use it for server pings
+//   ipcMain.on('emp_id', (_event, id) => {
+//     if (emp_id === id) return
+//     emp_id = id
+//     console.log('main: emp_id received from renderer:', emp_id)
+
+//     // immediately mark active once emp_id is known
+//     const ip = getLocalIPv4()
+//     const location = checkInOffice() ? 1 : 0
+//     const activeUrl = `https://queue.skyraantech.com/dev/logactive-users/${emp_id}?ip=${encodeURIComponent(ip)}&location=${location}`
+
+//     axios
+//       .get(activeUrl)
+//       .then(() => console.log('User marked as active (IP:', ip, ')'))
+//       .catch((err) => console.error('Error marking active:', err.message))
+//   })
+
+//   createWindow()
+//   setupAutoUpdater()
+
+//   app.on('activate', function () {
+//     if (BrowserWindow.getAllWindows().length === 0) createWindow()
+//   })
+// })
+
 app.on('window-all-closed', async () => {
   if (process.platform !== 'darwin') {
     if (isQuitting) {

@@ -19,6 +19,7 @@ import GsapButton from './GsapButton'
 
 import { useAuth } from '../context/AuthContext'
 import { useTask } from '../context/TaskContext'
+import { useMeeting } from '../context/MeetingContext'
 import { useTeamQueueList } from '../context/TeamQueueContext'
 
 import { useNotification } from '../context/NotificationContext'
@@ -55,13 +56,14 @@ const UserPage = ({ onTrigger, onPageChange }) => {
   const { theme } = useContext(ThemeContext)
   const { auth } = useAuth()
   const { setTasks } = useTask()
+  const { setMeeting } = useMeeting()
   const { setTickets } = useTicket()
   const { setTeamQueueList } = useTeamQueueList()
 
   const { updateNotificationCount } = useNotification()
-  const { setAllNotifications,markTypeAsRead } = useNotifications()
+  const { setAllNotifications, markTypeAsRead } = useNotifications()
   const [description, setDescription] = useState('')
-  const [notificationId,setNotificationId] = useState()
+  const [notificationId, setNotificationId] = useState()
 
   const [message, setMessage] = useState('%connected%')
   const [person, setperson] = useState('tl')
@@ -364,6 +366,7 @@ const UserPage = ({ onTrigger, onPageChange }) => {
           audio.play().catch((err) => console.error('Audio playback failed:', err))
         }
         setAllNotifications(queue?.notifications)
+        setMeeting(queue?.meeting)
         notification.onclick = (event, arg) => {
           onPageChange('User Calender')
           window.electron_api.showMainWindow()
@@ -606,6 +609,9 @@ const UserPage = ({ onTrigger, onPageChange }) => {
         setTickets(queue.ticketlist)
       }
       //---------------------------------------------//
+      if(queue?.meeting?.length > 0){
+        setMeeting(queue?.meeting)
+      }
       if (queue?.queueData?.length > 0) {
         const queueCopy = [...queue.queueData]
         setTeamQueueList(queue.queueData)
@@ -615,9 +621,9 @@ const UserPage = ({ onTrigger, onPageChange }) => {
         )
         const userIndividualMeetings = individualMeetings.filter(
           (item) =>
-            (item.flag === 'employee' || item.flag === 'tlpriority' || item.flag === 'priority') &&
+            (item.flag === 'employee' || item.flag === 'tlpriority' || item.flag === 'priority' || item.flag === 'client' || item.flag === 'interviewer') &&
             item.status !== 'ticket' &&
-            item.status !== 'task'
+            item.status !== 'task' 
         )
         const adminIndividualMeetings = individualMeetings.filter((item) => item.flag === 'admin')
 
@@ -678,22 +684,22 @@ const UserPage = ({ onTrigger, onPageChange }) => {
     }
   }, [auth?.emp_id, updateNotificationCount])
 
-   const closeModal = () => {
+  const closeModal = () => {
     console.log(notificationId)
-    markTypeAsRead(4,notificationId)
+    markTypeAsRead(4, notificationId)
     setShowModal(false)
   }
-   const closeModal5 = () => {
-    markTypeAsRead(4,notificationId)
+  const closeModal5 = () => {
+    markTypeAsRead(4, notificationId)
     setShowModal5(false)
     setresolvedDescription('')
   }
-   const closeModal4 = () => {
-    markTypeAsRead(4,notificationId)
+  const closeModal4 = () => {
+    markTypeAsRead(4, notificationId)
     setShowModal4(false)
   }
 
-   const closeModal2 = () => {
+  const closeModal2 = () => {
     setShowModal2(false)
     setInTime(null)
     setOutTime(null)
@@ -1043,7 +1049,7 @@ const UserPage = ({ onTrigger, onPageChange }) => {
                   
                   `}
                 style={{ minWidth: 'fit-content' }}
-                onClick={handleModal}
+                onClick={isDisabled && auth.is_team_lead === 1 ? undefined : handleModal}
               >
                 <span
                   className="text-white "
@@ -2096,7 +2102,7 @@ const UserPage = ({ onTrigger, onPageChange }) => {
                 </Link> */}
                 <GsapButton
                   text="Send Request"
-                  handleClick={!isDisabled ? handleModal : undefined}
+                  handleClick={isDisabled && auth.is_team_lead === 1 ? undefined : handleModal}
                 />
               </div>
             </div>
@@ -2578,6 +2584,7 @@ const UserPage = ({ onTrigger, onPageChange }) => {
                     <Radio
                       style={{ color: theme.current === 'dark' ? 'white' : 'black' }}
                       value="manager"
+                      disabled={isDisabled ? true : false}
                     >
                       Manager
                     </Radio>
