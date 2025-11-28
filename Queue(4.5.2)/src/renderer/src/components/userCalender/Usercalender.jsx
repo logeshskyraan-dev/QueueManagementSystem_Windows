@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo, useContext } from 'react'
 import { useAuth } from '../../context/AuthContext'
+import { useMeeting } from '../../context/MeetingContext'
 import axios from '../../config/Axiosconfig'
 import { Badge, Popover, Typography, message, Spin } from 'antd'
 import { ThemeContext } from '../../App'
@@ -10,12 +11,13 @@ const { Text, Paragraph } = Typography
 const UserCalendar = () => {
   const { theme } = useContext(ThemeContext)
   const { auth } = useAuth()
+  const { meeting } = useMeeting()
 
   const [employees, setEmployees] = useState([])
   const [tasks, setTasks] = useState([])
   const [currentDate, setCurrentDate] = useState(new Date())
   const [loading, setLoading] = useState(false)
-  const [meetings, setMeetings] = useState([])
+  const [meetings, setMeetings] = useState(meeting)
   const [projects, setProjects] = useState([])
 
   // 👇 Generates full month view grid including prev/next month days
@@ -175,7 +177,7 @@ const UserCalendar = () => {
 
   useEffect(() => {
     fetchData()
-  }, [])
+  }, [meeting])
   const fetchData = async () => {
     setLoading(true)
     try {

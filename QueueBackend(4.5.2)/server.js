@@ -12,7 +12,7 @@ import USERS from "./routes/users.js";
 import TASKMANAGER from "./routes/taskManager.js";
 import ATTENDENCE from "./routes/attendence.js";
 import ROADMAP from "./routes/roadMap.js";
-import GENERATE_IMAGE from "./routes/imagegenerateroute.js";
+
 import { v4 as uuidv4 } from "uuid";
 import axios from "axios";
 import addToQueue, {
@@ -29,7 +29,7 @@ app.use(
     origin: "*",
     methods: "GET,POST,PUT,DELETE",
     credentials: true,
-  })
+  }),
 );
 app.use(express.json());
 app.use(bodyParser.json({ limit: "50mb" }));
@@ -65,7 +65,7 @@ app.use("/users", USERS);
 app.use("/taskmanager", TASKMANAGER);
 app.use("/roadmap", ROADMAP);
 app.use("/attendence", ATTENDENCE);
-app.use("/poster", GENERATE_IMAGE);
+// app.use("/poster", GENERATE_IMAGE);
 // app.use("/db", DASHBOARD );
 
 // const db = mysql.createPool({
@@ -243,7 +243,7 @@ app.put(
       if (req.file) deleteFile(req.file.filename); // Delete the uploaded file in case of error
       res.status(500).json({ message: "Error occurred" });
     }
-  }
+  },
 );
 // ------------Login Dashbboard------//
 app.post("/loginform", (req, res) => {
@@ -278,7 +278,7 @@ app.post("/loginform", (req, res) => {
           } else {
             return res.json("Password not matching");
           }
-        }
+        },
       );
     } else {
       return res.json("No record found");
@@ -295,7 +295,7 @@ app.post("/login", async (req, res) => {
     if (data.length > 0) {
       const passwordMatch = await bcrypt.compare(
         req.body.password,
-        data[0].password
+        data[0].password,
       );
 
       if (passwordMatch) {
@@ -563,7 +563,7 @@ app.put(
       // Fetch the existing employee record to get the current image path
       const employeeResult = await executeQuery(
         "SELECT profile_pic FROM users WHERE id = ?",
-        [id]
+        [id],
       );
 
       if (!employeeResult || employeeResult.length === 0) {
@@ -606,17 +606,17 @@ app.put(
             process.cwd(),
             "public",
             "usersimage",
-            oldImage
+            oldImage,
           );
           fs.unlink(previousImagePath, (err) => {
             if (err) {
               console.error(
                 `Failed to delete previous image: ${previousImagePath}`,
-                err
+                err,
               );
             } else {
               console.log(
-                `Previous image deleted successfully: ${previousImagePath}`
+                `Previous image deleted successfully: ${previousImagePath}`,
               );
             }
           });
@@ -643,7 +643,7 @@ app.put(
         .status(500)
         .json({ message: "Error updating employee data", error: err.message });
     }
-  }
+  },
 );
 
 app.put("/employee/toggle/:id", async (req, res) => {
@@ -653,7 +653,7 @@ app.put("/employee/toggle/:id", async (req, res) => {
     // Fetch the current status of the employee
     const result = await executeQuery(
       "SELECT enabled FROM users WHERE id = ?",
-      [id]
+      [id],
     );
 
     if (result.length === 0) {
@@ -948,7 +948,7 @@ app.put(
               const filePath = path.join(
                 __dirname,
                 "./public/adminimg",
-                oldFileName
+                oldFileName,
               );
               fs.unlink(filePath, (err) => {
                 if (err) {
@@ -1029,7 +1029,7 @@ app.put(
       console.error("Error handling the request:", error);
       res.status(500).json({ message: "Error occurred" });
     }
-  }
+  },
 );
 
 // Delete admin
@@ -1093,8 +1093,8 @@ const PRIORITY = {
     ended: 2,
     inmeeting: 3,
     paused: 4,
-    // accepted: 9,
-    // requested: 11,
+    accepted: 9,
+    requested: 11,
     remaining: 12,
     postpone: 14,
   },
@@ -1103,7 +1103,7 @@ const PRIORITY = {
     client: 6,
     admin: 7,
     tlpriority: 10,
-    employee: 10,
+    employee: 11,
     interviewer: 8,
     none: 13,
   },
@@ -1161,7 +1161,13 @@ export const getData = async () => {
     notification: data.notification_count,
     employeeDetails: JSON.parse(data.employeeDetails),
   }));
-  return updatedData;
+    const sortedData = reorderQueue(updatedData);
+    // console.log();
+    const queuedData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
+    console.log([...meetingRemainderData,...queuedData, ...postponedData],"asdfvgb")
+  return [...meetingRemainderData,...queuedData, ...postponedData];
 };
 
 export const activeUsers = {};
@@ -1179,17 +1185,20 @@ export const updateAllUsers = async (data) => {
     });
     const sortedData = reorderQueue(updatedData);
     // console.log();
-    const queueData = sortedData.filter((data) => data.postpone === 0);
-    const postponedData = sortedData.filter((data) => data.postpone === 1);
+    const queueData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
+    // console.log(meetingRemainderData,'meetingRemainderData');
+    
     Object.keys(activeUsers).forEach((id) => {
       activeUsers[id].write(
         `data: ${JSON.stringify({
-          queueData: [...queueData, ...postponedData],
+          queueData: [...meetingRemainderData,...queueData, ...postponedData],
           text: timerData.text,
           starttime: timerData.starttime,
           timer: timerData.timer,
           started: timerData.started,
-        })}\n\n`
+        })}\n\n`,
       );
     });
   } catch (err) {
@@ -1201,7 +1210,7 @@ export const updateSpecificUsers = async (
   data,
   emp_ids = [],
   flag = 0,
-  apitype = ""
+  apitype = "",
 ) => {
   const timerData = await readJsonFile(process.env.TIMER_PATH);
   // console.log("1 flag", flag);
@@ -1217,9 +1226,9 @@ export const updateSpecificUsers = async (
     });
 
     const sortedData = reorderQueue(updatedData);
-    const queueData = sortedData.filter((data) => data.postpone === 0);
-    const postponedData = sortedData.filter((data) => data.postpone === 1);
-
+     const queueData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
     // 🔁 Only send to specific emp_ids if provided, otherwise fallback to all
     const targetEmpIds =
       emp_ids.length > 0 ? emp_ids : Object.keys(activeUsers);
@@ -1253,7 +1262,7 @@ ORDER BY n.id DESC
       ]);
 
       const notification = NotificationResult.filter(
-        (item) => item.notification_type === 4
+        (item) => item.notification_type === 4,
       );
       const notifications = {
         tasks: [],
@@ -1263,14 +1272,14 @@ ORDER BY n.id DESC
       if (activeUsers[id]) {
         activeUsers[id].write(
           `data: ${JSON.stringify({
-            queueData: [...queueData, ...postponedData],
+            queueData: [...meetingRemainderData,...queueData, ...postponedData],
             text: timerData.text,
             starttime: timerData.starttime,
             timer: timerData.timer,
             started: timerData.started,
             person: flag !== "employee" ? "admin" : "employee",
             notifications: notifications,
-          })}\n\n`
+          })}\n\n`,
         );
       }
     });
@@ -1293,18 +1302,19 @@ export const updateToAdmin = async (data, apitype) => {
     // console.log("apitype", apitype);
 
     const sortedData = reorderQueue(updatedData);
-    const queueData = sortedData.filter((data) => data.postpone === 0);
-    const postponedData = sortedData.filter((data) => data.postpone === 1);
+    const queueData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
     if (activeUsers["SKY001"]) {
       activeUsers["SKY001"].write(
         `data: ${JSON.stringify({
-          queueData: [...queueData, ...postponedData],
+          queueData: [...meetingRemainderData,...queueData, ...postponedData],
           text: timerData.text,
           starttime: timerData.starttime,
           timer: timerData.timer,
           started: timerData.started,
           message: apitype === "add" ? "new" : "",
-        })}\n\n`
+        })}\n\n`,
       );
     }
   } catch (err) {
@@ -1326,17 +1336,18 @@ export const updateToSpecificuser = async (data, emp_id, requestTo) => {
       };
     });
     const sortedData = reorderQueue(updatedData);
-    const queueData = sortedData.filter((data) => data.postpone === 0);
-    const postponedData = sortedData.filter((data) => data.postpone === 1);
+ const queueData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
     activeUsers[emp_id].write(
       `data: ${JSON.stringify({
-        queueData: [...queueData, ...postponedData],
+        queueData: [...meetingRemainderData,...queueData, ...postponedData],
         text: timerData.text,
         starttime: timerData.starttime,
         timer: timerData.timer,
         started: timerData.started,
         message: requestTo === "tl" ? "new" : "",
-      })}\n\n`
+      })}\n\n`,
     );
   } catch (err) {
     console.log(err);
@@ -1353,7 +1364,7 @@ app.get("/active-users/:emp_id", async (req, res) => {
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
   res.setHeader("Connection", "keep-alive");
-  res.flushHeaders(); 
+  res.flushHeaders();
 
   activeUsers[emp_id] = res;
   console.log("activeUser", emp_id);
@@ -1369,9 +1380,10 @@ app.get("/logactive-users/:emp_id", async (req, res) => {
   const { emp_id } = req.params;
   const { ip, version, location } = req.query;
   // console.log(" /logactive-users req.query and emp_id", emp_id, req.query);
-  console.log(location, "lo");
+  console.log(location, "lo", emp_id);
+  let lo = location ? location : 0;
   try {
-    activeUsers[emp_id] = { online: true, lastSeen: Date.now() };
+    activeUsers[emp_id] = res;
 
     // 1) Get last event
     const getEventSql = `
@@ -1397,7 +1409,7 @@ app.get("/logactive-users/:emp_id", async (req, res) => {
       await executeQuery(
         `INSERT INTO user_activity_log (emp_id, event_type, event_time, ip,location)
          VALUES (?, ?, ?, ?,?)`,
-        [emp_id, "login", istTime, ip, location?location : 0]
+        [emp_id, "login", istTime, ip, lo],
       );
     }
 
@@ -1500,7 +1512,7 @@ app.post("/meeting-request", async (req, res) => {
       4,
       "Meet me immediately",
     ]);
-    const insertId = result.insertId
+    const insertId = result.insertId;
 
     console.log("flag", insertId);
     emp_ids.forEach(async (id) => {
@@ -1531,7 +1543,7 @@ ORDER BY n.id DESC
       ]);
 
       const notification = NotificationResult.filter(
-        (item) => item.notification_type === 4
+        (item) => item.notification_type === 4,
       );
       const notifications = {
         tasks: [],
@@ -1545,8 +1557,8 @@ ORDER BY n.id DESC
             message: "Meet me immediately",
             person: flag !== "employee" ? "admin" : "tl",
             notifications: notifications,
-            notification_id : insertId
-          })}\n\n`
+            notification_id: insertId,
+          })}\n\n`,
         );
       }
     });
@@ -1657,7 +1669,7 @@ app.post("/start-meeting", async (req, res) => {
     emp_ids.forEach((empId) => {
       if (activeUsers[empId]) {
         activeUsers[empId].write(
-          `data: ${JSON.stringify({ message: "started" })}\n\n`
+          `data: ${JSON.stringify({ message: "started" })}\n\n`,
         );
       }
     });
@@ -1694,8 +1706,10 @@ app.post("/end-meeting", async (req, res) => {
 
     // 4. Reorder queue and split
     const sortedData = reorderQueue(updatedData);
-    const activeQueue = sortedData.filter((data) => data.postpone === 0);
-    const postponedData = sortedData.filter((data) => data.postpone === 1);
+    // console.log();
+    const queueData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
 
     // 5. Notify participants
     const [current] = fullData?.filter((data) => data.id === id);
@@ -1706,7 +1720,7 @@ app.post("/end-meeting", async (req, res) => {
 
     // 6. Return unified queue structure
     res.status(200).json({
-      queueData: [...activeQueue, ...postponedData],
+      queueData: [...meetingRemainderData,...queueData, ...postponedData],
       message: "success",
     });
   } catch (err) {
@@ -1742,15 +1756,17 @@ app.post("/revoke-request", async (req, res) => {
 
     // 4. Reorder and split
     const sortedData = reorderQueue(updatedData);
-    const activeQueue = sortedData.filter((data) => data.postpone === 0);
-    const postponedData = sortedData.filter((data) => data.postpone === 1);
+    // console.log();
+    const queueData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
 
     // 5. Notify admin and return queue
     const apiType = "revoke";
     updateToAdmin(fullData, apiType);
 
     res.status(200).json({
-      queueData: [...activeQueue, ...postponedData],
+      queueData: [...meetingRemainderData,...queueData, ...postponedData],
       message: "success",
     });
   } catch (err) {
@@ -1798,21 +1814,23 @@ app.put("/postpone-meeting", async (req, res) => {
 
     // 4. Reorder & separate queue/postponed
     const sortedData = reorderQueue(updatedData);
-    const Data = sortedData.filter((data) => data.postpone === 0);
-    const postponedData = sortedData.filter((data) => data.postpone === 1);
+    // console.log();
+    const queuedData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
 
     const [current] = queueData?.filter((data) => data.id === id);
     const queuedEmpId = current?.queuedEmpId;
     const emp_ids = current?.employeeDetails.map((val) => val.emp_id);
     const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
-    const result =await executeQuery(notificationInsertQuery, [
+    const result = await executeQuery(notificationInsertQuery, [
       queuedEmpId,
       JSON.stringify(emp_ids),
       4,
       "Your meeting has been postponed.",
       current?.o_id,
     ]);
-    const insertId = result.insertId
+    const insertId = result.insertId;
     emp_ids?.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -1841,7 +1859,7 @@ ORDER BY n.id DESC
       ]);
 
       const notification = NotificationResult.filter(
-        (item) => item.notification_type === 4
+        (item) => item.notification_type === 4,
       );
       const notifications = {
         tasks: [],
@@ -1855,8 +1873,8 @@ ORDER BY n.id DESC
             message: "postpone",
             queueData: queueData,
             notifications: notifications,
-            notification_id : insertId
-          })}\n\n`
+            notification_id: insertId,
+          })}\n\n`,
         );
       }
     });
@@ -1865,7 +1883,7 @@ ORDER BY n.id DESC
 
     res
       .status(200)
-      .json({ queueData: [...Data, ...postponedData], message: "success" });
+      .json({ queueData: [...meetingRemainderData,...queuedData, ...postponedData], message: "success" });
   } catch (err) {
     console.log(err);
     res.status(500).json({ message: "Internal Server Error" });
@@ -1893,9 +1911,11 @@ app.put("/returnpostpone-meeting", async (req, res) => {
     });
 
     // 4. Reorder & split queue/postponed
-    const sortedData = reorderQueue(updatedData);
-    const activeQueue = sortedData.filter((data) => data.postpone === 0);
-    const postponedData = sortedData.filter((data) => data.postpone === 1);
+const sortedData = reorderQueue(updatedData);
+    // console.log();
+    const queuedData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
 
     // 5. Notify all affected users
     const [current] = queueData?.filter((data) => data.id === id);
@@ -1909,7 +1929,7 @@ app.put("/returnpostpone-meeting", async (req, res) => {
       "Your meeting is back in the queue. Please be ready.",
       current?.o_id,
     ]);
-    const insertId = result.insertId
+    const insertId = result.insertId;
     emp_ids?.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -1938,7 +1958,7 @@ ORDER BY n.id DESC
       ]);
 
       const notification = NotificationResult.filter(
-        (item) => item.notification_type === 4
+        (item) => item.notification_type === 4,
       );
       const notifications = {
         tasks: [],
@@ -1952,8 +1972,8 @@ ORDER BY n.id DESC
             message: "returnpostpone",
             queueData: queueData,
             notifications: notifications,
-            notification_id : insertId
-          })}\n\n`
+            notification_id: insertId,
+          })}\n\n`,
         );
       }
     });
@@ -1964,7 +1984,7 @@ ORDER BY n.id DESC
 
     // ✅ 7. Respond with unified queue structure (queueData)
     res.status(200).json({
-      queueData: [...activeQueue, ...postponedData],
+      queueData: [...meetingRemainderData,...queuedData, ...postponedData],
       message: "success",
     });
   } catch (err) {
@@ -1982,7 +2002,7 @@ app.post("/join-meeting", async (req, res) => {
 
     if (
       newData.employeeDetails?.filter(
-        (data) => data.emp_id === current.employeeDetails[0]?.emp_id
+        (data) => data.emp_id === current.employeeDetails[0]?.emp_id,
       ).length === 0
     )
       newData.employeeDetails.push(...current.employeeDetails);
@@ -2032,7 +2052,7 @@ ORDER BY n.id DESC
       ]);
 
       const notification = NotificationResult.filter(
-        (item) => item.notification_type === 4
+        (item) => item.notification_type === 4,
       );
       const notifications = {
         tasks: [],
@@ -2046,7 +2066,7 @@ ORDER BY n.id DESC
             message: "You are added to the current meeting! Join now.",
             person: "admin",
             notifications: notifications,
-          })}\n\n`
+          })}\n\n`,
         );
       }
     });
@@ -2191,7 +2211,7 @@ app.post("/meeting-remainder", async (req, res) => {
       await addToQueue([emp_id], data);
       await executeQuery(
         `UPDATE discussions SET meeting_raised = 1 WHERE id = ?`,
-        [discussion.id]
+        [discussion.id],
       );
     }
 
@@ -2234,11 +2254,11 @@ app.post("/update-break", async (req, res) => {
                 timer: timer,
                 started: started,
                 updateall: updateall,
-              })}\n\n`
+              })}\n\n`,
             );
           });
         },
-        parseInt(timer) * 60 * 1000
+        parseInt(timer) * 60 * 1000,
       );
     } else {
       if (endTimer) clearTimeout(endTimer);
@@ -2253,7 +2273,7 @@ app.post("/update-break", async (req, res) => {
           timer: timer,
           started: started,
           updateall: updateall,
-        })}\n\n`
+        })}\n\n`,
       );
     });
 
@@ -2274,7 +2294,7 @@ app.post("/accept-request", async (req, res) => {
     // 1. Get current max token
     const queueData = await executeQuery(
       `SELECT * FROM meetings WHERE status = 'accepted' AND flag = 'employee'`,
-      []
+      [],
     );
 
     const token = queueData.reduce((token, current) => {
@@ -2297,8 +2317,10 @@ app.post("/accept-request", async (req, res) => {
 
     // 5. Reorder and split
     const sortedData = reorderQueue(updatedData);
-    const activeQueue = sortedData.filter((data) => data.postpone === 0);
-    const postponedData = sortedData.filter((data) => data.postpone === 1);
+    // console.log();
+    const queuedData = sortedData.filter((data) => data.postpone === 0 && data.status!== 'meeting_remainder');
+    const postponedData = sortedData.filter((data) => data.postpone === 1 && data.status!== 'meeting_remainder');
+    const meetingRemainderData = sortedData.filter((data) => data.status == 'meeting_remainder');
 
     // 6. Notify affected employees
     const [current] = fullData?.filter((data) => data.id === id);
@@ -2308,7 +2330,7 @@ app.post("/accept-request", async (req, res) => {
 
     // ✅ 7. Send formatted queue data
     res.status(200).json({
-      queueData: [...activeQueue, ...postponedData],
+      queueData: [...meetingRemainderData,...queuedData, ...postponedData],
       message: "success",
     });
   } catch (err) {
@@ -2359,7 +2381,7 @@ app.post("/notify-employee", async (req, res) => {
       "Meet me immediately",
       current?.o_id,
     ]);
-    const insertId = result.insertId
+    const insertId = result.insertId;
     emp_ids.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -2388,7 +2410,7 @@ ORDER BY n.id DESC
       ]);
 
       const notification = NotificationResult.filter(
-        (item) => item.notification_type === 4
+        (item) => item.notification_type === 4,
       );
       const notifications = {
         tasks: [],
@@ -2404,8 +2426,8 @@ ORDER BY n.id DESC
             person: person,
             notifications: notifications,
             queueData: queueData,
-            notification_id : insertId
-          })}\n\n`
+            notification_id: insertId,
+          })}\n\n`,
         );
       }
     });
@@ -2439,8 +2461,8 @@ app.post("/resolve-queue", async (req, res) => {
       "Your Query has been resolved",
       oldData?.o_id,
     ]);
-    const insertId = result.insertId
-    console.log('insertId from resolve',insertId)
+    const insertId = result.insertId;
+    console.log("insertId from resolve", insertId);
     emp_ids.forEach(async (id) => {
       const getNotificationQuery = `
         SELECT
@@ -2469,7 +2491,7 @@ ORDER BY n.id DESC
       ]);
 
       const notification = NotificationResult.filter(
-        (item) => item.notification_type === 4
+        (item) => item.notification_type === 4,
       );
       const notifications = {
         tasks: [],
@@ -2484,8 +2506,8 @@ ORDER BY n.id DESC
             message: "resolved",
             description: resolvedDescription,
             notifications: notifications,
-            notification_id : insertId
-          })}\n\n`
+            notification_id: insertId,
+          })}\n\n`,
         );
       }
     });
@@ -2538,7 +2560,7 @@ app.post("/add-employee", async (req, res) => {
       4,
       "You are added to the current meeting! Join now.",
     ]);
-    const insertId = result.insertId
+    const insertId = result.insertId;
     const getNotificationQuery = `
         SELECT
   n.*,
@@ -2566,7 +2588,7 @@ ORDER BY n.id DESC
     ]);
 
     const notification = NotificationResult.filter(
-      (item) => item.notification_type === 4
+      (item) => item.notification_type === 4,
     );
     const notifications = {
       tasks: [],
@@ -2584,8 +2606,8 @@ ORDER BY n.id DESC
             message: "You are added to the current meeting! Join now.",
             person: "admin",
             notifications: notifications,
-            notification_id : insertId
-          })}\n\n`
+            notification_id: insertId,
+          })}\n\n`,
         );
     }
     if (role === "tl") {
@@ -2595,8 +2617,8 @@ ORDER BY n.id DESC
             message: "You are added to current meeting! Join now",
             person: "tl",
             notifications: notifications,
-            notification_id : insertId
-          })}\n\n`
+            notification_id: insertId,
+          })}\n\n`,
         );
     }
     const [currentqueue] = queueData
@@ -2622,7 +2644,7 @@ app.post("/remove-employee", async (req, res) => {
     const [current] = oldData?.filter((data) => data.id === meeting_id);
     const members = current.employeeDetails;
     const updatedMembers = members.filter(
-      (employee) => employee.emp_id !== emp_id
+      (employee) => employee.emp_id !== emp_id,
     );
     const updateQuery =
       "UPDATE meetings SET employeeDetails = ? WHERE meeting_id = ?";
@@ -2685,7 +2707,7 @@ app.post("/buffer-time", async (req, res) => {
     // Check if the emp_id already exists
     const existing = await executeQuery(
       `SELECT 1 FROM buffer_time WHERE emp_id = ? LIMIT 1`,
-      [emp_id]
+      [emp_id],
     );
 
     if (existing.length > 0) {
@@ -2699,7 +2721,7 @@ app.post("/buffer-time", async (req, res) => {
       // Insert new record
       await executeQuery(
         `INSERT INTO buffer_time (emp_id, time) VALUES (?, ?)`,
-        [emp_id, time]
+        [emp_id, time],
       );
     }
 
@@ -2716,7 +2738,7 @@ app.get("/buffer-time/:emp_id", async (req, res) => {
   try {
     const result = await executeQuery(
       "SELECT time FROM buffer_time WHERE emp_id = ?",
-      [emp_id]
+      [emp_id],
     );
 
     if (result.length > 0) {

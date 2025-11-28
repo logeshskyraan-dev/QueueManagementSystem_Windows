@@ -8,6 +8,8 @@ import { activeUsers } from "../server.js";
 import { getData } from "../server.js";
 import { v4 as uuidv4 } from "uuid";
 import addToQueue from "../utilities/queueOperations.js";
+import getDiscussionUser from "../utilities/getDiscussionuser.js";
+import getDiscussions from "../utilities/getDiscussions.js";
 
 const router = express.Router();
 
@@ -1180,65 +1182,11 @@ router.post("/createmeeting", async (req, res) => {
       });
     }
 
-    const projectQuery = "select project_members,title from projects where id = ?";
+    const projectQuery =
+      "select project_members,title from projects where id = ?";
 
     const [project] = await executeQuery(projectQuery, [project_id]);
     const projectMembers = project.project_members.split(",");
-
-    const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
-    await executeQuery(notificationInsertQuery, [
-      "SKY001",
-      JSON.stringify(projectMembers),
-      4,
-      "Your Project Meeting Will Scheduled",
-      project_id,
-    ]);
-
-    projectMembers.forEach(async (id) => {
-      const getNotificationQuery = `
-        SELECT
-  n.*,
-  u.name AS employer_name
-FROM notification n
-LEFT JOIN users u
-  ON n.emp_id = u.emp_id
-WHERE
-  (
-    (JSON_VALID(n.req_emp_id) AND JSON_CONTAINS(n.req_emp_id, JSON_QUOTE(?)))
-    OR n.req_emp_id = ?
-  )
-  AND (
-    JSON_EXTRACT(n.read_status, CONCAT('$.', ?)) IS NULL
-    OR JSON_EXTRACT(n.read_status, CONCAT('$.', ?)) = false
-  )
-ORDER BY n.id DESC
-    `;
-
-      const NotificationResult = await executeQuery(getNotificationQuery, [
-        id,
-        id,
-        id,
-        id,
-      ]);
-
-      const notification = NotificationResult.filter(
-        (item) => item.notification_type === 4
-      );
-      const notifications = {
-        tasks: [],
-        tickets: [],
-        notification: notification,
-      };
-      if (activeUsers[id]) {
-        activeUsers[id].write(
-          `data: ${JSON.stringify({
-            message: "project_meeting",
-            notifications: notifications,
-            title : project.title
-          })}\n\n`
-        );
-      }
-    });
 
     // Validate date format (YYYY-MM-DD)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
@@ -1328,6 +1276,71 @@ ORDER BY n.id DESC
       completed === "scheduled" ? 0 : 1,
       description,
     ]);
+    if (result.affectedRows === 1) {
+      const notificationInsertQuery = `INSERT INTO notification (emp_id,req_emp_id,notification_type,message,message_id) VALUES (?,?,?,?,?)`;
+      await executeQuery(notificationInsertQuery, [
+        "SKY001",
+        JSON.stringify(projectMembers),
+        4,
+        "Your Project Meeting Will Scheduled",
+        project_id,
+      ]);
+
+      const totalmeetings = await getDiscussions()
+      projectMembers.forEach(async (id) => {
+        const meeting = await getDiscussionUser({
+          emp_id: id,
+        });
+
+        const getNotificationQuery = `
+        SELECT
+  n.*,
+  u.name AS employer_name
+FROM notification n
+LEFT JOIN users u
+  ON n.emp_id = u.emp_id
+WHERE
+  (
+    (JSON_VALID(n.req_emp_id) AND JSON_CONTAINS(n.req_emp_id, JSON_QUOTE(?)))
+    OR n.req_emp_id = ?
+  )
+  AND (
+    JSON_EXTRACT(n.read_status, CONCAT('$.', ?)) IS NULL
+    OR JSON_EXTRACT(n.read_status, CONCAT('$.', ?)) = false
+  )
+ORDER BY n.id DESC
+        `;
+
+        const NotificationResult = await executeQuery(getNotificationQuery, [
+          id,
+          id,
+          id,
+          id,
+        ]);
+
+        const notification = NotificationResult.filter(
+          (item) => item.notification_type === 4
+        );
+        const notifications = {
+          tasks: [],
+          tickets: [],
+          notification: notification,
+        };
+        if (activeUsers[id]) {
+          activeUsers[id].write(
+            `data: ${JSON.stringify({
+              message: "project_meeting",
+              notifications: notifications,
+              title: project.title,
+              meeting: meeting,
+              total_meeting : totalmeetings
+            })}\n\n`
+          );
+        }
+      });
+      const queueData = await getData()
+      updateAllUsers(queueData)
+    }
 
     return res.status(201).json({
       success: true,
@@ -1458,6 +1471,26 @@ router.post("/updatemeeting", async (req, res) => {
       id,
     ]);
 
+    const projectQuery =
+      "select project_members,title from projects where id = ?";
+
+    const [project] = await executeQuery(projectQuery, [project_id]);
+    const projectMembers = project.project_members.split(",");
+
+    projectMembers.forEach(async (id) => {
+      const meeting = await getDiscussionUser({
+        emp_id: id,
+      });
+
+      if (activeUsers[id]) {
+        activeUsers[id].write(
+          `data: ${JSON.stringify({
+            meeting: meeting,
+          })}\n\n`
+        );
+      }
+    });
+
     return res.status(200).json({
       success: true,
       message: "Meeting updated successfully",
@@ -1475,65 +1508,10 @@ router.post("/updatemeeting", async (req, res) => {
 router.get("/getdiscussions", async (req, res) => {
   try {
     // Optional query parameters for filtering
-    const { project_id, date, start_date, end_date } = req.query;
-
-    let baseQuery = `
-      SELECT 
-        d.id,
-        d.project_id,
-        p.title,
-        d.description,
-        d.date,
-        d.start_time,
-        d.end_time,
-        d.completed
-        FROM discussions d
-      JOIN projects p ON d.project_id = p.id 
-    `;
-
-    const whereClauses = [];
-    const queryParams = [];
-
-    // Add filters if provided
-    if (project_id) {
-      whereClauses.push("d.project_id = ?");
-      queryParams.push(project_id);
-    }
-
-    if (date) {
-      whereClauses.push("d.date = ?");
-      queryParams.push(date);
-    }
-
-    if (start_date && end_date) {
-      whereClauses.push("d.date BETWEEN ? AND ?");
-      queryParams.push(start_date, end_date);
-    }
-
-    // Combine where clauses
-    if (whereClauses.length > 0) {
-      baseQuery += " WHERE " + whereClauses.join(" AND ");
-    }
-
-    // Add sorting (newest first)
-    baseQuery += " ORDER BY d.date DESC, d.start_time ASC";
-
-    const discussions = await executeQuery(baseQuery, queryParams);
-
-    // Format the response to match your frontend expectation
-    const formattedDiscussions = discussions.map((discussion) => ({
-      id: discussion.id,
-      project_id: discussion.project_id,
-      title: discussion.title,
-      date: discussion.date,
-      start_time: discussion.start_time,
-      end_time: discussion.end_time || null,
-      completed: discussion.completed,
-      description: discussion.description,
-    }));
+    const discussion = await getDiscussions(req.query);
     res.status(200).json({
       success: true,
-      discussions: formattedDiscussions,
+      discussions: discussion,
     });
   } catch (err) {
     console.error("Error in /getdiscussions:", err.stack || err);
@@ -1548,56 +1526,17 @@ router.get("/getdiscussions", async (req, res) => {
 router.get("/getdiscussionsuser", async (req, res) => {
   const emp_id = req.query.emp_id;
   try {
-    const { project_id, date, start_date, end_date } = req.query;
-
-    let baseQuery = `
-      SELECT 
-        d.id,
-        d.project_id,
-        p.title,
-        d.date,
-        d.start_time,
-        d.end_time,
-        d.completed
-      FROM discussions d
-      JOIN projects p ON d.project_id = p.id
-      WHERE FIND_IN_SET(?, p.project_members)
-    `;
-
-    const queryParams = [emp_id];
-
-    if (project_id) {
-      baseQuery += " AND d.project_id = ?";
-      queryParams.push(project_id);
+    if (!emp_id) {
+      return res
+        .status(400)
+        .json({ success: false, message: "emp_id required" });
     }
 
-    if (date) {
-      baseQuery += " AND d.date = ?";
-      queryParams.push(date);
-    }
-
-    if (start_date && end_date) {
-      baseQuery += " AND d.date BETWEEN ? AND ?";
-      queryParams.push(start_date, end_date);
-    }
-
-    baseQuery += " ORDER BY d.date DESC, d.start_time ASC";
-
-    const discussions = await executeQuery(baseQuery, queryParams);
-
-    const formattedDiscussions = discussions.map((discussion) => ({
-      id: discussion.id,
-      project_id: discussion.project_id,
-      title: discussion.title,
-      date: discussion.date,
-      start_time: discussion.start_time,
-      end_time: discussion.end_time || null,
-      completed: discussion.completed,
-    }));
+    const discussion = await getDiscussionUser(req.query);
 
     res.status(200).json({
       success: true,
-      discussions: formattedDiscussions,
+      discussions: discussion,
     });
   } catch (err) {
     console.error("Error in /getdiscussionsuser:", err.stack || err);
@@ -1619,11 +1558,33 @@ router.post("/deletemeeting", async (req, res) => {
         message: "Meeting ID is required",
       });
     }
-
+    const query = "SELECT project_id from discussions WHERE id = ?";
+    const [resul] = await executeQuery(query, [id]);
+    console.log(resul);
     const sql = "DELETE FROM discussions WHERE id = ?";
     const result = await executeQuery(sql, [id]);
     const meetingDeletesql = "DELETE FROM meetings WHERE discussion_id = ?";
     const meetingresult = await executeQuery(meetingDeletesql, [id]);
+
+    const projectQuery =
+      "select project_members,title from projects where id = ?";
+
+    const [project] = await executeQuery(projectQuery, [resul?.project_id]);
+    const projectMembers = project.project_members.split(",");
+
+    projectMembers.forEach(async (id) => {
+      const meeting = await getDiscussionUser({
+        emp_id: id,
+      });
+
+      if (activeUsers[id]) {
+        activeUsers[id].write(
+          `data: ${JSON.stringify({
+            meeting: meeting,
+          })}\n\n`
+        );
+      }
+    });
 
     if (result.affectedRows === 0) {
       return res.status(404).json({
@@ -1656,13 +1617,35 @@ router.put("/staus_update", async (req, res) => {
       .json({ result: 0, message: "Discussion Id is required" });
   }
 
+  // const query = "SELECT project_id from discussions WHERE id = ?";
+  // const [resul] = await executeQuery(query, [discussion_id]);
+
+  // const projectQuery =
+  //   "select project_members,title from projects where id = ?";
+
+  // const [project] = await executeQuery(projectQuery, [resul?.project_id]);
+  // const projectMembers = project.project_members.split(",");
+
+  // projectMembers.forEach(async (id) => {
+  //   const meeting = await getDiscussions();
+
+  //   if (activeUsers[id]) {
+  //     activeUsers[id].write(
+  //       `data: ${JSON.stringify({
+  //         toalmeetings: meeting,
+  //       })}\n\n`
+  //     );
+  //   }
+  // });
+
   try {
+    const meeting = await getDiscussions();
     const query = `UPDATE discussions SET completed = 1 WHERE id = ?`;
     await executeQuery(query, [discussion_id]);
-
     res.status(200).json({
       result: 1,
       message: "Metting Completed",
+      totalmeetings: meeting,
     });
   } catch (err) {
     console.error("Error updating status:", err);

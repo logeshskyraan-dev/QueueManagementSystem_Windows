@@ -14,6 +14,7 @@ import { QueueProvider } from './context/QueueContext'
 import { ProjectProvider } from './context/ProjectListContext'
 import { LoginTimerProvider } from './context/LoginTimerContext'
 import { TeamQueueProvider } from './context/TeamQueueContext.jsx'
+import { MeetingProvider, TotalMeetingProvider } from './context/MeetingContext.jsx'
 
 export const ThemeContext = createContext()
 
@@ -63,63 +64,69 @@ const App = () => {
             <ProjectProvider>
               <LoginTimerProvider>
                 <TeamQueueProvider>
-                  <Router>
-                    <Routes>
-                      <Route
-                        path="/"
-                        element={
-                          auth?.isAuthenticated ? (
-                            <Navigate to={auth.role === 'admin' ? '/admin' : '/user'} />
-                          ) : (
-                            <LoginForm />
-                          )
-                        }
-                      />
+                  <QueueProvider>
+                    <MeetingProvider>
+                    <TotalMeetingProvider>
+                      <Router>
+                        <Routes>
+                          <Route
+                            path="/"
+                            element={
+                              auth?.isAuthenticated ? (
+                                <Navigate to={auth.role === 'admin' ? '/admin' : '/user'} />
+                              ) : (
+                                <LoginForm />
+                              )
+                            }
+                          />
 
-                      {/* Login Route */}
-                      <Route
-                        path="/login"
-                        element={auth?.isAuthenticated ? <Navigate to="/" /> : <LoginForm />}
-                      />
+                          {/* Login Route */}
+                          <Route
+                            path="/login"
+                            element={auth?.isAuthenticated ? <Navigate to="/" /> : <LoginForm />}
+                          />
 
-                      {/* Admin Route */}
-                      <Route
-                        path="/admin"
-                        element={
-                          auth?.isAuthenticated && auth?.role === 'admin' ? (
-                            <Home />
-                          ) : (
-                            <Navigate to="/login" replace />
-                          )
-                        }
-                      />
+                          {/* Admin Route */}
+                          <Route
+                            path="/admin"
+                            element={
+                              auth?.isAuthenticated && auth?.role === 'admin' ? (
+                                <Home />
+                              ) : (
+                                <Navigate to="/login" replace />
+                              )
+                            }
+                          />
 
-                      {/* User Route */}
-                      <Route
-                        path="/user"
-                        element={
-                          auth?.isAuthenticated &&
-                          (auth?.role === 'user' || auth?.role === 'hr') ? (
-                            <User />
-                          ) : (
-                            <Navigate to="/login" replace />
-                          )
-                        }
-                      />
+                          {/* User Route */}
+                          <Route
+                            path="/user"
+                            element={
+                              auth?.isAuthenticated &&
+                              (auth?.role === 'user' || auth?.role === 'hr') ? (
+                                <User />
+                              ) : (
+                                <Navigate to="/login" replace />
+                              )
+                            }
+                          />
 
-                      {/* Fallback Route */}
-                      <Route
-                        path="*"
-                        element={
-                          auth?.isAuthenticated ? (
-                            <Navigate to={auth.role === 'admin' ? '/admin' : '/user'} replace />
-                          ) : (
-                            <Navigate to="/login" replace />
-                          )
-                        }
-                      />
-                    </Routes>
-                  </Router>
+                          {/* Fallback Route */}
+                          <Route
+                            path="*"
+                            element={
+                              auth?.isAuthenticated ? (
+                                <Navigate to={auth.role === 'admin' ? '/admin' : '/user'} replace />
+                              ) : (
+                                <Navigate to="/login" replace />
+                              )
+                            }
+                          />
+                        </Routes>
+                      </Router>
+                      </TotalMeetingProvider>
+                    </MeetingProvider>
+                  </QueueProvider>
                 </TeamQueueProvider>
               </LoginTimerProvider>
             </ProjectProvider>

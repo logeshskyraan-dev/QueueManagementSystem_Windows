@@ -612,7 +612,7 @@ const Attendance = () => {
             </h2>
 
             <div className="d-flex align-items-center">
-              {auth.role === 'admin' && (
+              {(auth.role === 'admin' || auth.role === 'hr') && (
                 <Select
                   style={{ width: 200, marginRight: 16 }}
                   value={selectedTeam}

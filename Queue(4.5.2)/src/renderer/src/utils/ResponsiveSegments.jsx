@@ -20,7 +20,8 @@ export default function ResponsiveSegments({ auth, currentPage, onAccordationCha
         'Projects',
         'Tickets'
       ]
-    if (auth.role === 'hr') return ['Queue', 'Report', 'Tickets']
+    if (auth.role === 'hr')
+      return ['Queue', 'Task Manager', 'Calender', 'User Calender', 'Projects', 'Report', 'Tickets']
     return ['Queue', 'Task Manager', 'User Calender', 'Projects', 'Tickets']
   }
 

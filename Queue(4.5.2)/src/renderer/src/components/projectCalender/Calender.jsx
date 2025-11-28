@@ -241,7 +241,7 @@ const Calendar = () => {
         setCharCount(0)
         setSelectedStatus('Assigned')
         setProjectType('assigning')
-        fetchData(selectedTeam || auth.team, dates, setEmployees, setTasks, setProject, setLoading)
+        fetchData(selectedTeam, dates, setEmployees, setTasks, setProject, setLoading)
       }
     } catch (error) {
       console.error('Submission Error:', error)
@@ -348,7 +348,7 @@ const Calendar = () => {
         form2.resetFields()
         setCharCount(0)
         setSelectedStatus('Assigned')
-        fetchData(selectedTeam || auth.team, dates, setEmployees, setTasks, setProject, setLoading)
+        fetchData(selectedTeam, dates, setEmployees, setTasks, setProject, setLoading)
       }
     } catch (error) {
       console.error('Error updating project:', error)
@@ -393,7 +393,7 @@ const Calendar = () => {
           className: `${theme.current !== 'light' ? theme.current : ''}`
         })
         // fetchData(task.team_id, dates, setEmployees, setTasks, setLoading)
-        fetchData(selectedTeam || auth.team, dates, setEmployees, setTasks, setProject, setLoading)
+        fetchData(selectedTeam, dates, setEmployees, setTasks, setProject, setLoading)
       }
     } catch (error) {
       console.error('Error:', error)
@@ -465,7 +465,14 @@ const Calendar = () => {
     }
   }
   useEffect(() => {
-    fetchData(selectedTeam || auth.team, dates, setEmployees, setTasks, setProject, setLoading)
+    fetchData(
+      selectedTeam || (auth.is_team_lead == 1 && auth.team),
+      dates,
+      setEmployees,
+      setTasks,
+      setProject,
+      setLoading
+    )
     console.log(auth.team)
   }, [selectedTeam, dates])
 
